@@ -1,0 +1,3246 @@
+# EDX — MASTER PROJECT PROPOSAL & COMPLETE BUILD INSTRUCTIONS
+## نسخه جامع مشخصات محصول، طراحی، معماری و دستورالعمل پیاده‌سازی
+
+**Project Name:** EDX Digital Ecosystem  
+**Brand:** EDX — Engineering, Development, Experience  
+**Product Type:** Premium Digital Agency Website + Business Management Platform  
+**Development Environment:** Google AI Studio  
+**Primary Languages:** Persian (FA)، English (EN)، German (DE)  
+**Design Direction:** Premium 3D / Cinematic / Interactive / Modern SaaS  
+**Primary Brand Colors:** Yellow, Matte Black, White  
+**Project Status:** New Development / Full Product Implementation  
+**Document Type:** Master PRD + UX/UI Specification + Software Architecture + Implementation Brief
+
+---
+
+# PART 01 — PROJECT VISION & PRODUCT DEFINITION
+
+## 1.1. معرفی پروژه
+
+تو در این پروژه نقش یک تیم کامل و حرفه‌ای شامل افراد زیر را بر عهده داری:
+
+- Senior Software Architect
+- Senior Full-Stack Developer
+- Senior Frontend Engineer
+- Senior Backend Engineer
+- Senior UI/UX Designer
+- 3D Web Designer
+- Motion Designer
+- Product Manager
+- Database Architect
+- DevOps Engineer
+- Cybersecurity Engineer
+- SEO Specialist
+- QA Engineer
+
+وظیفه تو ساخت یک اکوسیستم دیجیتال یکپارچه و حرفه‌ای برای شرکت EDX است.
+
+EDX صرفاً یک وب‌سایت معرفی خدمات نیست. این پروژه باید ترکیبی از یک وب‌سایت شرکتی پیشرفته، پلتفرم فروش خدمات دیجیتال، سیستم محاسبه تعرفه، CRM اختصاصی، مدیریت پروژه، پنل مشتری، مدیریت مالی، پشتیبانی، آموزش و ابزارهای هوشمند باشد.
+
+هدف این است که EDX بتواند از طریق این پلتفرم:
+
+1. برند خود را به شکل حرفه‌ای در بازار بین‌المللی معرفی کند.
+2. مشتریان ایرانی و خارجی جذب کند.
+3. خدمات خود را به شکل شفاف معرفی و عرضه کند.
+4. مشتریان بتوانند خدمات موردنظر خود را پیکربندی کنند.
+5. هزینه تقریبی پروژه خود را مشاهده کنند.
+6. درخواست سفارش و مشاوره ثبت کنند.
+7. فرآیند فروش و قرارداد را مدیریت کند.
+8. پروژه‌های مشتریان را از ابتدا تا انتها مدیریت کند.
+9. به هر مشتری یک پنل اختصاصی ارائه دهد.
+10. ارتباط با مشتری، فاکتور، پرداخت، وظایف و پشتیبانی را یکپارچه کند.
+11. در آینده محصولات نرم‌افزاری و سرویس‌های AI خود را عرضه کند.
+12. آکادمی و بوت‌کمپ‌های آموزشی خود را توسعه دهد.
+
+### چشم‌انداز محصول
+
+ساخت یک Digital Business Ecosystem که تمام فرآیندهای یک شرکت فناوری، از معرفی خدمات تا فروش، اجرا، تحویل، پشتیبانی و توسعه محصولات را در یک محیط واحد مدیریت کند.
+
+### اصل مهم
+
+کیفیت و عملکرد واقعی سیستم مهم‌تر از تعداد امکانات ظاهری است.
+
+هیچ دکمه، فرم، داشبورد، نمودار، ماشین‌حساب، سیستم ورود یا قابلیت تعاملی نباید صرفاً نمایشی باشد.
+
+اگر قابلیتی هنوز Backend یا سرویس موردنیاز ندارد، آن را به‌عنوان قابلیت در حال توسعه مشخص کن و به‌هیچ‌وجه نتیجه ساختگی نمایش نده.
+
+---
+
+# PART 02 — BRAND IDENTITY
+
+## 2.1. هویت برند
+
+نام برند:
+
+EDX
+
+مفهوم حروف:
+
+- E = Engineering
+- D = Development
+- X = Experience
+
+تعریف برند:
+
+**Engineering. Development. Experience.**
+
+EDX نماینده ترکیب مهندسی دقیق، توسعه خلاقانه و تجربه کاربری حرفه‌ای است.
+
+## 2.2. لوگو
+
+لوگوی اصلی EDX همان لوگوی تصویری ارائه‌شده توسط کارفرما است.
+
+مشخصات لوگو:
+
+- حروف EDX
+- حرف E و D با رنگ مشکی
+- حرف X با رنگ زرد برند
+- نماد دایره زرد پیرامون لوگو در نسخه اصلی
+- طراحی هندسی و مینیمال
+
+قوانین استفاده:
+
+1. لوگو را مجدداً طراحی نکن.
+2. نسبت ابعاد و شکل اصلی لوگو را تغییر نده.
+3. لوگو را به شکل متن ساده جایگزین نکن.
+4. در صورت وجود فایل لوگو، از همان فایل استفاده کن.
+5. اگر نسخه SVG موجود نیست، از فایل اصلی یا نسخه برداری‌شده تأییدشده استفاده کن.
+6. لوگو باید در هدر، فوتر، صفحات ورود، داشبوردها و بخش‌های مهم برند نمایش داده شود.
+7. از نسخه‌های روشن و تیره متناسب با پس‌زمینه استفاده کن.
+
+در صفحه اصلی یک نمایش سه‌بعدی اختصاصی از لوگوی EDX طراحی کن.
+
+این نمایش می‌تواند شامل موارد زیر باشد:
+
+- لوگوی سه‌بعدی با متریال Metallic
+- لبه‌های زرد با انعکاس نور
+- نورپردازی سینمایی
+- عمق واقعی
+- حرکت آرام و کنترل‌شده
+- چرخش محدود در پاسخ به حرکت موس
+- انعکاس نور محیط
+- انیمیشن ورود لوگو هنگام بارگذاری صفحه
+
+لوگو نباید به شکل یک آبجکت ساده و بی‌کیفیت نمایش داده شود.
+
+## 2.3. رنگ‌های برند
+
+پالت پیشنهادی:
+
+| نام | رنگ |
+|---|---|
+| EDX Yellow | #F5C400 |
+| Deep Yellow | #DFAE00 |
+| Matte Black | #111214 |
+| Deep Black | #08090B |
+| White | #FFFFFF |
+| Soft White | #F5F5F2 |
+| Dark Gray | #24262A |
+| Medium Gray | #777B82 |
+| Border Gray | #E6E6E6 |
+
+رنگ زرد باید به‌عنوان Accent اصلی استفاده شود، نه اینکه تمام صفحه را اشغال کند.
+
+رنگ‌های مشکی و سفید باید پایه طراحی باشند.
+
+## 2.4. شخصیت بصری برند
+
+EDX باید این ویژگی‌ها را منتقل کند:
+
+- Professional
+- Premium
+- Innovative
+- Technological
+- Trustworthy
+- Engineering-oriented
+- Creative
+- Modern
+- International
+
+از ظاهر سایت‌های معمولی قالبی و سایت‌های کلیشه‌ای شرکت‌های طراحی سایت فاصله بگیر.
+
+---
+
+# PART 03 — DESIGN SYSTEM & VISUAL DIRECTION
+
+## 3.1. مراجع طراحی
+
+مراجع زیر برای الهام‌گیری، بررسی کامپوننت‌ها، انیمیشن‌ها، ساختار صفحات و تجربه کاربری استفاده شوند:
+
+### UI Component Libraries
+
+1. https://uiverse.io/
+2. https://21st.dev/
+3. https://uicookies.com/
+4. https://ui.aceternity.com/
+5. https://pro.reactbits.dev/docs/components/ascii-tiles
+
+### Design Resources
+
+6. https://www.figma.com/community/website-templates?resource_type=files&editor_type=all&price=all&sort_by=all_time
+
+7. https://www.getlayers.ai/
+
+8. https://www.swishy.ai/
+
+9. https://motionsites.ai/
+
+### Business Reference
+
+10. https://webramz.com/website-design
+
+از مراجع بالا برای بررسی موارد زیر استفاده کن:
+
+- Hero Sections
+- Navigation Systems
+- 3D Elements
+- Image Galleries
+- Interactive Cards
+- Pricing Sections
+- Feature Sections
+- Accordion Components
+- Scroll Animations
+- Text Animations
+- Testimonials
+- Dashboards
+- Client Portals
+- AI Interfaces
+- Glassmorphism
+- Motion Design
+- Responsive Layouts
+
+### قوانین استفاده از منابع
+
+از طراحی و تجربه این وب‌سایت‌ها الهام بگیر، اما کپی مستقیم طراحی، کد، متن، لوگو یا دارایی‌های اختصاصی آن‌ها ممنوع است.
+
+هر کامپوننت باید با هویت بصری EDX هماهنگ شود.
+
+قبل از استفاده از هر کتابخانه:
+
+- سازگاری آن با پروژه را بررسی کن.
+- مجوز استفاده را بررسی کن.
+- وابستگی‌های غیرضروری را اضافه نکن.
+- کامپوننت‌های مشابه موجود را مجدداً نساز.
+- از نسخه‌های رایگان یا مجاز استفاده کن.
+- برای ابزارهای پولی، بدون مجوز معتبر از نسخه Pro استفاده نکن.
+
+## 3.2. زبان طراحی
+
+طراحی باید ترکیبی از این سبک‌ها باشد:
+
+- Cinematic Web Design
+- 3D Interactive Design
+- Premium SaaS UI
+- Minimalist Engineering Aesthetic
+- Futuristic Technology
+- Editorial Layout
+- Interactive Storytelling
+- Modern Glass Effects
+- Micro-interactions
+- Immersive Scroll Experience
+
+## 3.3. کامپوننت‌های موردنیاز
+
+برای ساخت صفحات از کامپوننت‌های پیشرفته زیر استفاده کن:
+
+### Hero Components
+
+- 3D Logo Hero
+- Animated Gradient Hero
+- 3D Device Mockups
+- Interactive Text Reveal
+- Spotlight Effect
+- Floating UI Elements
+- Background Beams
+- Particle Background
+- 3D Marquee
+- Parallax Hero
+- Animated Grid
+- Interactive Globe
+
+### Content Components
+
+- Image Accordion
+- Bento Grid
+- Expandable Cards
+- Interactive Tabs
+- Sticky Cards
+- Scroll Reveal
+- Horizontal Scroll Gallery
+- Before/After Slider
+- Animated Statistics
+- Comparison Table
+- Timeline
+- Process Steps
+- Interactive Pricing Cards
+- Feature Grid
+- Testimonial Carousel
+
+### Dashboard Components
+
+- Sidebar Navigation
+- Command Palette
+- Data Tables
+- Advanced Filters
+- Search System
+- Charts
+- Activity Timeline
+- Kanban Board
+- Calendar
+- Notification Center
+- Modal System
+- Drawer
+- Form Builder
+- File Upload
+- Progress Indicators
+- Status Badges
+
+## 3.4. قوانین استفاده از انیمیشن
+
+انیمیشن‌ها باید هدفمند باشند.
+
+استفاده از این موارد مجاز و توصیه می‌شود:
+
+- Framer Motion / Motion
+- GSAP در صورت نیاز واقعی
+- CSS Animations
+- Three.js یا React Three Fiber برای صحنه‌های سه‌بعدی ضروری
+- WebGL در بخش‌های منتخب
+- Lottie برای انیمیشن‌های سبک
+
+اما:
+
+- انیمیشن نباید مانع خوانایی شود.
+- حرکت بیش از حد ممنوع است.
+- از انیمیشن‌های تکراری در تمام سکشن‌ها استفاده نکن.
+- اسکرول سایت نباید به دلیل افکت‌ها قفل یا کند شود.
+- نسخه موبایل باید سبک‌تر باشد.
+- prefers-reduced-motion باید رعایت شود.
+- انیمیشن‌های سنگین باید Lazy Load شوند.
+
+## 3.5. سیستم Dark / Light
+
+دو حالت طراحی ارائه شود:
+
+**Dark Premium**
+
+- پس‌زمینه مشکی
+- کارت‌های خاکستری تیره
+- Border ظریف
+- متن سفید
+- Accent زرد
+- نورپردازی محدود و حرفه‌ای
+
+**Light Modern**
+
+- پس‌زمینه سفید و خاکستری بسیار روشن
+- متن مشکی
+- Accent زرد
+- سایه‌های نرم
+- کارت‌های مینیمال
+
+امکان تغییر تم از طریق Theme Switcher وجود داشته باشد.
+
+انتخاب کاربر در دفعات بعد حفظ شود.
+
+## 3.6. Responsive Design
+
+سایت باید برای این ابعاد طراحی و تست شود:
+
+- 360px
+- 390px
+- 430px
+- 768px
+- 1024px
+- 1280px
+- 1440px
+- 1920px
+
+نسخه موبایل نباید صرفاً کوچک‌شده نسخه دسکتاپ باشد.
+
+منوی موبایل، کارت‌ها، تصاویر، انیمیشن‌ها و ساختار بخش‌ها باید متناسب با موبایل بازطراحی شوند.
+
+---
+
+# PART 04 — PUBLIC WEBSITE STRUCTURE
+
+وب‌سایت عمومی EDX باید شامل صفحات و زیرصفحات زیر باشد.
+
+## 4.1. Main Navigation
+
+منوی اصلی:
+
+1. Home
+2. About Us
+3. Services
+4. Pricing
+5. Portfolio
+6. Products
+7. Academy
+8. Contact
+9. Client Login
+
+منوی خدمات و محصولات باید Mega Menu حرفه‌ای داشته باشد.
+
+در دسکتاپ:
+
+- منوی چندستونه
+- آیکون‌های اختصاصی
+- توضیح کوتاه خدمات
+- لینک به صفحات اصلی
+- CTA برای سفارش
+
+در موبایل:
+
+- منوی کشویی یا تمام‌صفحه
+- دسته‌بندی واضح
+- دسترسی آسان به ثبت سفارش
+- دسترسی به ورود مشتری
+
+## 4.2. Home Page
+
+صفحه اصلی مهم‌ترین صفحه وب‌سایت است.
+
+ساختار پیشنهادی:
+
+### Section 01 — Cinematic Hero
+
+هدف: معرفی سریع EDX و ایجاد تأثیر اولیه قوی.
+
+محتوا:
+
+عنوان اصلی:
+
+«از یک ایده تا یک تجربه دیجیتال حرفه‌ای»
+
+عنوان مکمل:
+
+«مهندسی، طراحی و توسعه راهکارهای دیجیتال برای کسب‌وکارهای آینده.»
+
+توضیحات:
+
+«در EDX، وب‌سایت‌ها و سامانه‌های اختصاصی را با تمرکز بر تجربه کاربری، عملکرد، امنیت و توسعه‌پذیری طراحی می‌کنیم؛ از وب‌سایت شرکتی و فروشگاهی تا وب‌اپلیکیشن، CRM و راهکارهای مبتنی بر هوش مصنوعی.»
+
+دکمه‌ها:
+
+- مشاهده خدمات
+- شروع پروژه
+- مشاهده نمونه‌کارها
+
+نمایش بصری:
+
+- لوگوی سه‌بعدی EDX
+- مانیتورهای شناور
+- نمونه طراحی فروشگاهی
+- نمونه طراحی شرکتی
+- نمونه وب‌اپلیکیشن
+- داشبورد CRM
+- نمایش موبایل و تبلت
+- خطوط نور زرد
+- افکت عمق و Parallax
+
+این بخش باید طراحی اختصاصی داشته باشد و از Heroهای آماده و کلیشه‌ای استفاده نکند.
+
+### Section 02 — Trust & Brand Identity
+
+عنوان:
+
+«مهندسی دقیق، توسعه خلاقانه، تجربه ماندگار»
+
+نمایش سه مفهوم:
+
+ENGINEERING
+
+مهندسی دقیق، معماری اصولی، امنیت و عملکرد پایدار.
+
+DEVELOPMENT
+
+توسعه راهکارهای مدرن، مقیاس‌پذیر و متناسب با نیاز کسب‌وکار.
+
+EXPERIENCE
+
+خلق تجربه‌ای ساده، جذاب و کاربردی برای کاربران.
+
+### Section 03 — Services Overview
+
+عنوان:
+
+«راهکارهای دیجیتال EDX»
+
+دسته‌بندی‌ها:
+
+1. طراحی سایت اختصاصی
+2. طراحی سایت شرکتی
+3. طراحی فروشگاه اینترنتی
+4. طراحی وب‌اپلیکیشن
+5. طراحی و توسعه CRM
+6. توسعه CMS اختصاصی
+7. طراحی PWA
+8. توسعه سامانه‌های سازمانی
+9. اتصال هوش مصنوعی و AI Agents
+10. اتوماسیون و ربات‌ها
+11. SEO و بهینه‌سازی حضور دیجیتال
+12. زیرساخت، Cloud و DevOps
+13. طراحی گرافیک و برندینگ
+14. آموزش و بوت‌کمپ‌های فناوری
+
+هر کارت شامل:
+
+- آیکون یا تصویر
+- عنوان
+- توضیح
+- امکانات
+- لینک مشاهده جزئیات
+
+از Image Accordion یا Bento Grid برای معرفی خدمات استفاده کن.
+
+### Section 04 — Interactive Work Showcase
+
+عنوان:
+
+«ایده‌ها را به تجربه‌های دیجیتال تبدیل می‌کنیم»
+
+نمایش پروژه‌ها در قالب:
+
+- تصویر دسکتاپ
+- تصویر موبایل
+- تصویر تبلت
+- پیش‌نمایش واقعی در صورت وجود
+- انیمیشن‌های ظریف
+- کارت‌های تعاملی
+
+### Section 05 — Why EDX?
+
+عنوان:
+
+«چرا EDX؟»
+
+موارد:
+
+- طراحی اختصاصی و متناسب با هویت برند
+- معماری اصولی و توسعه‌پذیر
+- تمرکز بر امنیت
+- بهینه‌سازی عملکرد و سرعت
+- طراحی Responsive
+- توجه به SEO و تجربه کاربری
+- قابلیت اتصال به API و هوش مصنوعی
+- امکان توسعه CRM و CMS اختصاصی
+- همراهی و پشتیبانی پس از تحویل
+- قیمت‌گذاری شفاف و متناسب با محدوده پروژه
+
+از ادعای امنیت کامل، رتبه یک گوگل یا سرعت تضمینی استفاده نکن.
+
+### Section 06 — Our Process
+
+عنوان:
+
+«از ایده تا اجرا، در کنار شما هستیم»
+
+مراحل:
+
+01 — Discovery
+
+شناخت کسب‌وکار، مخاطب و نیازمندی‌ها.
+
+02 — Planning
+
+تعریف محدوده پروژه، معماری و برنامه اجرایی.
+
+03 — UI/UX Design
+
+طراحی تجربه کاربری و رابط بصری.
+
+04 — Development
+
+توسعه Frontend، Backend و دیتابیس.
+
+05 — Testing & Security
+
+آزمون عملکرد، امنیت، سازگاری و کیفیت.
+
+06 — Deployment
+
+استقرار، راه‌اندازی و اتصال دامنه.
+
+07 — Support & Growth
+
+پشتیبانی، بهینه‌سازی و توسعه آینده.
+
+### Section 07 — Technologies
+
+نمایش فناوری‌هایی که واقعاً در پروژه‌های EDX استفاده می‌شوند.
+
+گروه‌ها:
+
+- Frontend
+- Backend
+- Database
+- Cloud
+- AI
+- Automation
+- Design
+- DevOps
+
+از Logo Cloud تعاملی استفاده کن.
+
+لوگوهای فناوری‌ها نباید صرفاً برای تزئین نمایش داده شوند؛ فقط فناوری‌هایی که تیم واقعاً توانایی ارائه آن‌ها را دارد معرفی شوند.
+
+### Section 08 — EDX Pricing Preview
+
+عنوان:
+
+«پروژه بعدی شما چقدر هزینه دارد؟»
+
+توضیح:
+
+«نوع وب‌سایت، امکانات، تعداد صفحات و سطح طراحی را انتخاب کنید تا برآورد اولیه هزینه پروژه را مشاهده کنید.»
+
+دکمه:
+
+«محاسبه هزینه پروژه»
+
+### Section 09 — AI Integration
+
+عنوان:
+
+«آماده ورود به نسل جدید راهکارهای دیجیتال هستید؟»
+
+توضیح:
+
+«از اتصال ایجنت‌های هوشمند و اتوماسیون فرآیندها تا توسعه سامانه‌های مبتنی بر هوش مصنوعی، EDX به کسب‌وکارها کمک می‌کند از فناوری‌های جدید برای بهبود عملکرد خود استفاده کنند.»
+
+### Section 10 — Testimonials
+
+نمایش نظرات مشتریان واقعی.
+
+قانون:
+
+تا زمانی که اطلاعات تأییدشده مشتری وجود ندارد، هیچ نظر، امتیاز، نام، عکس یا نقل‌قول ساختگی نمایش نده.
+
+در صورت نبود اطلاعات، این بخش در حالت آماده‌سازی باشد.
+
+### Section 11 — FAQ
+
+پرسش‌های متداول:
+
+- طراحی سایت اختصاصی چه تفاوتی با قالب آماده دارد؟
+- آیا امکان طراحی فروشگاه اینترنتی وجود دارد؟
+- آیا سایت چندزبانه طراحی می‌کنید؟
+- آیا می‌توان سایت را به CRM متصل کرد؟
+- آیا امکان تبدیل سایت به PWA وجود دارد؟
+- آیا امکان اتصال ایجنت هوش مصنوعی وجود دارد؟
+- هزینه طراحی سایت چطور محاسبه می‌شود؟
+- زمان اجرای پروژه چقدر است؟
+- آیا خدمات پشتیبانی ارائه می‌کنید؟
+- آیا با مشتریان خارج از ایران همکاری می‌کنید؟
+- آیا امکان توسعه امکانات در آینده وجود دارد؟
+
+### Section 12 — Final CTA
+
+عنوان:
+
+«بیایید ایده شما را به یک محصول دیجیتال تبدیل کنیم.»
+
+متن:
+
+«نیاز کسب‌وکارتان را با ما در میان بگذارید. تیم EDX آماده بررسی پروژه و ارائه راهکار متناسب با اهداف شماست.»
+
+دکمه‌ها:
+
+- ثبت درخواست پروژه
+- ارتباط با EDX
+
+### Section 13 — Footer
+
+شامل:
+
+- لوگو
+- معرفی کوتاه EDX
+- لینک صفحات
+- دسته‌بندی خدمات
+- محصولات
+- آکادمی
+- شبکه‌های اجتماعی
+- اطلاعات تماس
+- قوانین و حریم خصوصی
+- لینک ورود مشتری
+- لینک پنل مدیریت در صورت مجاز بودن
+
+---
+
+# PART 05 — ABOUT US
+
+صفحه درباره ما باید شخصیت، رویکرد و فلسفه مهندسی EDX را معرفی کند.
+
+## 5.1. Hero
+
+عنوان:
+
+«ما فقط وب‌سایت نمی‌سازیم؛ راهکارهای دیجیتال طراحی می‌کنیم.»
+
+توضیح:
+
+«EDX با ترکیب مهندسی نرم‌افزار، طراحی خلاقانه و فناوری‌های نوین، راهکارهایی متناسب با نیاز کسب‌وکارها توسعه می‌دهد.»
+
+## 5.2. Brand Story
+
+متن:
+
+«EDX از یک نگاه ساده شکل گرفته است: فناوری زمانی ارزشمند است که یک مسئله واقعی را حل کند.
+
+ما در EDX تلاش می‌کنیم فاصله میان ایده و اجرای حرفه‌ای را کاهش دهیم. از طراحی تجربه کاربری و توسعه وب‌سایت‌های اختصاصی تا ساخت سامانه‌های مدیریتی، اتوماسیون و راهکارهای هوشمند، تمرکز ما بر ساخت محصولاتی است که علاوه بر ظاهر حرفه‌ای، عملکرد قابل اتکا و قابلیت توسعه داشته باشند.»
+
+## 5.3. EDX Philosophy
+
+سه اصل:
+
+Engineering — مهندسی دقیق و اصولی.
+
+Development — توسعه خلاقانه و مستمر.
+
+Experience — تجربه کاربری ارزشمند.
+
+## 5.4. Our Capabilities
+
+- Web Engineering
+- UI/UX Design
+- Full-Stack Development
+- E-Commerce
+- CRM & CMS
+- AI Integration
+- Automation
+- Cloud & DevOps
+- SEO & Digital Visibility
+- Graphic Design
+
+## 5.5. Our Values
+
+- کیفیت
+- شفافیت
+- مسئولیت‌پذیری
+- نوآوری
+- امنیت
+- همکاری بلندمدت
+- توسعه مستمر
+
+## 5.6. Team Section
+
+نمایش اعضای واقعی تیم.
+
+هر پروفایل:
+
+- عکس
+- نام
+- عنوان شغلی
+- تخصص
+- معرفی کوتاه
+- لینک حرفه‌ای در صورت وجود
+
+اطلاعات اعضای تیم را در CMS قابل مدیریت قرار بده.
+
+اطلاعات ساختگی ایجاد نکن.
+
+---
+
+# PART 06 — SERVICES & SOLUTIONS
+
+برای هر خدمت یک صفحه اختصاصی بساز.
+
+## 6.1. Website Development
+
+عنوان:
+
+«طراحی و توسعه وب‌سایت‌های اختصاصی»
+
+توضیح:
+
+«وب‌سایت‌هایی متناسب با هویت برند، اهداف تجاری و نیازهای واقعی کسب‌وکار شما.»
+
+انواع:
+
+- Corporate Website
+- Business Website
+- Service Website
+- Portfolio Website
+- Landing Page
+- Personal Website
+- News & Content Website
+- Multi-Language Website
+- Custom Web Platform
+
+امکانات:
+
+- طراحی UI/UX
+- طراحی Responsive
+- توسعه اختصاصی
+- CMS
+- فرم‌های پیشرفته
+- مدیریت محتوا
+- اتصال API
+- SEO Technical
+- بهینه‌سازی عملکرد
+- امنیت
+- مدیریت کاربران
+- قابلیت توسعه آینده
+
+## 6.2. E-Commerce Development
+
+عنوان:
+
+«فروشگاه اینترنتی متناسب با مدل کسب‌وکار شما»
+
+امکانات:
+
+- مدیریت محصولات
+- دسته‌بندی
+- جست‌وجوی پیشرفته
+- فیلتر
+- سبد خرید
+- سفارش
+- مدیریت موجودی
+- مدیریت مشتری
+- درگاه پرداخت
+- کد تخفیف
+- تخفیف گروهی
+- محصولات متغیر
+- محصولات دانلودی
+- گزارش فروش
+- مدیریت سفارش‌ها
+- چندزبانه
+- چندارزی
+- اتصال به CRM
+- اتصال به سیستم انبار
+- اعلان سفارش
+- مدیریت ارسال
+
+## 6.3. Web Applications
+
+عنوان:
+
+«توسعه وب‌اپلیکیشن‌های اختصاصی»
+
+موارد:
+
+- داشبوردهای سازمانی
+- پنل مدیریت
+- سامانه‌های رزرو
+- سامانه‌های فروش
+- پلتفرم‌های خدماتی
+- سیستم‌های گزارش‌گیری
+- ابزارهای مدیریت
+- پنل‌های SaaS
+- سیستم‌های اتوماسیون
+
+## 6.4. CRM Development
+
+عنوان:
+
+«سیستم مدیریت ارتباط با مشتری متناسب با کسب‌وکار شما»
+
+امکانات:
+
+- مدیریت Lead
+- مدیریت مشتری
+- مدیریت فروش
+- مدیریت فرصت‌ها
+- Pipeline
+- وظایف
+- پیگیری
+- یادآوری
+- تاریخچه مکالمات
+- گزارش فروش
+- مدیریت اعضا
+- سطح دسترسی
+- داشبورد تحلیلی
+
+## 6.5. CMS Development
+
+- مدیریت صفحات
+- مدیریت مقالات
+- مدیریت تصاویر
+- مدیریت ویدئو
+- مدیریت منو
+- مدیریت کاربران
+- مدیریت SEO
+- مدیریت فرم‌ها
+- نسخه‌بندی محتوا
+- پیش‌نمایش قبل از انتشار
+- مدیریت زبان‌ها
+- زمان‌بندی انتشار
+
+## 6.6. PWA Development
+
+تبدیل وب‌سایت به تجربه‌ای قابل نصب و شبیه اپلیکیشن.
+
+امکانات:
+
+- Installable Web App
+- Web Manifest
+- Service Worker
+- Offline Capabilities در محدوده قابل پشتیبانی
+- Push Notifications در مرورگرهای سازگار
+- App-like Navigation
+- Responsive Experience
+- مدیریت Cache
+- به‌روزرسانی نسخه
+
+## 6.7. AI Integration & Automation
+
+خدمات:
+
+- اتصال AI API
+- توسعه AI Chatbot
+- اتصال ایجنت‌های هوشمند
+- اتوماسیون با n8n
+- اتصال ربات تلگرام
+- اتصال APIهای خارجی
+- پردازش اسناد
+- سیستم پاسخ‌گویی هوشمند
+- سیستم تولید محتوا
+- Workflow Automation
+- اتصال هوش مصنوعی به CRM
+
+## 6.8. SEO & Digital Visibility
+
+خدمات:
+
+- Technical SEO
+- On-Page SEO
+- Content SEO
+- Schema Markup
+- Structured Data
+- Core Web Vitals
+- Image Optimization
+- Sitemap
+- Robots.txt
+- Internal Linking
+- GEO
+- AEO
+- SXO
+
+توضیحات:
+
+SEO برای بهبود قابلیت کشف و رتبه‌گیری در موتورهای جست‌وجو.
+
+GEO برای بهبود قابلیت دیده‌شدن محتوا در موتورهای پاسخ‌گوی مولد.
+
+AEO برای ساخت محتوای قابل استفاده در پاسخ‌های مستقیم.
+
+SXO برای ترکیب تجربه کاربری و بهینه‌سازی جست‌وجو.
+
+## 6.9. Cloud & DevOps
+
+- Cloud Deployment
+- CI/CD
+- Server Configuration
+- Docker
+- Monitoring
+- Backup
+- Domain Configuration
+- SSL
+- Deployment Automation
+- Performance Monitoring
+- Logging
+- Infrastructure Optimization
+
+## 6.10. Branding & Graphic Design
+
+- Logo Design
+- Brand Identity
+- Visual Identity
+- Social Media Design
+- UI Design
+- Graphic Design
+- Motion Graphics
+- AI-Assisted Creative Production
+
+---
+
+# PART 07 — PRICING INTELLIGENCE
+
+## 7.1. تعریف سیستم
+
+یکی از مهم‌ترین بخش‌های EDX یک سیستم محاسبه تعرفه تعاملی است.
+
+نام:
+
+**EDX Pricing Intelligence**
+
+هدف:
+
+مشتری بتواند خدمات موردنظر خود را انتخاب کند و بر اساس انتخاب‌هایش یک برآورد اولیه و شفاف دریافت کند.
+
+قیمت نهایی فقط بعد از بررسی کارشناسی تأیید می‌شود.
+
+## 7.2. Reference Pricing
+
+صفحه تعرفه وب‌رمز:
+
+https://webramz.com/website-design
+
+این صفحه باید به‌عنوان مرجع بررسی ساختار تعرفه، دسته‌بندی پکیج‌ها و امکانات قابل ارائه مطالعه شود.
+
+دسته‌بندی‌های قابل بررسی:
+
+- سایت شرکتی
+- سایت خدماتی
+- فروشگاه اینترنتی
+- طراحی پایه
+- طراحی حرفه‌ای
+- طراحی VIP
+- طراحی Elite
+- امکانات فروشگاهی
+- صفحات
+- زبان دوم
+- هاست
+- پشتیبانی
+- قابلیت‌های مدیریتی
+
+اطلاعات این مرجع را به‌صورت ساختارمند بررسی کن، اما قیمت‌ها، متن‌ها، جدول‌ها و طرح‌های اختصاصی وب‌رمز را عیناً کپی نکن.
+
+EDX باید مدل تعرفه مستقل خود را داشته باشد.
+
+قیمت‌ها نباید در کد Frontend به شکل ثابت و غیرقابل تغییر قرار بگیرند.
+
+تمام تعرفه‌ها باید از پنل مدیریت قابل تنظیم باشند.
+
+## 7.3. Wizard Steps
+
+فرآیند قیمت‌گذاری چندمرحله‌ای باشد.
+
+### Step 01 — Project Type
+
+چه نوع پروژه‌ای نیاز دارید؟
+
+- Corporate Website
+- Service Website
+- E-Commerce
+- Landing Page
+- Portfolio
+- Web Application
+- CRM
+- CMS
+- Booking System
+- Custom Platform
+- PWA
+- Other
+
+### Step 02 — Development Method
+
+روش توسعه:
+
+- قالب آماده
+- قالب شخصی‌سازی‌شده
+- طراحی نیمه‌اختصاصی
+- طراحی کاملاً اختصاصی
+
+### Step 03 — Design Level
+
+سطح طراحی:
+
+- Basic
+- Professional
+- Premium
+- Fully Custom
+
+### Step 04 — Pages
+
+تعداد صفحات:
+
+- 1 تا 5
+- 6 تا 10
+- 11 تا 20
+- 21 تا 40
+- بیش از 40 صفحه
+
+امکان ورود تعداد دقیق نیز وجود داشته باشد.
+
+### Step 05 — Languages
+
+زبان‌ها:
+
+- فارسی
+- انگلیسی
+- آلمانی
+- زبان‌های دیگر
+
+تعداد زبان‌ها بر قیمت اثر بگذارد.
+
+### Step 06 — UI/UX
+
+- طراحی UI اختصاصی
+- طراحی UX
+- Wireframe
+- Prototype
+- Design System
+- Interactive Design
+
+### Step 07 — CMS
+
+- بدون CMS
+- CMS پایه
+- CMS اختصاصی
+- CMS پیشرفته با نقش‌های کاربری
+
+### Step 08 — Functional Features
+
+امکانات:
+
+- فرم تماس
+- فرم ثبت سفارش
+- رزرو آنلاین
+- حساب کاربری
+- پنل مدیریت
+- داشبورد
+- جست‌وجوی پیشرفته
+- فیلتر
+- سیستم پیام
+- سیستم اعلان
+- مدیریت فایل
+- گزارش‌گیری
+- API Integration
+- سیستم چندنقشی
+
+### Step 09 — E-Commerce Features
+
+در صورت انتخاب فروشگاه:
+
+- مدیریت محصولات
+- تنوع محصول
+- مدیریت موجودی
+- سبد خرید
+- درگاه پرداخت
+- تخفیف
+- سفارش
+- حمل‌ونقل
+- فاکتور
+- مدیریت مشتری
+- گزارش فروش
+- محصولات دانلودی
+- چندارزی
+
+### Step 10 — CRM & ERP
+
+- CRM پایه
+- CRM اختصاصی
+- مدیریت فروش
+- مدیریت مشتریان
+- مدیریت تیم
+- سیستم مالی
+- سیستم انبار
+- گردش کار
+- گزارش‌های پیشرفته
+
+### Step 11 — AI & Automation
+
+- AI Chatbot
+- AI Agent Integration
+- AI Content Assistant
+- Workflow Automation
+- Telegram Bot
+- API Automation
+- Custom AI Workflow
+
+### Step 12 — SEO & Performance
+
+- Technical SEO
+- On-Page SEO
+- Schema
+- Core Web Vitals
+- Image Optimization
+- GEO
+- AEO
+- SXO
+- SEO Content Strategy
+
+### Step 13 — Infrastructure
+
+- Shared Hosting
+- VPS
+- Cloud
+- Dedicated Infrastructure
+- CDN
+- Backup
+- Monitoring
+- SSL
+- Deployment
+
+### Step 14 — PWA & Mobile
+
+- PWA
+- Installable Experience
+- Push Notifications
+- Offline Features
+- App-like Experience
+
+### Step 15 — Maintenance
+
+- بدون پشتیبانی دوره‌ای
+- پشتیبانی پایه
+- پشتیبانی حرفه‌ای
+- نگهداری و توسعه مستمر
+
+## 7.4. Pricing Calculation
+
+ساختار محاسبه:
+
+Base Price + Selected Features + Page Cost + Language Cost + Design Cost + Complexity Cost + Infrastructure Cost + Optional Services - Valid Discounts
+
+فرمول نهایی باید در Backend اجرا شود.
+
+تمام قیمت‌ها باید از جدول‌های تعرفه خوانده شوند.
+
+برای هر انتخاب:
+
+- شناسه
+- عنوان
+- قیمت
+- واحد محاسبه
+- شرایط
+- وضعیت فعال بودن
+- توضیحات
+
+ذخیره شود.
+
+سیستم باید امکان تعریف قیمت ثابت، قیمت بازه‌ای، قیمت بر اساس تعداد و قیمت سفارشی داشته باشد.
+
+قیمت‌ها به‌صورت تومان برای بازار ایران و ارزهای قابل انتخاب برای مشتریان خارجی قابل تنظیم باشند.
+
+نرخ تبدیل ارز باید از منبع معتبر یا تنظیم مدیریتی دریافت شود؛ نرخ ساختگی ممنوع است.
+
+## 7.5. Results Screen
+
+بعد از پایان مراحل:
+
+نمایش:
+
+- نوع پروژه
+- سطح طراحی
+- تعداد صفحات
+- زبان‌ها
+- امکانات انتخاب‌شده
+- خدمات جانبی
+- هزینه تخمینی
+- مدت زمان تخمینی در صورت وجود اطلاعات معتبر
+- موارد نیازمند بررسی کارشناسی
+
+توضیح مهم:
+
+«این مبلغ برآورد اولیه بر اساس انتخاب‌های شماست و قیمت نهایی پس از بررسی فنی و تأیید محدوده پروژه اعلام می‌شود.»
+
+## 7.6. Request Submission
+
+فرم ثبت درخواست:
+
+- نام و نام خانوادگی
+- نام کسب‌وکار
+- ایمیل
+- شماره تماس
+- کشور
+- راه ارتباطی ترجیحی
+- توضیحات پروژه
+- بودجه
+- زمان موردنظر
+- پیوست فایل
+- رضایت‌نامه حریم خصوصی
+
+امکانات:
+
+- ذخیره سفارش در دیتابیس
+- تولید کد رهگیری
+- ثبت Lead در CRM
+- ارسال ایمیل تأیید
+- اطلاع‌رسانی به تیم
+- نمایش خلاصه درخواست
+- ارسال لینک پیگیری در صورت فعال بودن سیستم حساب کاربری
+
+---
+
+# PART 08 — PORTFOLIO & CASE STUDIES
+
+صفحه:
+
+Our Projects
+
+هدف: نمایش توانایی واقعی EDX.
+
+امکانات:
+
+- دسته‌بندی پروژه‌ها
+- جست‌وجو
+- فیلتر صنعت
+- فیلتر نوع پروژه
+- فیلتر فناوری
+- Featured Projects
+- Case Study
+- نمایش تصاویر
+- نمایش ویدئو
+- نمایش نسخه موبایل
+- نمایش نسخه دسکتاپ
+- نمایش جزئیات فنی
+- نمایش امکانات اختصاصی
+- Before / After
+- لینک پیش‌نمایش پروژه در صورت اجازه مشتری
+- درخواست پروژه مشابه
+
+### Project Detail Template
+
+هر پروژه شامل:
+
+1. Project Overview
+2. Client Industry
+3. Project Objectives
+4. Challenges
+5. Proposed Solution
+6. UI/UX
+7. Development
+8. Technologies
+9. Key Features
+10. Responsive Preview
+11. Project Gallery
+12. Results (فقط نتایج مستند و تأییدشده)
+13. Related Projects
+14. Start Similar Project CTA
+
+اطلاعات نمونه‌کارها باید از CMS مدیریت شوند.
+
+اگر پروژه واقعی هنوز وارد نشده، به‌جای نمایش پروژه ساختگی از Empty State حرفه‌ای یا Demo با برچسب واضح استفاده کن.
+
+---
+
+# PART 09 — PRODUCTS & COMING SOON
+
+صفحه:
+
+EDX Products
+
+این بخش باید از نظر بصری جذاب و حرفه‌ای باشد.
+
+اما محصولات زیر هنوز در نسخه فعلی آماده فروش و استفاده نیستند.
+
+بنابراین فقط به شکل Coming Soon نمایش داده شوند.
+
+## 9.1. EDX Website Builder
+
+عنوان:
+
+«وب‌سایت خود را هوشمندانه بسازید.»
+
+توضیح:
+
+«یک پلتفرم آینده‌نگر برای ساخت، مدیریت و توسعه وب‌سایت‌ها با ابزارهای هوشمند و امکانات حرفه‌ای.»
+
+وضعیت:
+
+Coming Soon
+
+قابلیت‌های آینده:
+
+- Visual Website Builder
+- Drag & Drop
+- Component Library
+- AI-Assisted Design
+- Responsive Builder
+- Template System
+- CMS Integration
+- SEO Tools
+- Domain Management
+
+دکمه:
+
+«دریافت اعلان زمان عرضه»
+
+## 9.2. EDX Agent Builder
+
+عنوان:
+
+«ایجنت‌های هوشمند، متناسب با کسب‌وکار شما.»
+
+توضیح:
+
+«محیطی برای طراحی، پیکربندی و مدیریت ایجنت‌های هوش مصنوعی و اتصال آن‌ها به ابزارها و فرآیندهای سازمانی.»
+
+وضعیت:
+
+Coming Soon
+
+قابلیت‌های آینده:
+
+- Visual Agent Builder
+- Multi-Agent Workflows
+- Tool Integration
+- API Connections
+- Knowledge Base
+- Agent Monitoring
+- Workflow Automation
+- Conversation Management
+
+## 9.3. EDX Business Suite
+
+وضعیت:
+
+Coming Soon
+
+توضیح:
+
+«مجموعه‌ای از ابزارهای یکپارچه برای مدیریت فرآیندهای کسب‌وکار.»
+
+## 9.4. EDX AI Workspace
+
+وضعیت:
+
+Coming Soon
+
+توضیح:
+
+«محیط کاری هوشمند برای استفاده از ابزارها و ایجنت‌های AI در فعالیت‌های روزمره.»
+
+### Coming Soon Rules
+
+- هیچ قابلیت آماده‌نشده‌ای به‌عنوان محصول فعال معرفی نشود.
+- هیچ خرید یا پرداخت غیرواقعی وجود نداشته باشد.
+- دکمه دریافت اعلان باید واقعاً ایمیل یا درخواست علاقه‌مندی را ذخیره کند.
+- محصولات از CMS قابل مدیریت باشند.
+- وضعیت هر محصول قابل تغییر باشد.
+- امکان نمایش زمان عرضه فقط در صورت تعیین تاریخ واقعی وجود داشته باشد.
+
+---
+
+# PART 10 — EDX ACADEMY & BOOTCAMPS
+
+صفحه:
+
+EDX Academy
+
+معرفی:
+
+«یادگیری فناوری، از مسیر تجربه و اجرای پروژه‌های واقعی.»
+
+EDX قصد دارد بوت‌کمپ‌ها و دوره‌های تخصصی در زمینه فناوری و ابزارهای جدید ارائه دهد.
+
+دسته‌بندی‌ها:
+
+1. Programming Bootcamps
+2. Vibe Coding
+3. AI-Assisted Development
+4. AI Tools & News
+5. Graphic Design with AI
+6. AI Motion Graphics
+7. Prompt Engineering
+8. Automation & AI Agents
+9. Modern Web Development
+
+قابلیت‌های صفحه فعلی:
+
+- معرفی دوره‌ها
+- دسته‌بندی آموزشی
+- نمایش سطح دوره
+- معرفی مدرس
+- نمایش سرفصل‌ها
+- وضعیت ثبت‌نام
+- فرم درخواست اطلاعات
+- فرم اطلاع از دوره‌های آینده
+- نمایش دوره‌های آینده
+
+قابلیت‌های LMS کامل در فاز بعدی توسعه قرار می‌گیرند:
+
+- مدیریت دانشجو
+- ویدئوی آموزشی
+- آزمون
+- تکلیف
+- گواهی
+- پرداخت
+- داشبورد مدرس
+- AI Learning Assistant
+
+---
+
+# PART 11 — MARKETPLACE & PROJECT REQUESTS
+
+نام پیشنهادی:
+
+EDX Project Marketplace
+
+این قسمت از تجربه پلتفرم‌هایی مانند کارلنسر و پارسکدرز الهام می‌گیرد.
+
+اما در نسخه اولیه، تمرکز روی دریافت و مدیریت پروژه توسط خود EDX است.
+
+## 11.1. Public Project Request
+
+کاربر بتواند پروژه خود را ثبت کند:
+
+- عنوان
+- دسته‌بندی
+- توضیح
+- بودجه
+- زمان موردنیاز
+- امکانات
+- فایل‌های پیوست
+- اطلاعات تماس
+
+## 11.2. EDX Review
+
+درخواست وارد CRM شود.
+
+مدیر بتواند:
+
+- درخواست را بررسی کند.
+- آن را تأیید یا رد کند.
+- نیازمندی‌ها را اصلاح کند.
+- مسئول پروژه تعیین کند.
+- پیشنهاد قیمت ارسال کند.
+- جلسه مشاوره تنظیم کند.
+
+## 11.3. Future Marketplace
+
+امکانات آینده:
+
+- پروفایل متخصصان
+- درخواست همکاری
+- پروفایل فریلنسر
+- ارسال پیشنهاد
+- مقایسه متخصصان
+- امتیازدهی
+- مدیریت اختلاف
+- کمیسیون
+- مدیریت پرداخت
+
+این بخش تا زمان توسعه کامل نباید وانمود کند که یک بازار عمومی فعال وجود دارد.
+
+---
+
+# PART 12 — CONTACT & LEAD GENERATION
+
+صفحه Contact Us
+
+عنوان:
+
+«برای شروع یک همکاری حرفه‌ای آماده‌ایم.»
+
+توضیح:
+
+«نیاز کسب‌وکارتان را با ما در میان بگذارید تا راهکار مناسب را بررسی کنیم.»
+
+اطلاعات تماس رسمی EDX:
+
+Instagram: @edx_web
+
+Telegram: @edx_web
+
+WhatsApp: @edx_webdev
+
+Email: edxwebteam@gmail.com
+
+از اطلاعات تماس فوق در بخش عمومی سایت استفاده کن.
+
+ایمیل editbex@gmail.com برای امور فاکتور و مکاتبات مالی داخلی قابل استفاده است و نباید بدون نیاز در اطلاعات تماس عمومی قرار گیرد.
+
+### Contact Form
+
+فیلدها:
+
+- Full Name
+- Business Name
+- Email
+- Phone
+- Country
+- Service
+- Subject
+- Message
+- Attachment
+- Privacy Consent
+
+عملکرد:
+
+- اعتبارسنجی
+- ذخیره در دیتابیس
+- ایجاد Lead
+- ارسال ایمیل تأیید
+- اعلان به مدیر
+- جلوگیری از Spam
+- Rate Limiting
+- ثبت زمان و منبع درخواست
+
+### Consultation Booking
+
+امکانات:
+
+- انتخاب موضوع جلسه
+- انتخاب تاریخ
+- انتخاب ساعت‌های آزاد
+- اطلاعات تماس
+- توضیحات
+- تأیید رزرو
+- ایمیل یادآوری
+
+سیستم باید فقط زمان‌هایی را نمایش دهد که واقعاً آزاد هستند.
+
+---
+
+# PART 13 — EDX CRM
+
+نام:
+
+EDX CRM — Web Developer & Project Manager
+
+این بخش یکی از مهم‌ترین محصولات داخلی EDX است.
+
+CRM باید یک سیستم واقعی و مستقل از ظاهر وب‌سایت باشد.
+
+مسیر پیشنهادی:
+
+/app/crm
+
+## 13.1. CRM Dashboard
+
+نمایش:
+
+- Total Leads
+- Active Clients
+- Active Projects
+- Pending Proposals
+- Monthly Revenue
+- Outstanding Payments
+- Open Tickets
+- Upcoming Meetings
+- Tasks Due
+- Project Health
+
+نمودارها:
+
+- Revenue Analytics
+- Lead Conversion
+- Project Status
+- Monthly Sales
+- Service Distribution
+- Client Acquisition Sources
+
+تمام نمودارها باید از داده واقعی ساخته شوند.
+
+## 13.2. Lead Management
+
+- ایجاد Lead
+- ویرایش
+- حذف با مجوز
+- جست‌وجو
+- فیلتر
+- دسته‌بندی
+- اولویت
+- وضعیت
+- منبع جذب
+- مسئول پیگیری
+- یادداشت
+- تاریخچه فعالیت
+- Duplicate Detection
+- Lead Scoring
+
+وضعیت‌ها:
+
+- New
+- Contacted
+- Qualified
+- Proposal Sent
+- Negotiation
+- Won
+- Lost
+
+## 13.3. Client Management
+
+- اطلاعات مشتری
+- شرکت
+- کشور
+- ایمیل
+- تلفن
+- شبکه‌های ارتباطی
+- پروژه‌های مرتبط
+- قراردادها
+- فاکتورها
+- پرداخت‌ها
+- درخواست‌ها
+- تیکت‌ها
+- یادداشت داخلی
+- تاریخچه ارتباطات
+
+## 13.4. Sales Pipeline
+
+Kanban Board:
+
+- New Lead
+- Contacted
+- Consultation
+- Proposal
+- Negotiation
+- Contract
+- Won
+- Lost
+
+Drag & Drop باید وضعیت را واقعاً در دیتابیس تغییر دهد.
+
+## 13.5. Proposal Builder
+
+- ساخت پیشنهاد
+- انتخاب خدمات
+- تعریف امکانات
+- تعریف قیمت
+- تخفیف
+- زمان اجرا
+- شرایط پرداخت
+- فایل پیوست
+- تولید PDF
+- ارسال لینک
+- ثبت تأیید مشتری
+- نسخه‌بندی
+
+## 13.6. Contract Management
+
+- ساخت قرارداد
+- قالب قرارداد
+- اطلاعات طرفین
+- شرح پروژه
+- مبلغ
+- زمان
+- مراحل پرداخت
+- تعهدات
+- شرایط اصلاحات
+- فایل پیوست
+- تاریخ شروع
+- تاریخ پایان
+- وضعیت قرارداد
+
+تأیید الکترونیکی داخلی نباید بدون سرویس امضای معتبر به‌عنوان امضای قانونی تضمین‌شده معرفی شود.
+
+## 13.7. Task Management
+
+- عنوان
+- توضیحات
+- پروژه
+- مسئول
+- اولویت
+- تاریخ شروع
+- سررسید
+- وضعیت
+- پیوست
+- یادداشت
+- وابستگی وظایف
+
+## 13.8. Activity Timeline
+
+ثبت:
+
+- ایجاد مشتری
+- تغییر اطلاعات
+- ارسال پیشنهاد
+- تأیید قرارداد
+- پرداخت
+- تغییر پروژه
+- ایجاد وظیفه
+- پاسخ تیکت
+- تغییر مسئول
+
+## 13.9. Team Management
+
+- اعضا
+- نقش
+- تخصص
+- وظایف
+- ظرفیت کاری
+- ساعات کار
+- عملکرد
+- دسترسی‌ها
+
+## 13.10. CRM Reports
+
+- گزارش مشتریان
+- گزارش Lead
+- گزارش فروش
+- گزارش پروژه
+- گزارش عملکرد اعضا
+- گزارش منابع جذب
+- گزارش درآمد
+- گزارش پرداخت
+- گزارش هزینه
+
+---
+
+# PART 14 — EDX PROJECT OPERATIONS
+
+نام:
+
+EDX Project Operations
+
+## 14.1. Project Dashboard
+
+هر پروژه دارای صفحه اختصاصی باشد.
+
+اطلاعات:
+
+- Project Name
+- Client
+- Manager
+- Start Date
+- Deadline
+- Budget
+- Status
+- Progress
+- Priority
+- Team
+- Milestones
+- Risks
+
+## 14.2. Project Views
+
+- Kanban
+- List
+- Calendar
+- Timeline
+- Gantt Chart
+
+## 14.3. Task Management
+
+- ساخت Task
+- Subtasks
+- Assign Members
+- Due Dates
+- Priority
+- Labels
+- Dependencies
+- Comments
+- Attachments
+- Time Tracking
+
+## 14.4. Sprint Management
+
+- Backlog
+- Sprint Planning
+- Active Sprint
+- Completed Sprint
+- Velocity
+- Sprint Reports
+
+## 14.5. Project Health
+
+محاسبه وضعیت سلامت پروژه با توجه به:
+
+- تأخیر
+- وظایف عقب‌افتاده
+- باگ‌ها
+- وضعیت بودجه
+- ریسک‌ها
+- پیشرفت واقعی
+
+## 14.6. Change Requests
+
+مشتری یا مدیر بتواند درخواست تغییر ثبت کند.
+
+اطلاعات:
+
+- عنوان
+- توضیحات
+- دلیل
+- تأثیر بر هزینه
+- تأثیر بر زمان
+- وضعیت
+- تأیید مشتری
+- تأیید مدیر
+
+درخواست خارج از Scope نباید بدون تأیید به وظایف اجرایی تبدیل شود.
+
+---
+
+# PART 15 — EDX CLIENT PORTAL
+
+مسیر:
+
+/portal
+
+هر مشتری پس از ورود، داشبورد اختصاصی خود را مشاهده کند.
+
+## 15.1. Client Dashboard
+
+- پروژه‌های فعال
+- درصد پیشرفت
+- پرداخت‌های باقی‌مانده
+- قراردادها
+- فایل‌ها
+- تیکت‌ها
+- اعلان‌ها
+- جلسات آینده
+- درخواست‌های اصلاح
+
+## 15.2. Project Tracking
+
+نمایش:
+
+- مراحل پروژه
+- وضعیت هر مرحله
+- Timeline
+- Milestones
+- فعالیت‌های قابل مشاهده
+- تاریخ تحویل تخمینی
+
+اطلاعات داخلی شرکت و یادداشت‌های خصوصی نباید برای مشتری نمایش داده شوند.
+
+## 15.3. Visual Approval
+
+مشتری بتواند تصاویر طراحی را مشاهده کند و روی قسمت مشخصی از تصویر نظر بگذارد.
+
+امکانات:
+
+- انتخاب نقطه روی تصویر
+- ثبت توضیح
+- ثبت شماره نسخه
+- وضعیت بررسی
+- پاسخ طراح
+- تأیید
+- درخواست اصلاح
+
+## 15.4. File Management
+
+- Upload
+- Download
+- Preview
+- Versioning
+- Access Control
+- File Categories
+
+## 15.5. Client Messages
+
+- ارتباط با مدیر پروژه
+- ارسال پیام
+- پیوست
+- تاریخچه
+- اعلان
+
+## 15.6. Approvals
+
+- تأیید طراحی
+- تأیید محتوا
+- تأیید مرحله
+- تأیید تحویل
+- ثبت تاریخ تأیید
+
+## 15.7. Financial Documents
+
+- مشاهده پیش‌فاکتور
+- مشاهده فاکتور
+- مشاهده پرداخت‌ها
+- مشاهده مانده حساب
+- دانلود PDF
+
+---
+
+# PART 16 — EDX FINANCE
+
+## 16.1. Financial Dashboard
+
+- Total Revenue
+- Monthly Revenue
+- Project Costs
+- Outstanding Invoices
+- Paid Invoices
+- Net Profit
+- Cash Flow
+
+## 16.2. Invoices
+
+- ایجاد فاکتور
+- شماره‌گذاری
+- اطلاعات مشتری
+- اطلاعات پروژه
+- شرح خدمات
+- مبلغ
+- تخفیف
+- مالیات در صورت نیاز
+- ارز
+- تاریخ
+- سررسید
+- وضعیت
+- PDF
+
+## 16.3. Payments
+
+- پرداخت نقدی
+- پرداخت بانکی
+- پرداخت آنلاین در صورت اتصال درگاه
+- پرداخت مرحله‌ای
+- پیش‌پرداخت
+- تسویه نهایی
+- ثبت مرجع پرداخت
+- مانده حساب
+
+## 16.4. Project Profitability
+
+محاسبه:
+
+Project Revenue - Project Expenses = Project Gross Profit
+
+هزینه‌های داخلی و مالی باید فقط در اختیار افراد مجاز باشد.
+
+## 16.5. Multi-Currency
+
+- IRR / Toman
+- EUR
+- USD
+- سایر ارزهای قابل تعریف
+
+تفاوت تومان و ریال باید در تمام فرم‌ها و خروجی‌ها واضح باشد.
+
+---
+
+# PART 17 — EDX SUPPORT CENTER
+
+## 17.1. Ticket System
+
+- ایجاد تیکت
+- موضوع
+- دسته‌بندی
+- اولویت
+- توضیحات
+- فایل پیوست
+- مسئول
+- وضعیت
+- پاسخ
+- تاریخچه
+
+وضعیت‌ها:
+
+- Open
+- In Progress
+- Waiting for Client
+- Resolved
+- Closed
+
+## 17.2. SLA
+
+- زمان پاسخ اولیه
+- زمان رسیدگی
+- اولویت
+- سطح قرارداد پشتیبانی
+- گزارش تخطی از SLA
+
+## 17.3. Knowledge Base
+
+- مقالات راهنما
+- آموزش‌ها
+- FAQ
+- دسته‌بندی
+- جست‌وجو
+- فایل آموزشی
+- ویدئو
+
+## 17.4. Status Page
+
+نمایش وضعیت سرویس‌های فعال EDX.
+
+فقط اطلاعات مانیتورینگ واقعی نمایش داده شود.
+
+---
+
+# PART 18 — EDX AI ECOSYSTEM
+
+## 18.1. EDX AI Advisor
+
+یک مشاور هوشمند در وب‌سایت.
+
+وظایف:
+
+- پاسخ درباره خدمات
+- معرفی خدمات
+- دریافت نیازهای مشتری
+- پیشنهاد راهکار
+- کمک به انتخاب امکانات
+- راهنمای استفاده از Pricing Wizard
+- جمع‌آوری نیازمندی‌ها
+- تهیه خلاصه پروژه
+- ثبت Lead با رضایت کاربر
+- انتقال مکالمه به کارشناس
+
+## 18.2. AI Agents
+
+ایجنت‌های پیشنهادی:
+
+- Sales Agent
+- Project Analyst
+- Pricing Assistant
+- Support Agent
+- SEO Advisor
+- Technical Advisor
+
+## 18.3. AI Safety
+
+- محدودیت دسترسی ایجنت
+- عدم دسترسی به اطلاعات سایر مشتریان
+- عدم نمایش API Key
+- ثبت Log
+- کنترل هزینه API
+- Rate Limiting
+- Human Approval برای اقدامات حساس
+- عدم اجرای عملیات مالی بدون تأیید
+- عدم صدور قیمت قطعی توسط مدل بدون تأیید سیستم
+
+## 18.4. AI Status
+
+اگر API متصل نیست، AI Advisor نباید پاسخ جعلی تولید کند.
+
+در این حالت، یک فرم مشاوره یا پیام مناسب نمایش بده.
+
+---
+
+# PART 19 — INTEGRATIONS HUB
+
+سیستم اتصال سرویس‌ها:
+
+- GitHub
+- GitLab
+- Supabase
+- Resend
+- Telegram Bot API
+- Google Calendar
+- Google Analytics
+- Google Search Console
+- n8n
+- Payment Gateways
+- AI APIs
+- Cloud Providers
+
+امکانات:
+
+- مدیریت اتصال
+- تست اتصال
+- وضعیت سرویس
+- ثبت خطا
+- Webhooks
+- API Configuration
+- Usage Monitoring
+- Secret Management
+
+کلیدهای محرمانه فقط در Backend یا محیط امن نگهداری شوند.
+
+---
+
+# PART 20 — ADMIN PANEL & CMS
+
+مسیر:
+
+/admin
+
+این پنل باید مستقل از وب‌سایت عمومی و دارای احراز هویت و دسترسی باشد.
+
+## 20.1. Admin Dashboard
+
+- آمار بازدید
+- Leadهای جدید
+- درخواست‌های سفارش
+- پروژه‌های فعال
+- درآمد
+- وظایف
+- تیکت‌ها
+- اعلان‌ها
+
+## 20.2. Website CMS
+
+مدیریت:
+
+- صفحات
+- سکشن‌ها
+- متن‌ها
+- تصاویر
+- ویدئوها
+- بنرها
+- منو
+- فوتر
+- FAQ
+- SEO
+- زبان‌ها
+- محصولات
+- خدمات
+- نمونه‌کارها
+- اعضای تیم
+- مقالات
+
+## 20.3. Pricing CMS
+
+- ساخت پکیج
+- ویرایش قیمت
+- مدیریت امکانات
+- قیمت صفحات
+- قیمت زبان‌ها
+- قیمت خدمات مکمل
+- تعریف تخفیف
+- فعال یا غیرفعال کردن گزینه
+- تنظیم ارز
+- مشاهده درخواست‌های قیمت
+
+## 20.4. User Management
+
+- کاربران
+- نقش‌ها
+- مجوزها
+- وضعیت حساب
+- دعوت کاربر
+- غیرفعال‌سازی
+- ثبت فعالیت
+
+## 20.5. Settings
+
+- اطلاعات شرکت
+- اطلاعات تماس
+- لوگو
+- رنگ‌ها
+- تنظیمات زبان
+- تنظیمات ایمیل
+- تنظیمات اعلان
+- تنظیمات SEO
+- تنظیمات امنیت
+- تنظیمات API
+
+---
+
+# PART 21 — USER ROLES & PERMISSIONS
+
+نقش‌های اولیه:
+
+1. Super Admin
+2. Admin
+3. Project Manager
+4. Sales Manager
+5. Developer
+6. Designer
+7. Finance Manager
+8. Support Agent
+9. Content Manager
+10. Client
+11. Academy Student (Future)
+12. Instructor (Future)
+
+برای هر نقش مجوزهای دقیق تعریف کن.
+
+مجوزها باید در Backend کنترل شوند.
+
+مخفی کردن دکمه در Frontend به‌تنهایی امنیت محسوب نمی‌شود.
+
+### Permission Examples
+
+- CRM: View / Create / Edit / Delete
+- Projects: View / Manage / Assign
+- Finance: View / Manage / Export
+- Users: Manage
+- Settings: Manage
+- CMS: Edit / Publish
+- Support: Respond / Assign
+- Reports: View / Export
+
+اصل Least Privilege رعایت شود.
+
+---
+
+# PART 22 — DATABASE ARCHITECTURE
+
+در صورت انتخاب Supabase، ساختار دیتابیس PostgreSQL طراحی شود.
+
+جداول پیشنهادی:
+
+### Identity
+
+- profiles
+- organizations
+- organization_members
+- roles
+- permissions
+- role_permissions
+- user_sessions
+
+### CRM
+
+- leads
+- lead_sources
+- lead_activities
+- clients
+- client_contacts
+- client_notes
+- sales_opportunities
+
+### Pricing
+
+- service_categories
+- services
+- service_packages
+- package_features
+- pricing_rules
+- pricing_options
+- pricing_requests
+- pricing_request_items
+- discounts
+
+### Projects
+
+- projects
+- project_members
+- project_tasks
+- task_comments
+- task_attachments
+- project_milestones
+- project_sprints
+- project_risks
+- project_change_requests
+- project_approvals
+- time_entries
+
+### Sales
+
+- proposals
+- proposal_items
+- contracts
+- contract_versions
+- consultations
+
+### Finance
+
+- invoices
+- invoice_items
+- payments
+- expenses
+- currencies
+- exchange_rates
+
+### Client Portal
+
+- client_notifications
+- client_messages
+- client_files
+- visual_feedback
+- approval_records
+
+### Support
+
+- tickets
+- ticket_messages
+- ticket_attachments
+- support_categories
+- knowledge_articles
+
+### CMS
+
+- pages
+- page_sections
+- navigation_items
+- service_contents
+- portfolio_projects
+- portfolio_media
+- testimonials
+- team_members
+- blog_posts
+- blog_categories
+- faq_items
+- products
+- academy_courses
+
+### Integrations & AI
+
+- integrations
+- webhook_events
+- ai_conversations
+- ai_usage_logs
+- automation_runs
+
+### System
+
+- audit_logs
+- notifications
+- system_settings
+- feature_flags
+- file_metadata
+
+این ساختار اولیه است و باید براساس روابط واقعی، Normalization، نیازهای عملیاتی و جلوگیری از داده تکراری اصلاح شود.
+
+برای تمام جداول:
+
+- Primary Key
+- Foreign Key
+- Created At
+- Updated At
+- Indexes
+- Constraints
+- Appropriate Unique Keys
+
+تعریف شود.
+
+از حذف فیزیکی اطلاعات حساس و تجاری بدون سیاست مشخص جلوگیری کن.
+
+---
+
+# PART 23 — TECHNICAL ARCHITECTURE
+
+## 23.1. Technology Strategy
+
+ابتدا پروژه موجود و محیط Google AI Studio را بررسی کن.
+
+اگر پروژه جدید است، معماری پیشنهادی:
+
+### Frontend
+
+- React
+- TypeScript
+- Vite یا Next.js متناسب با قابلیت‌های محیط
+- Tailwind CSS
+- Motion / Framer Motion
+- React Router در صورت انتخاب Vite
+- TanStack Query
+- React Hook Form
+- Zod
+- Recharts
+- Three.js در بخش‌های سه‌بعدی ضروری
+
+### Backend
+
+- Supabase
+- PostgreSQL
+- Supabase Auth
+- Supabase Storage
+- Edge Functions یا Backend API امن
+- Row Level Security
+
+### Email
+
+- Resend یا سرویس ایمیل معتبر
+
+### Automation
+
+- n8n در صورت نیاز
+
+### Analytics
+
+- Google Analytics
+- Google Search Console
+- ابزارهای Performance Monitoring
+
+این موارد پیشنهاد معماری هستند؛ انتخاب نهایی باید با محدودیت‌های محیط اجرا، پشتیبانی واقعی سرویس‌ها و هزینه نگهداری سازگار باشد.
+
+## 23.2. Architecture Principles
+
+- Modular Architecture
+- Separation of Concerns
+- Reusable Components
+- Typed API Contracts
+- Centralized Error Handling
+- Secure Authentication
+- Server-Side Authorization
+- Database Constraints
+- Environment-Based Configuration
+- Scalable File Storage
+- Observability
+- Automated Testing
+
+## 23.3. Project Structure
+
+ساختار پیشنهادی در صورت استفاده از React:
+
+src/
+
+- app/
+- components/
+  - ui/
+  - layout/
+  - navigation/
+  - marketing/
+  - forms/
+  - dashboard/
+  - charts/
+  - 3d/
+- features/
+  - auth/
+  - crm/
+  - pricing/
+  - projects/
+  - clients/
+  - finance/
+  - support/
+  - cms/
+  - ai/
+  - integrations/
+- pages/
+- layouts/
+- hooks/
+- services/
+- api/
+- schemas/
+- types/
+- utils/
+- config/
+- styles/
+- assets/
+- locales/
+
+supabase/
+
+- migrations/
+- functions/
+- seed/
+
+tests/
+
+- unit/
+- integration/
+- e2e/
+
+docs/
+
+- architecture/
+- database/
+- api/
+- security/
+- deployment/
+
+ساختار را در صورت نیاز واقعی تغییر بده، اما مرزبندی ماژول‌ها حفظ شود.
+
+---
+
+# PART 24 — SECURITY REQUIREMENTS
+
+امنیت یکی از مزیت‌های اصلی EDX است و باید در معماری واقعی اجرا شود.
+
+موارد الزامی:
+
+1. Secure Authentication
+2. Email Verification
+3. Password Reset
+4. Multi-Factor Authentication در صورت نیاز
+5. Role-Based Access Control
+6. Row Level Security
+7. Server-Side Authorization
+8. Input Validation
+9. Output Encoding
+10. XSS Protection
+11. CSRF Protection متناسب با مدل احراز هویت
+12. SQL Injection Prevention
+13. Rate Limiting
+14. Secure File Upload
+15. File Type Validation
+16. File Size Limits
+17. Private Storage Buckets
+18. Signed URLs
+19. Secret Management
+20. Secure Headers
+21. Audit Logs
+22. Session Management
+23. Backup Strategy
+24. Dependency Auditing
+25. Error Monitoring
+
+قوانین ویژه:
+
+- هیچ Secret داخل کد Frontend قرار نگیرد.
+- Service Role Key در مرورگر قرار نگیرد.
+- اطلاعات مشتریان بین سازمان‌ها نشت نکند.
+- دسترسی به فایل‌ها کنترل شود.
+- APIهای مدیریتی فقط برای نقش‌های مجاز باشند.
+- داده‌های حساس در Log عمومی ثبت نشوند.
+- پیام خطا اطلاعات داخلی سیستم را افشا نکند.
+- عملیات حساس نیازمند تأیید مجدد باشند.
+- اطلاعات آزمایشی در محیط Production باقی نمانند.
+
+---
+
+# PART 25 — SEO, GEO, AEO & PERFORMANCE
+
+## 25.1. SEO
+
+- Semantic HTML
+- Unique Title
+- Meta Description
+- Canonical URL
+- XML Sitemap
+- Robots.txt
+- Open Graph
+- Twitter Cards
+- Structured Data
+- Internal Linking
+- Image Alt Text
+- Clean URLs
+- Breadcrumbs
+- Redirect Management
+- Multi-Language SEO
+
+## 25.2. GEO / AEO
+
+- محتوای ساختارمند
+- پاسخ مستقیم به سؤالات
+- اطلاعات دقیق برند
+- معرفی خدمات
+- داده‌های ساختاریافته
+- FAQ
+- صفحات تخصصی
+- اطلاعات تماس معتبر
+- محتوای قابل استناد
+
+## 25.3. Performance
+
+هدف‌های کیفی:
+
+- Core Web Vitals مناسب
+- LCP کمتر از 2.5 ثانیه در شرایط ارزیابی معتبر
+- INP کمتر از 200 میلی‌ثانیه
+- CLS کمتر از 0.1
+
+این مقادیر هدف هستند و باید اندازه‌گیری شوند، نه اینکه بدون تست تضمین شوند.
+
+موارد:
+
+- Code Splitting
+- Lazy Loading
+- Image Optimization
+- Responsive Images
+- Font Optimization
+- Bundle Optimization
+- Caching
+- Compression
+- CDN
+- Reduced JavaScript
+- Optimized 3D Assets
+
+---
+
+# PART 26 — INTERNATIONALIZATION
+
+زبان‌های اصلی:
+
+- Persian
+- English
+- German
+
+قوانین:
+
+1. فارسی زبان پیش‌فرض باشد.
+2. فارسی RTL باشد.
+3. انگلیسی LTR باشد.
+4. آلمانی LTR باشد.
+5. تمام متون ترجمه‌پذیر باشند.
+6. متن‌ها Hardcode پراکنده نداشته باشند.
+7. انتخاب زبان در URL یا سازوکار استاندارد و قابل ایندکس مدیریت شود.
+8. اعداد و تاریخ‌ها متناسب با Locale باشند.
+9. تاریخ شمسی در رابط فارسی پشتیبانی شود.
+10. ارز و قالب عددی مستقل از زبان مدیریت شوند.
+11. ایمیل‌های سیستمی نیز چندزبانه باشند.
+12. تمام صفحات و داشبوردها با RTL و LTR سازگار باشند.
+
+---
+
+# PART 27 — CONTENT MANAGEMENT & COPYWRITING
+
+تمام متن‌های عمومی سایت باید از نظر نگارشی، حرفه‌ای، قابل فهم و متناسب با برند باشند.
+
+لحن:
+
+- حرفه‌ای
+- قابل اعتماد
+- شفاف
+- مدرن
+- فنی اما قابل فهم
+- بدون اغراق
+- بدون ادعاهای اثبات‌نشده
+
+### Brand Introduction
+
+«تیم طراحی و توسعه وب EDX با تمرکز بر مهندسی نرم‌افزار، طراحی تجربه کاربری و توسعه راهکارهای دیجیتال، آماده همکاری با کسب‌وکارها و کارآفرینان در ایران و سراسر دنیاست.
+
+ما در EDX از طراحی وب‌سایت‌های اختصاصی و فروشگاه‌های اینترنتی تا توسعه وب‌اپلیکیشن‌ها، CRM، CMS، اتوماسیون و اتصال هوش مصنوعی را متناسب با نیاز هر کسب‌وکار ارائه می‌کنیم.
+
+هدف ما فقط ساخت یک وب‌سایت نیست؛ بلکه ایجاد بستری حرفه‌ای برای معرفی برند، بهبود تجربه کاربران، افزایش اعتبار دیجیتال و کمک به رشد کسب‌وکار شماست.»
+
+### Why EDX?
+
+«در EDX تلاش می‌کنیم هر پروژه را با نگاه مهندسی و متناسب با اهداف واقعی آن کسب‌وکار توسعه دهیم.
+
+طراحی اختصاصی، معماری قابل توسعه، توجه به امنیت و عملکرد، تجربه کاربری مناسب و همراهی در مسیر اجرا، اصولی هستند که در فرآیند همکاری دنبال می‌کنیم.»
+
+### Services Description
+
+«خدمات ما شامل طراحی وب‌سایت‌های اختصاصی، فروشگاه‌های اینترنتی، سامانه‌های مدیریتی، وب‌اپلیکیشن‌ها، CRM و CMS، اتصال هوش مصنوعی، اتوماسیون و بهینه‌سازی حضور دیجیتال است.
+
+هر پروژه پس از بررسی نیازمندی‌ها، محدوده اجرا و امکانات موردنیاز، برنامه‌ریزی و قیمت‌گذاری می‌شود.»
+
+### International Cooperation
+
+«اگر خارج از کشور کسب‌وکاری دارید و به دنبال طراحی یا توسعه وب‌سایت و راهکارهای دیجیتال هستید، تیم EDX آماده بررسی نیازهای شما و همکاری در مسیر توسعه حضور آنلاین کسب‌وکارتان است.»
+
+### Main CTA
+
+«ایده‌تان را با ما در میان بگذارید.»
+
+«برای دریافت مشاوره، بررسی نیازمندی‌ها و برآورد اولیه هزینه پروژه با تیم EDX در ارتباط باشید.»
+
+### Footer Description
+
+«EDX؛ تیم طراحی و توسعه وب و راهکارهای دیجیتال. مهندسی دقیق، توسعه خلاقانه و تجربه‌ای حرفه‌ای.»
+
+---
+
+# PART 28 — ADDITIONAL COMPETITIVE FEATURES
+
+موارد زیر در نقشه محصول قرار بگیرند.
+
+### EDX Website Intelligence Lab
+
+- Speed Analyzer
+- Core Web Vitals
+- Technical SEO Audit
+- Broken Link Checker
+- Mobile Compatibility
+- SSL Checker
+- Sitemap Checker
+- Structured Data Checker
+- Accessibility Audit
+- Image Optimization
+- Meta Tags Analyzer
+- Website Technology Detection
+
+این ابزارها باید با API یا پردازش واقعی پیاده‌سازی شوند.
+
+### EDX Notification Center
+
+- In-App Notifications
+- Email Notifications
+- Telegram Notifications
+- Browser Notifications
+- Task Alerts
+- Payment Alerts
+- Project Updates
+- Ticket Updates
+- Contract Reminders
+
+### EDX Knowledge Base
+
+- Documentation
+- Tutorials
+- Help Articles
+- Search
+- FAQ
+- API Documentation
+- Interactive Guides
+
+### EDX Workflow Builder
+
+در فاز توسعه بعدی:
+
+- Trigger
+- Condition
+- Action
+- Workflow Logs
+- Retry
+- Notifications
+- Integration Connections
+
+### EDX Business Analytics
+
+- Revenue
+- Profitability
+- Lead Conversion
+- Customer Retention
+- Project Performance
+- Team Performance
+- Service Demand
+- Acquisition Channels
+
+### Enterprise Features
+
+- Multi-Tenant Architecture
+- Custom Permissions
+- Audit Logs
+- Approval Workflows
+- SSO
+- Feature Flags
+- Backup & Restore
+- Data Import / Export
+- Advanced Monitoring
+- Staging Environment
+
+این موارد بر اساس نیاز واقعی هر ماژول و مرحله توسعه پیاده‌سازی شوند.
+
+---
+
+# PART 29 — USER JOURNEYS
+
+## Journey A — New Website Customer
+
+1. ورود به سایت
+2. مشاهده خدمات
+3. مشاهده نمونه‌کار
+4. انتخاب نوع پروژه
+5. ورود به Pricing Wizard
+6. انتخاب امکانات
+7. مشاهده قیمت تخمینی
+8. ثبت درخواست
+9. ایجاد Lead
+10. دریافت ایمیل
+11. بررسی درخواست توسط تیم
+12. تماس و مشاوره
+13. ارسال Proposal
+14. عقد قرارداد
+15. ایجاد پروژه
+16. ورود مشتری به Client Portal
+
+## Journey B — Returning Client
+
+1. ورود به سایت
+2. Login
+3. ورود به Client Portal
+4. مشاهده پروژه
+5. بررسی پیشرفت
+6. مشاهده فایل‌ها
+7. ارسال بازخورد
+8. تأیید مرحله
+9. مشاهده فاکتور
+10. ثبت درخواست پشتیبانی
+
+## Journey C — EDX Manager
+
+1. ورود امن به Admin
+2. مشاهده داشبورد
+3. بررسی Lead جدید
+4. ارزیابی نیاز مشتری
+5. تعیین جلسه
+6. ساخت Proposal
+7. پیگیری تأیید
+8. تبدیل Lead به Client
+9. ساخت Project
+10. تخصیص اعضا
+11. کنترل پیشرفت
+12. بررسی هزینه و درآمد
+13. تحویل
+14. پشتیبانی
+
+## Journey D — Future Product Customer
+
+1. ورود به Products
+2. مشاهده EDX Website Builder
+3. مشاهده امکانات
+4. مشاهده Coming Soon
+5. ثبت ایمیل
+6. ذخیره علاقه‌مندی
+7. دریافت اعلان زمان عرضه در صورت فعال شدن سیستم
+
+---
+
+# PART 30 — IMPLEMENTATION ROADMAP
+
+پروژه را مرحله‌ای بساز، اما معماری را از ابتدا برای تمام بخش‌ها در نظر بگیر.
+
+## PHASE 0 — Discovery & Foundation
+
+- بررسی محیط Google AI Studio
+- بررسی پروژه موجود
+- بررسی ساختار کد
+- تعیین Stack
+- ایجاد Design System
+- تعریف Architecture
+- تعریف Database Schema
+- تعریف Route Map
+- تعریف Roles
+- تعریف Security Strategy
+
+Deliverable:
+
+Foundation + Architecture Documentation
+
+## PHASE 1 — Premium Public Website
+
+- Home
+- About
+- Services
+- Service Details
+- Portfolio
+- Pricing
+- Products
+- Academy
+- Contact
+- Blog / Knowledge Base
+- Responsive
+- Multilingual
+- CMS
+
+Deliverable:
+
+وب‌سایت عمومی کامل و قابل مدیریت.
+
+## PHASE 2 — Lead & Pricing System
+
+- Pricing Wizard
+- Dynamic Pricing
+- Contact Forms
+- Consultation Booking
+- Lead Management
+- Email Notifications
+- CRM Integration
+
+Deliverable:
+
+سیستم واقعی جذب مشتری و دریافت سفارش.
+
+## PHASE 3 — CRM & Project Management
+
+- CRM Dashboard
+- Client Management
+- Sales Pipeline
+- Proposal Builder
+- Contract Management
+- Project Management
+- Tasks
+- Team Management
+- Reports
+
+Deliverable:
+
+سیستم عملیاتی داخلی EDX.
+
+## PHASE 4 — Client Portal & Finance
+
+- Client Portal
+- Project Tracking
+- Visual Approval
+- File Management
+- Invoices
+- Payments
+- Expenses
+- Support Tickets
+
+Deliverable:
+
+پنل مشتری و عملیات مالی و پشتیبانی.
+
+## PHASE 5 — AI & Integrations
+
+- AI Advisor
+- AI Agents
+- n8n
+- Telegram
+- Email
+- GitHub
+- Calendar
+- API Management
+- Webhooks
+
+Deliverable:
+
+اکوسیستم هوشمند متصل به سیستم‌های EDX.
+
+## PHASE 6 — Future Products
+
+- EDX Website Builder
+- EDX Agent Builder
+- EDX Business Suite
+- Full Marketplace
+- LMS
+- Advanced Analytics
+- Enterprise Features
+
+Deliverable:
+
+توسعه محصولات نرم‌افزاری آینده.
+
+---
+
+# PART 31 — DEVELOPMENT EXECUTION RULES
+
+این قسمت دستور اجرایی مستقیم به عامل توسعه‌دهنده است.
+
+## 31.1. قبل از شروع کدنویسی
+
+ابتدا:
+
+1. محیط پروژه را بررسی کن.
+2. فایل‌های موجود را شناسایی کن.
+3. Package.json را بررسی کن.
+4. Framework و نسخه‌ها را تشخیص بده.
+5. وابستگی‌ها را بررسی کن.
+6. وضعیت Backend را مشخص کن.
+7. وضعیت Database را مشخص کن.
+8. ساختار Routing را بررسی کن.
+9. فایل‌های Design و Assets را بررسی کن.
+10. محدودیت‌های محیط Google AI Studio را شناسایی کن.
+
+اگر پروژه موجود است، ساختار آن را بدون دلیل بازنویسی نکن.
+
+اگر پروژه خالی است، ساختار استاندارد ایجاد کن.
+
+## 31.2. قبل از توسعه هر ماژول
+
+برای هر ماژول ابتدا:
+
+- هدف
+- User Stories
+- صفحات
+- اجزای رابط
+- API Contracts
+- Database Changes
+- Permissions
+- Validation
+- Error States
+- Acceptance Criteria
+
+را مشخص کن.
+
+## 31.3. Development Quality
+
+- TypeScript Strict Mode
+- Reusable Components
+- Clean Code
+- Modular Architecture
+- No Unnecessary Dependencies
+- No Duplicate Components
+- No Dead Code
+- No Fake APIs
+- No Fake Data in Production
+- No Hardcoded Secrets
+- No Uncontrolled Global State
+
+## 31.4. Functional Requirements
+
+برای تمام اجزا:
+
+- Button باید عمل کند.
+- Form باید Submit واقعی داشته باشد.
+- Search باید نتیجه واقعی بدهد.
+- Filter باید کار کند.
+- Pagination باید درست کار کند.
+- Modal باید باز و بسته شود.
+- Dropdown باید درست کار کند.
+- Upload باید فایل را ذخیره کند.
+- Authentication باید واقعی باشد.
+- Dashboard باید از Backend داده بگیرد.
+- Charts باید بر اساس اطلاعات واقعی باشند.
+- CRUD باید کامل باشد.
+
+## 31.5. Error & Empty States
+
+برای تمام صفحات تعریف کن:
+
+- Loading
+- Empty State
+- Error State
+- Success State
+- Unauthorized
+- Forbidden
+- Not Found
+- Network Error
+
+## 31.6. Testing
+
+برای هر ماژول:
+
+- Unit Tests
+- Integration Tests
+- E2E Tests
+- API Tests
+- Responsive Tests
+- Accessibility Tests
+- Security Tests
+
+سناریوهای زیر باید تست شوند:
+
+- کاربر بدون مجوز
+- کاربر لاگین‌شده
+- مشتری با دسترسی محدود
+- مدیر با دسترسی کامل
+- ارسال فرم نامعتبر
+- درخواست تکراری
+- خطای شبکه
+- خطای دیتابیس
+- آپلود فایل نامعتبر
+- عملیات هم‌زمان
+- تغییر نقش کاربر
+- دسترسی بین دو مشتری متفاوت
+
+---
+
+# PART 32 — ACCEPTANCE CRITERIA
+
+پروژه فقط زمانی قابل قبول است که شرایط زیر برقرار باشند:
+
+### Public Website
+
+- تمام صفحات اصلی وجود داشته باشند.
+- طراحی در موبایل و دسکتاپ صحیح باشد.
+- تمام لینک‌ها کار کنند.
+- زبان‌ها درست نمایش داده شوند.
+- RTL و LTR صحیح باشد.
+- لوگو بدون تغییر شکل نمایش داده شود.
+- CMS محتوای واقعی را مدیریت کند.
+- SEO پایه پیاده‌سازی شده باشد.
+
+### Pricing
+
+- مراحل قابل انتخاب باشند.
+- قیمت از دیتابیس دریافت شود.
+- تغییر قیمت در Admin اعمال شود.
+- محاسبات صحیح باشند.
+- درخواست ثبت شود.
+- Lead در CRM ایجاد شود.
+- ایمیل واقعی ارسال شود یا وضعیت عدم پیکربندی صریح نمایش داده شود.
+
+### CRM
+
+- مشتری ایجاد شود.
+- Lead ثبت شود.
+- Pipeline تغییر وضعیت دهد.
+- Proposal ذخیره شود.
+- فعالیت‌ها ثبت شوند.
+- دسترسی نقش‌ها اعمال شود.
+
+### Projects
+
+- پروژه ساخته شود.
+- Task ساخته شود.
+- اعضا تخصیص داده شوند.
+- وضعیت تغییر کند.
+- پیشرفت محاسبه شود.
+- فایل‌ها کنترل دسترسی داشته باشند.
+
+### Client Portal
+
+- مشتری فقط اطلاعات مجاز خود را ببیند.
+- بازخورد ثبت شود.
+- تأیید ثبت شود.
+- فایل‌ها به شکل امن نمایش داده شوند.
+
+### Finance
+
+- فاکتور ذخیره شود.
+- مبلغ‌ها درست محاسبه شوند.
+- پرداخت‌ها ثبت شوند.
+- گزارش مالی با داده واقعی تولید شود.
+
+### Security
+
+- تست RLS انجام شود.
+- تست مجوزها انجام شود.
+- Secretها افشا نشوند.
+- فایل‌های خصوصی بدون مجوز قابل دسترسی نباشند.
+- خطاها اطلاعات حساس را افشا نکنند.
+
+---
+
+# PART 33 — FINAL DELIVERY DOCUMENTATION
+
+در پایان هر مرحله، مستندات به‌روز شوند.
+
+فایل‌های پیشنهادی:
+
+1. README.md
+2. PROJECT_OVERVIEW.md
+3. ARCHITECTURE.md
+4. DATABASE_SCHEMA.md
+5. API_DOCUMENTATION.md
+6. SECURITY.md
+7. DESIGN_SYSTEM.md
+8. ROUTE_MAP.md
+9. USER_ROLES.md
+10. IMPLEMENTATION_STATUS.md
+11. TEST_REPORT.md
+12. DEPLOYMENT_GUIDE.md
+13. ENVIRONMENT_VARIABLES.md
+14. CHANGELOG.md
+
+در مستندات مشخص کن:
+
+- چه چیزی ساخته شده؟
+- چه چیزی تست شده؟
+- چه چیزی هنوز باقی مانده؟
+- چه سرویس‌هایی متصل هستند؟
+- چه سرویس‌هایی نیازمند API Key هستند؟
+- چه قسمت‌هایی به‌صورت Coming Soon هستند؟
+- چه محدودیت‌هایی وجود دارد؟
+- چه مشکلاتی شناسایی شده‌اند؟
+
+هیچ قابلیتی را صرفاً به دلیل ایجاد فایل یا صفحه، Completed اعلام نکن.
+
+Completed فقط زمانی ثبت شود که عملکرد واقعی آن تست شده باشد.
+
+---
+
+# PART 34 — FINAL INSTRUCTION TO GOOGLE AI STUDIO
+
+اکنون با توجه به تمام مشخصات این سند، توسعه پروژه EDX را آغاز کن.
+
+اولویت تو اجرای دقیق این دستورالعمل است.
+
+من از تو یک طرح مفهومی، تصویر، Mockup یا صفحه نمایشی نمی‌خواهم. خروجی باید یک محصول نرم‌افزاری واقعی، قابل توسعه، امن، Responsive و دارای معماری حرفه‌ای باشد.
+
+## دستور اجرای نهایی
+
+1. ابتدا محیط و پروژه را بررسی کن.
+2. اگر پروژه موجود است، بدون تخریب ساختار قبلی آن را ادامه بده.
+3. محدودیت‌های اجرایی محیط را مشخص کن.
+4. معماری نهایی را طراحی کن.
+5. Design System را بساز.
+6. صفحات عمومی را پیاده‌سازی کن.
+7. Backend و Database را متصل کن.
+8. Pricing Engine را واقعی بساز.
+9. CRM را پیاده‌سازی کن.
+10. Project Operations را پیاده‌سازی کن.
+11. Client Portal را پیاده‌سازی کن.
+12. Finance و Support را توسعه بده.
+13. پنل مدیریت را تکمیل کن.
+14. Coming Soon را با وضعیت صحیح نمایش بده.
+15. قابلیت‌های امنیتی را پیاده‌سازی کن.
+16. تست‌های لازم را اجرا کن.
+17. مشکلات را اصلاح کن.
+18. مستندات را تولید و به‌روز کن.
+
+### اولویت طراحی
+
+در تمام بخش‌ها، طراحی باید در سطح یک محصول دیجیتال Premium باشد.
+
+از کامپوننت‌های مدرن، سه‌بعدی، تعاملی و انیمیشن‌های باکیفیت استفاده کن.
+
+صفحه اصلی باید از نظر بصری تأثیرگذار باشد.
+
+صفحات داخلی باید از یک Design System یکپارچه پیروی کنند.
+
+داشبوردها باید خوانا، کاربردی و حرفه‌ای باشند.
+
+طراحی نباید قربانی افکت‌های بصری شود.
+
+### اولویت عملکرد
+
+- عملکرد واقعی
+- امنیت
+- تجربه کاربری
+- سرعت
+- توسعه‌پذیری
+- دسترس‌پذیری
+- سازگاری موبایل
+- قابلیت نگهداری
+
+### ممنوعیت‌ها
+
+- طراحی قالبی و تکراری
+- استفاده از متن‌های Lorem Ipsum
+- داده‌های ساختگی در Production
+- دکمه‌های بدون عملکرد
+- نمودارهای غیرواقعی
+- قیمت‌های غیرقابل مدیریت
+- ادعاهای تجاری اثبات‌نشده
+- اطلاعات مشتریان نمایشی
+- دسترسی ناامن به دیتابیس
+- افکت‌های سنگین و غیرضروری
+- کپی مستقیم از سایت‌های مرجع
+- نمایش محصولات آماده‌نشده به‌عنوان محصول فعال
+- ساخت صفحات ناقص با برچسب Completed
+
+### Definition of Done
+
+پروژه زمانی تکمیل‌شده محسوب می‌شود که:
+
+- صفحات اصلی پیاده‌سازی شده باشند.
+- ماژول‌های فاز جاری عملکرد واقعی داشته باشند.
+- ارتباط دیتابیس و Backend برقرار باشد.
+- نقش‌ها و دسترسی‌ها درست باشند.
+- فرم‌ها و گردش‌های اصلی تست شده باشند.
+- طراحی Responsive باشد.
+- خطاهای بحرانی برطرف شده باشند.
+- مستندات وجود داشته باشند.
+- وضعیت قابلیت‌های آماده و آماده‌نشده شفاف باشد.
+
+**هدف نهایی: ساخت EDX به‌عنوان یک برند دیجیتال حرفه‌ای و یک پلتفرم یکپارچه برای ارائه خدمات، جذب مشتری، مدیریت پروژه و توسعه راهکارهای نرم‌افزاری.**
+
+END OF MASTER SPECIFICATION

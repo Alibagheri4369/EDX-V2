@@ -1,0 +1,6 @@
+{
+  "name": "EDX Digital Ecosystem",
+  "description": "EDX — Engineering, Development, Experience. Premium digital agency platform, interactive pricing intelligence, CRM, project operations, client portal, finance, support, and CMS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

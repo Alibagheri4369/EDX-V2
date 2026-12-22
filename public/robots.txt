@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /app/
+Disallow: /portal
+Disallow: /login
+Disallow: /api/
+
+Sitemap: https://ais-pre-lmjx7crqtr4vi3wctsgw3v-29429310585.us-west1.run.app/sitemap.xml

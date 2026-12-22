@@ -1,0 +1,360 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "project_manager", "sales_manager", "developer", "designer", "finance_manager", "support_agent", "content_manager"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII profile and role record for authenticated users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["client", "super_admin", "admin", "project_manager", "sales_manager", "developer", "designer", "finance_manager", "support_agent", "content_manager"] },
+        "locale": { "type": "string", "enum": ["fa", "en", "de"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateContact": {
+      "title": "UserPrivateContact",
+      "description": "Isolated PII contact record for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "company": { "type": "string", "maxLength": 120 },
+        "country": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "CRM lead generated from public forms or manually added by staff.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "businessName": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "preferredChannel": { "type": "string", "maxLength": 40 },
+        "source": { "type": "string", "enum": ["pricing_wizard", "contact_form", "consultation", "ai_advisor", "manual", "marketplace"] },
+        "service": { "type": "string", "maxLength": 100 },
+        "budget": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "qualified", "consultation", "proposal", "negotiation", "contract", "won", "lost"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "trackingCode": { "type": "string", "maxLength": 32 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "estimatedMin": { "type": "number" },
+        "estimatedMax": { "type": "number" },
+        "currency": { "type": "string", "enum": ["TOMAN", "USD", "EUR"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "source", "status", "priority", "trackingCode", "createdAt", "updatedAt"]
+    },
+    "PricingRequest": {
+      "title": "PricingRequest",
+      "description": "Submitted EDX Pricing Intelligence estimate request.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "businessName": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "preferredChannel": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "timeline": { "type": "string", "maxLength": 80 },
+        "projectType": { "type": "string", "maxLength": 64 },
+        "devMethod": { "type": "string", "maxLength": 64 },
+        "designLevel": { "type": "string", "maxLength": 64 },
+        "pageCount": { "type": "number" },
+        "languagesCount": { "type": "number" },
+        "selectedFeatureIds": { "type": "array" },
+        "currency": { "type": "string", "enum": ["TOMAN", "USD", "EUR"] },
+        "estimatedMin": { "type": "number" },
+        "estimatedMax": { "type": "number" },
+        "estimatedWeeksMin": { "type": "number" },
+        "estimatedWeeksMax": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "reviewed", "proposal_sent", "accepted", "archived"] },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "privacyConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "fullName", "email", "projectType", "currency", "estimatedMin", "estimatedMax", "status", "privacyConsent", "createdAt", "updatedAt"]
+    },
+    "PricingConfig": {
+      "title": "PricingConfig",
+      "description": "Admin-managed dynamic pricing rules and exchange rates.",
+      "type": "object",
+      "properties": {
+        "currencyRates": { "type": "object" },
+        "baseMultipliers": { "type": "object" },
+        "options": { "type": "array" },
+        "discountCodes": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["currencyRates", "updatedAt"]
+    },
+    "ClientRecord": {
+      "title": "ClientRecord",
+      "description": "Active EDX client account.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "paused", "completed", "archived"] },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "status", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Client project record tracked across operations and portal.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 64 },
+        "clientName": { "type": "string", "maxLength": 140 },
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["discovery", "planning", "design", "development", "testing", "deployment", "completed", "on_hold"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "progress": { "type": "number" },
+        "budget": { "type": "number" },
+        "spent": { "type": "number" },
+        "currency": { "type": "string", "enum": ["TOMAN", "USD", "EUR"] },
+        "deadline": { "type": "string", "maxLength": 32 },
+        "managerName": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "clientUid", "status", "progress", "budget", "currency", "createdAt", "updatedAt"]
+    },
+    "ProjectTask": {
+      "title": "ProjectTask",
+      "description": "Task inside a project subcollection.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["backlog", "in_progress", "review", "done"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "assignee": { "type": "string", "maxLength": 100 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "status", "priority", "createdAt", "updatedAt"]
+    },
+    "VisualApproval": {
+      "title": "VisualApproval",
+      "description": "Pinned feedback comment on a project visual preview.",
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "version": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["open", "addressed", "approved"] },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["x", "y", "comment", "status", "authorUid", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Financial invoice issued to a client.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "maxLength": 40 },
+        "clientName": { "type": "string", "maxLength": 140 },
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "projectTitle": { "type": "string", "maxLength": 160 },
+        "amount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["TOMAN", "USD", "EUR"] },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["draft", "sent", "partial", "paid", "overdue", "cancelled"] },
+        "description": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNumber", "clientUid", "amount", "paidAmount", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support ticket with SLA priority.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["technical", "billing", "change_request", "general"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "status": { "type": "string", "enum": ["open", "in_progress", "waiting_client", "resolved", "closed"] },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "category", "priority", "status", "message", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "CmsItem": {
+      "title": "CmsItem",
+      "description": "Publicly readable CMS record for services, portfolio, products, academy, FAQs, team, KB.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["service", "portfolio", "product", "academy", "faq", "team", "kb", "testimonial"] },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleFa": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "titleDe": { "type": "string", "maxLength": 200 },
+        "summaryFa": { "type": "string", "maxLength": 1200 },
+        "summaryEn": { "type": "string", "maxLength": 1200 },
+        "summaryDe": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["published", "coming_soon", "draft", "demo"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "slug", "status", "updatedAt"]
+    },
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Coming Soon product waitlist subscription.",
+      "type": "object",
+      "properties": {
+        "productSlug": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 180 },
+        "name": { "type": "string", "maxLength": 120 },
+        "locale": { "type": "string", "enum": ["fa", "en", "de"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productSlug", "email", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact form message.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "businessName": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "service": { "type": "string", "maxLength": 100 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "privacyConsent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["new", "read", "replied", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "subject", "message", "privacyConsent", "status", "createdAt"]
+    },
+    "Consultation": {
+      "title": "Consultation",
+      "description": "Scheduled consultation booking.",
+      "type": "object",
+      "properties": {
+        "topic": { "type": "string", "maxLength": 140 },
+        "date": { "type": "string", "maxLength": 20 },
+        "slot": { "type": "string", "maxLength": 20 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topic", "date", "slot", "fullName", "email", "status", "createdAt"]
+    },
+    "PublicSlot": {
+      "title": "PublicSlot",
+      "description": "Non-PII marker indicating a consultation slot is occupied.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "maxLength": 20 },
+        "slot": { "type": "string", "maxLength": 20 },
+        "booked": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "slot", "booked", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Internal project expense record (admin/staff only).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "projectTitle": { "type": "string", "maxLength": 160 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["TOMAN", "USD", "EUR"] },
+        "category": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "amount", "currency", "category", "createdAt"]
+    },
+    "Proposal": {
+      "title": "Proposal",
+      "description": "Sales proposal linked to a client/lead.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "clientName": { "type": "string", "maxLength": 140 },
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["TOMAN", "USD", "EUR"] },
+        "timeline": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["draft", "sent", "accepted", "rejected"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "clientUid", "amount", "currency", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin role grants" },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Non-PII user profiles" },
+    "/users/{uid}/private/contact": { "schema": { "$ref": "#/entities/UserPrivateContact" }, "description": "Isolated PII user contact info" },
+    "/leads/{leadId}": { "schema": { "$ref": "#/entities/Lead" }, "description": "CRM leads" },
+    "/pricing_requests/{requestId}": { "schema": { "$ref": "#/entities/PricingRequest" }, "description": "Pricing wizard submissions" },
+    "/pricing_config/{docId}": { "schema": { "$ref": "#/entities/PricingConfig" }, "description": "Dynamic pricing rules" },
+    "/clients/{clientId}": { "schema": { "$ref": "#/entities/ClientRecord" }, "description": "CRM clients" },
+    "/projects/{projectId}": { "schema": { "$ref": "#/entities/Project" }, "description": "Projects" },
+    "/projects/{projectId}/tasks/{taskId}": { "schema": { "$ref": "#/entities/ProjectTask" }, "description": "Project tasks" },
+    "/projects/{projectId}/approvals/{approvalId}": { "schema": { "$ref": "#/entities/VisualApproval" }, "description": "Visual feedback pins" },
+    "/proposals/{proposalId}": { "schema": { "$ref": "#/entities/Proposal" }, "description": "Sales proposals" },
+    "/invoices/{invoiceId}": { "schema": { "$ref": "#/entities/Invoice" }, "description": "Invoices" },
+    "/expenses/{expenseId}": { "schema": { "$ref": "#/entities/Expense" }, "description": "Internal project expenses" },
+    "/tickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Support tickets" },
+    "/cms_items/{itemId}": { "schema": { "$ref": "#/entities/CmsItem" }, "description": "Public CMS entries" },
+    "/contact_messages/{msgId}": { "schema": { "$ref": "#/entities/ContactMessage" }, "description": "Contact messages" },
+    "/consultations/{bookingId}": { "schema": { "$ref": "#/entities/Consultation" }, "description": "Consultation bookings" },
+    "/public_slots/{slotKey}": { "schema": { "$ref": "#/entities/PublicSlot" }, "description": "Non-PII occupied consultation slots" },
+    "/product_waitlist/{entryId}": { "schema": { "$ref": "#/entities/WaitlistEntry" }, "description": "Coming Soon waitlist signups" },
+    "/academy_inquiries/{entryId}": { "schema": { "$ref": "#/entities/WaitlistEntry" }, "description": "Academy inquiries" }
+  }
+}
