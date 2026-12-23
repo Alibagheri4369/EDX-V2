@@ -112,24 +112,24 @@ export const InfoPage: React.FC<{ pageKey: InfoPageKind }> = ({ pageKey }) => {
   const Icon = data.icon;
 
   return (
-    <div className="bg-[#FAF8F4] text-[#2D2824]">
+    <div className="bg-[#F6F8FA] text-[#18212A]">
       <PageLandingHero
         kicker={data.badge}
         title={data.title}
         subtitle={data.subtitle}
-        image={EDX_ASSETS.heroLandingPricing}
+        image={pageKey === 'payment-methods' ? EDX_ASSETS.heroPricingTopic : EDX_ASSETS.heroContactTopic}
         imageAlt={data.title}
         scrollTargetId="info-content"
         scrollLabel="مطالعه جزئیات"
         breadcrumb={
-          <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-[#766D64]">
-            <Link to="/" className="hover:text-[#2D2824]">صفحه اصلی</Link>
+          <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-[#64717D]">
+            <Link to="/" className="hover:text-[#0F5E72]">صفحه اصلی</Link>
             <span>/</span>
-            <span className="font-semibold text-[#2D2824]">{data.title}</span>
+            <span className="font-semibold text-[#18212A]">{data.title}</span>
           </nav>
         }
         actions={
-          <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/90 border border-[#2D2824]/12 text-[#B57D00] shadow-xs">
+          <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/92 border border-[#18212A]/12 text-[#0F5E72] shadow-xs">
             <Icon className="h-5 w-5" />
           </div>
         }
@@ -140,10 +140,10 @@ export const InfoPage: React.FC<{ pageKey: InfoPageKind }> = ({ pageKey }) => {
           {data.sections.map((sec) => (
             <article
               key={sec.title}
-              className="rounded-3xl border border-[#2D2824]/10 bg-white p-6 sm:p-8 shadow-2xs space-y-3"
+              className="rounded-3xl border border-[#18212A]/10 bg-white p-6 sm:p-8 shadow-2xs space-y-3"
             >
-              <h2 className="text-lg sm:text-xl font-extrabold text-[#2D2824]">{sec.title}</h2>
-              <div className="space-y-3 text-sm leading-8 text-[#534B44]">
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#18212A]">{sec.title}</h2>
+              <div className="space-y-3 text-sm leading-8 text-[#43505C]">
                 {sec.body.map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
@@ -151,12 +151,12 @@ export const InfoPage: React.FC<{ pageKey: InfoPageKind }> = ({ pageKey }) => {
             </article>
           ))}
 
-          <div className="rounded-3xl border border-[#2D2824]/10 bg-[#F4EFE6] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="rounded-3xl border border-[#18212A]/10 bg-[#ECF1F5] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="h-5 w-5 text-[#B57D00] shrink-0 mt-1" />
+              <ShieldCheck className="h-5 w-5 text-[#0F5E72] shrink-0 mt-1" />
               <div className="space-y-1">
-                <div className="text-sm font-bold text-[#2D2824]">سؤالی درباره قرارداد یا پرداخت دارید؟</div>
-                <p className="text-xs leading-6 text-[#766D64]">
+                <div className="text-sm font-bold text-[#18212A]">سؤالی درباره قرارداد یا پرداخت دارید؟</div>
+                <p className="text-xs leading-6 text-[#64717D]">
                   پیش از ثبت سفارش می‌توانید جزئیات را در صفحه تماس یا بخش هزینه تقریبی پروژه بررسی کنید.
                 </p>
               </div>

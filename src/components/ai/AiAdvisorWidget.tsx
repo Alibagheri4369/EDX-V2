@@ -84,19 +84,19 @@ export const AiAdvisorWidget: React.FC = () => {
             exit={{ opacity: 0, scale: 0.45, y: 22, rotate: -1, filter: 'blur(6px)' }}
             transition={{ type: 'spring', stiffness: 380, damping: 25, mass: 0.72 }}
             style={{ transformOrigin: 'bottom left' }}
-            className="mb-3.5 w-[min(380px,calc(100vw-2.25rem))] rounded-3xl border border-[#2D2824]/15 bg-white shadow-[0_28px_70px_-18px_rgba(32,26,22,0.34)] overflow-hidden flex flex-col"
+            className="mb-3.5 w-[min(380px,calc(100vw-2.25rem))] rounded-3xl border border-[#18212A]/15 bg-white shadow-[0_28px_70px_-18px_rgba(16,32,46,0.32)] overflow-hidden flex flex-col"
             role="dialog"
             aria-label="گفت‌وگو با مشاور هوشمند EDX"
           >
-            {/* Refined Warm Bronze + Gold Header */}
-            <div className="px-4 py-3.5 bg-gradient-to-l from-[#352F29] via-[#2D2824] to-[#3B332C] text-[#FAF8F4] flex items-center justify-between gap-3 border-b border-[#FFC400]/25">
+            {/* Refined Deep Slate-Teal Header */}
+            <div className="px-4 py-3.5 bg-gradient-to-l from-[#13222E] via-[#172A38] to-[#1D3546] text-[#F6F8FA] flex items-center justify-between gap-3 border-b border-[#2DD4BF]/25">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFE055] to-[#F2AE00] text-[#2D2824] shadow-xs shrink-0">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5EEAD4] to-[#0F5E72] text-[#0E1821] shadow-xs shrink-0">
                   <RiSparkling2Fill className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
                   <div className="text-xs font-extrabold truncate">مشاوره سریع پروژه · EDX</div>
-                  <div className="text-[11px] text-[#E6DFD3]/80 truncate">
+                  <div className="text-[11px] text-[#CBD5E1]/85 truncate">
                     راهنمای انتخاب مسیر، امکانات و حدود هزینه
                   </div>
                 </div>
@@ -112,7 +112,7 @@ export const AiAdvisorWidget: React.FC = () => {
             </div>
 
             {/* Messages */}
-            <div className="p-4 space-y-3 max-h-[330px] overflow-y-auto bg-[#FAF8F4]">
+            <div className="p-4 space-y-3 max-h-[330px] overflow-y-auto bg-[#F6F8FA]">
               {history.map((turn, idx) => (
                 <motion.div
                   key={idx}
@@ -124,8 +124,8 @@ export const AiAdvisorWidget: React.FC = () => {
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-6 ${
                       turn.role === 'user'
-                        ? 'bg-[#36302B] text-[#FAF8F4] rounded-es-sm shadow-xs'
-                        : 'bg-white border border-[#2D2824]/10 text-[#2D2824] rounded-ee-sm shadow-2xs'
+                        ? 'bg-[#0F5E72] text-white rounded-es-sm shadow-xs'
+                        : 'bg-white border border-[#18212A]/10 text-[#18212A] rounded-ee-sm shadow-2xs'
                     }`}
                   >
                     {turn.text}
@@ -133,7 +133,7 @@ export const AiAdvisorWidget: React.FC = () => {
                 </motion.div>
               ))}
               {loading && (
-                <div className="text-[11px] text-[#B57D00] font-semibold px-1">
+                <div className="text-[11px] text-[#0F5E72] font-semibold px-1">
                   در حال آماده‌سازی پاسخ...
                 </div>
               )}
@@ -142,7 +142,7 @@ export const AiAdvisorWidget: React.FC = () => {
 
             {/* Starter Prompts */}
             {history.length <= 2 && (
-              <div className="px-4 py-2.5 bg-white border-t border-[#2D2824]/[0.08] flex flex-wrap gap-1.5">
+              <div className="px-4 py-2.5 bg-white border-t border-[#18212A]/[0.08] flex flex-wrap gap-1.5">
                 {STARTERS.map((q, idx) => (
                   <motion.button
                     key={q}
@@ -151,7 +151,7 @@ export const AiAdvisorWidget: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.08 + idx * 0.05 }}
                     onClick={() => void sendMessage(q)}
-                    className="text-start text-[11px] px-2.5 py-1.5 rounded-xl border border-[#2D2824]/12 bg-[#FAF8F4] hover:border-[#B57D00]/60 hover:bg-[#FFF9E6] text-[#2D2824] transition-colors cursor-pointer"
+                    className="text-start text-[11px] px-2.5 py-1.5 rounded-xl border border-[#18212A]/12 bg-[#F6F8FA] hover:border-[#0F5E72]/50 hover:bg-[#ECF5F8] text-[#18212A] transition-colors cursor-pointer"
                   >
                     {q}
                   </motion.button>
@@ -160,11 +160,11 @@ export const AiAdvisorWidget: React.FC = () => {
             )}
 
             {/* Quick Handoff Strip */}
-            <div className="px-4 py-2 bg-[#F4EFE6] border-t border-[#2D2824]/[0.08] flex items-center justify-between text-[11px]">
+            <div className="px-4 py-2 bg-[#ECF1F5] border-t border-[#18212A]/[0.08] flex items-center justify-between text-[11px]">
               <Link
                 to="/pricing"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center gap-1 font-bold text-[#B57D00] hover:text-[#2D2824]"
+                className="inline-flex items-center gap-1 font-bold text-[#0F5E72] hover:text-[#18212A]"
               >
                 <RiCalculatorLine className="h-3.5 w-3.5" />
                 <span>هزینه تقریبی پروژه</span>
@@ -172,7 +172,7 @@ export const AiAdvisorWidget: React.FC = () => {
               <Link
                 to="/contact"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center gap-1 font-bold text-[#2D2824] hover:text-[#B57D00]"
+                className="inline-flex items-center gap-1 font-bold text-[#18212A] hover:text-[#0F5E72]"
               >
                 <span>گفت‌وگو با کارشناس</span>
                 <RiArrowLeftUpLine className="h-3.5 w-3.5" />
@@ -185,20 +185,20 @@ export const AiAdvisorWidget: React.FC = () => {
                 e.preventDefault();
                 void sendMessage();
               }}
-              className="p-3 bg-white border-t border-[#2D2824]/10 flex items-center gap-2"
+              className="p-3 bg-white border-t border-[#18212A]/10 flex items-center gap-2"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="نیاز پروژه را کوتاه بنویسید..."
-                className="flex-1 min-w-0 min-h-[40px] px-3.5 rounded-xl border border-[#2D2824]/14 bg-[#FAF8F4] text-xs text-[#2D2824] placeholder:text-[#766D64] focus:outline-none focus:border-[#B57D00]"
+                className="flex-1 min-w-0 min-h-[40px] px-3.5 rounded-xl border border-[#18212A]/14 bg-[#F6F8FA] text-xs text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
               />
               <button
                 type="submit"
                 disabled={loading || input.trim().length < 2}
                 aria-label="ارسال سوال"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFD633] to-[#F2AE00] text-[#2D2824] hover:brightness-105 disabled:opacity-45 cursor-pointer shrink-0 shadow-xs"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFD43B] to-[#E6A200] text-[#18212A] hover:brightness-105 disabled:opacity-45 cursor-pointer shrink-0 shadow-xs"
               >
                 <RiSendPlane2Fill className="h-4 w-4 rotate-180" />
               </button>
@@ -220,18 +220,18 @@ export const AiAdvisorWidget: React.FC = () => {
           aria-label={open ? 'بستن راهنمای پروژه EDX' : 'مشاوره آنلاین پروژه EDX'}
           className={`relative inline-flex h-[54px] w-[54px] items-center justify-center rounded-2xl border transition-colors duration-300 cursor-pointer overflow-hidden ${
             open
-              ? 'bg-gradient-to-br from-[#FFE055] via-[#FFC400] to-[#EE9F00] border-[#FFF3B0]/80 text-[#2D2824] shadow-[0_18px_40px_-8px_rgba(225,165,0,0.55)]'
-              : 'bg-gradient-to-br from-[#352F29] via-[#2D2824] to-[#1F1A16] border-[#FFC400]/45 text-[#FFD633] shadow-[0_16px_38px_-10px_rgba(32,26,22,0.45)] hover:border-[#FFC400]/80'
+              ? 'bg-gradient-to-br from-[#FFD43B] via-[#F2B200] to-[#E09B00] border-[#FFF3B0]/80 text-[#18212A] shadow-[0_18px_40px_-8px_rgba(225,165,0,0.48)]'
+              : 'bg-gradient-to-br from-[#172834] via-[#111D26] to-[#0C161D] border-[#2DD4BF]/40 text-[#5EEAD4] shadow-[0_16px_38px_-10px_rgba(12,24,34,0.52)] hover:border-[#2DD4BF]/80'
           }`}
         >
-          {/* Expanding Gold Ring Burst on Open */}
+          {/* Expanding Ring Burst on Open */}
           {open && (
             <motion.span
               key="open-burst"
               initial={{ scale: 0.4, opacity: 0.85 }}
               animate={{ scale: 1.65, opacity: 0 }}
               transition={{ duration: 0.48, ease: 'easeOut' }}
-              className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-[#2D2824]/35"
+              className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-[#18212A]/35"
               aria-hidden="true"
             />
           )}
@@ -240,7 +240,7 @@ export const AiAdvisorWidget: React.FC = () => {
           <span
             aria-hidden="true"
             className={`pointer-events-none absolute inset-[3px] rounded-[13px] border transition-colors duration-300 ${
-              open ? 'border-[#2D2824]/15' : 'border-[#FFC400]/22'
+              open ? 'border-[#18212A]/15' : 'border-[#2DD4BF]/25'
             }`}
           />
 

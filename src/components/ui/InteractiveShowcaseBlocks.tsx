@@ -7,11 +7,11 @@ import type { SpecializedWebCardItem } from '../../data/catalog';
 export type TileTint = 'amber' | 'sky' | 'emerald' | 'violet' | 'stone';
 
 const TINT_GRADIENT: Record<TileTint, string> = {
-  amber: 'from-[#FFFDF8] via-[#FFF9EC]/90 to-[#FEF3D4]/85',
+  amber: 'from-[#FFFFFF] via-[#F7FAFC]/92 to-[#EDF4F7]/86',
   sky: 'from-[#FBFDFE] via-[#F2F7FC]/92 to-[#E8F1FA]/85',
   emerald: 'from-[#FBFEFC] via-[#F1F9F4]/92 to-[#E7F5EC]/85',
   violet: 'from-[#FDFBFE] via-[#F6F2FC]/92 to-[#EFE8FA]/85',
-  stone: 'from-[#FFFFFF] via-[#FAF7F1]/92 to-[#F4EFE6]/88',
+  stone: 'from-[#FFFFFF] via-[#F6F8FA]/92 to-[#ECF1F5]/88',
 };
 
 interface InteractiveSpotlightTileProps {
@@ -24,14 +24,14 @@ interface InteractiveSpotlightTileProps {
 
 /**
  * Tactile 21st.dev / Magic UI inspired light studio card:
- * pointer-tracked warm sheen, subtle contextual background image,
- * soft category color scrim, and warm Espresso-Graphite hairline border.
+ * pointer-tracked mineral teal sheen, subtle contextual background image,
+ * soft category color scrim, and crisp slate hairline border.
  */
 export const InteractiveSpotlightTile: React.FC<InteractiveSpotlightTileProps> = ({
   children,
   className = '',
   backdropSrc,
-  accentColor = 'rgba(255, 196, 0, 0.13)',
+  accentColor = 'rgba(15, 94, 114, 0.13)',
   tint = 'stone',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -52,8 +52,14 @@ export const InteractiveSpotlightTile: React.FC<InteractiveSpotlightTileProps> =
       onMouseLeave={() => setHovered(false)}
       whileHover={{ y: -3 }}
       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-      className={`group relative overflow-hidden rounded-3xl border border-[#2D2824]/[0.10] bg-white shadow-[0_10px_30px_-16px_rgba(45,40,36,0.10)] hover:border-[#B57D00]/45 hover:shadow-[0_18px_42px_-18px_rgba(45,40,36,0.18)] transition-colors duration-300 ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-[#18212A]/[0.12] bg-white shadow-[0_14px_38px_-18px_rgba(24,33,42,0.12)] hover:border-[#0F5E72]/50 hover:shadow-[0_22px_50px_-20px_rgba(15,94,114,0.20)] transition-all duration-300 ${className}`}
     >
+      {/* Top Luminous Teal-to-Gold Hairline Accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-8 top-0 z-20 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#0F5E72]/70 to-transparent opacity-55 group-hover:opacity-100 transition-opacity"
+      />
+
       {backdropSrc ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
@@ -61,23 +67,35 @@ export const InteractiveSpotlightTile: React.FC<InteractiveSpotlightTileProps> =
             alt=""
             loading="lazy"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover opacity-[0.11] group-hover:opacity-[0.17] group-hover:scale-[1.04] transition-all duration-500"
+            className="h-full w-full object-cover opacity-[0.22] group-hover:opacity-[0.30] group-hover:scale-[1.05] transition-all duration-500"
           />
           <div className={`absolute inset-0 bg-gradient-to-t ${TINT_GRADIENT[tint]}`} />
         </div>
       ) : (
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${TINT_GRADIENT[tint]} opacity-55`}
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${TINT_GRADIENT[tint]} opacity-70`}
         />
       )}
+
+      {/* Subtle architectural dot matrix on top */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 opacity-[0.16]"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(24,33,42,0.25) 1px, transparent 1px)',
+          backgroundSize: '18px 18px',
+          maskImage: 'linear-gradient(to bottom, black 10%, transparent 95%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 10%, transparent 95%)',
+        }}
+      />
 
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
           opacity: hovered ? 1 : 0,
-          background: `radial-gradient(380px circle at ${coords.x}px ${coords.y}px, ${accentColor}, transparent 70%)`,
+          background: `radial-gradient(400px circle at ${coords.x}px ${coords.y}px, ${accentColor}, transparent 72%)`,
         }}
       />
 
@@ -115,7 +133,7 @@ export function SegmentedTabs<T extends string>({
     <div
       dir={dir}
       role="tablist"
-      className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl sm:rounded-full border border-[#2D2824]/[0.10] bg-[#F4EFE6]/90 p-1.5 ${className}`}
+      className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl sm:rounded-full border border-[#18212A]/[0.10] bg-[#ECF1F5]/95 p-1.5 ${className}`}
     >
       {options.map((opt) => {
         const active = opt.id === value;
@@ -127,14 +145,14 @@ export function SegmentedTabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(opt.id)}
             className={`relative z-10 min-h-[38px] rounded-xl sm:rounded-full px-3.5 sm:px-4 py-1.5 text-[11.5px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-              active ? 'text-[#FAF8F4]' : 'text-[#534B44] hover:text-[#2D2824]'
+              active ? 'text-[#F8FAFC]' : 'text-[#43505C] hover:text-[#0F5E72]'
             }`}
           >
             {active && (
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                className="absolute inset-0 -z-10 rounded-xl sm:rounded-full bg-[#36302B] shadow-xs"
+                className="absolute inset-0 -z-10 rounded-xl sm:rounded-full bg-[#0F5E72] shadow-xs"
               />
             )}
             <span>{opt.label}</span>
@@ -154,7 +172,6 @@ interface IndustryAccordionDeckProps {
 
 /**
  * Algorithmic Horizontal Expanding Accordion Deck (Desktop) + Clean Interactive Blade Accordion (Mobile/Tablet).
- * Eliminates vertical card sprawl while highlighting every industry specialty with tailored visual proof.
  */
 export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
   items,
@@ -167,7 +184,7 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
   return (
     <div className="space-y-4">
       {/* Desktop Interactive Expanding Accordion Strip (lg+) */}
-      <div className="hidden lg:flex h-[468px] gap-2.5 select-none">
+      <div className="hidden lg:flex min-h-[500px] items-stretch gap-2.5 select-none">
         {items.map((card, idx) => {
           const isActive = idx === activeIndex;
           const Icon = icons[card.iconName] || fallbackIcon;
@@ -190,8 +207,8 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
               }}
               className={`relative overflow-hidden rounded-3xl border transition-shadow duration-300 cursor-pointer flex ${
                 isActive
-                  ? 'flex-[5.8] border-[#B57D00]/45 bg-white shadow-[0_22px_50px_-22px_rgba(45,40,36,0.22)]'
-                  : 'flex-[1] min-w-[86px] xl:min-w-[96px] border-[#2D2824]/12 bg-[#FAF8F4] hover:border-[#B57D00]/40 hover:bg-[#FFFDF8]'
+                  ? 'flex-[6.4] border-[#0F5E72]/45 bg-white shadow-[0_22px_50px_-22px_rgba(15,94,114,0.22)]'
+                  : 'flex-[1] min-w-[78px] xl:min-w-[90px] border-[#18212A]/12 bg-[#F2F6F9] hover:border-[#0F5E72]/45'
               }`}
             >
               {/* Subtle Ambient Background Image on Collapsed & Active Blade */}
@@ -201,14 +218,14 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
-                  isActive ? 'opacity-[0.10] scale-100' : 'opacity-[0.26] scale-105'
+                  isActive ? 'opacity-[0.07] scale-100' : 'opacity-[0.28] scale-105'
                 }`}
               />
               <div
                 className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
                   isActive
-                    ? 'bg-gradient-to-l from-white via-white/95 to-[#FFFDF7]/92'
-                    : 'bg-gradient-to-t from-[#241E19]/90 via-[#2D2620]/58 to-[#F4EFE6]/72'
+                    ? 'bg-gradient-to-l from-white via-white/95 to-[#F7FAFC]/92'
+                    : 'bg-gradient-to-t from-[#111E28]/92 via-[#192C3B]/65 to-[#EBF2F6]/75'
                 }`}
               />
 
@@ -218,39 +235,41 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.25 }}
-                  className="relative z-10 w-full grid grid-cols-12 gap-5 p-6 xl:p-7 items-center"
+                  className="relative z-10 w-full grid grid-cols-12 gap-5 p-5 xl:p-6 items-center"
                 >
-                  <div className="col-span-6 space-y-3.5">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFC400]/22 border border-[#FFC400]/45 text-[#2D2824] shrink-0">
-                        <Icon className="h-5 w-5 text-[#B57D00]" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-[11px] font-bold text-[#B57D00]">
-                          {card.accentLabel} · {String(idx + 1).padStart(2, '0')}
+                  <div className="col-span-7 flex flex-col justify-between gap-3 py-1">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center gap-3">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F5E72]/10 border border-[#0F5E72]/25 text-[#0F5E72] shrink-0">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-bold text-[#0F5E72]">
+                            {card.accentLabel} · {String(idx + 1).padStart(2, '0')}
+                          </div>
+                          <h3 className="text-lg xl:text-xl font-extrabold text-[#18212A] leading-snug">
+                            {card.title}
+                          </h3>
                         </div>
-                        <h3 className="text-lg xl:text-xl font-extrabold text-[#2D2824]">
-                          {card.title}
-                        </h3>
                       </div>
+
+                      <p className="text-xs font-semibold text-[#64717D]">{card.subtitle}</p>
+
+                      <ul className="space-y-1.5 pt-0.5 text-[12.5px] xl:text-[13px] text-[#43505C]">
+                        {card.bullets.map((b) => (
+                          <li key={b} className="flex items-start gap-2.5 leading-5.5">
+                            <span className="h-2 w-2 rounded-full bg-[#0F5E72] shrink-0 mt-1.5" />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <p className="text-xs font-semibold text-[#766D64]">{card.subtitle}</p>
-
-                    <ul className="space-y-2 pt-1 text-[12.5px] xl:text-[13px] text-[#534B44]">
-                      {card.bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2.5 leading-6">
-                          <span className="h-2 w-2 rounded-full bg-[#FFC400] border border-[#B57D00] shrink-0 mt-2" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="pt-2.5 flex flex-wrap items-center gap-2">
+                    <div className="pt-2 flex flex-nowrap items-center gap-2">
                       <Link
                         to={`/services/${card.slug}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] hover:brightness-105 px-4 text-xs font-extrabold text-[#2D2824] shadow-xs transition-all whitespace-nowrap shrink-0"
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#F2AE00] hover:brightness-105 px-4 text-xs font-extrabold text-[#18212A] shadow-xs transition-all whitespace-nowrap shrink-0"
                       >
                         <span>مشاهده و سفارش</span>
                         <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
@@ -258,15 +277,15 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                       <Link
                         to={`/pricing?type=${pricingType}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[#2D2824]/15 bg-white hover:border-[#B57D00]/55 px-3.5 text-xs font-bold text-[#2D2824] transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[#18212A]/15 bg-white hover:border-[#0F5E72]/55 hover:text-[#0F5E72] px-3.5 text-xs font-bold text-[#18212A] transition-colors whitespace-nowrap shrink-0"
                       >
-                        <Calculator className="h-3.5 w-3.5 text-[#B57D00] shrink-0" />
+                        <Calculator className="h-3.5 w-3.5 text-[#0F5E72] shrink-0" />
                         <span>هزینه تقریبی</span>
                       </Link>
                     </div>
                   </div>
 
-                  <div className="col-span-6 h-full max-h-[372px] overflow-hidden rounded-2xl border border-[#2D2824]/12 bg-[#F4EFE6] shadow-md">
+                  <div className="col-span-5 h-full min-h-[340px] max-h-[430px] overflow-hidden rounded-2xl border border-[#18212A]/12 bg-[#ECF1F5] shadow-md">
                     <img
                       src={card.image}
                       alt={card.title}
@@ -277,18 +296,18 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                 </motion.div>
               ) : (
                 <div className="relative z-10 w-full h-full flex flex-col items-center justify-between py-5 px-2 text-center">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/94 text-[#2D2824] border border-[#2D2824]/10 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
-                    <Icon className="h-4 w-4 text-[#B57D00]" />
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 text-[#0F5E72] border border-[#18212A]/10 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                    <Icon className="h-4 w-4" />
                   </span>
 
                   <div className="w-full px-1 flex flex-col items-center gap-2">
-                    <span className="h-0.5 w-5 rounded-full bg-[#FFC400]/80" aria-hidden="true" />
+                    <span className="h-0.5 w-5 rounded-full bg-[#38BDF8]/80" aria-hidden="true" />
                     <div className="text-[11.5px] xl:text-[12px] font-extrabold text-white drop-shadow-[0_1px_5px_rgba(0,0,0,0.75)] leading-5 text-center">
                       {card.title}
                     </div>
                   </div>
 
-                  <span className="font-mono text-[11px] font-bold text-[#FFD633] tabular-nums">
+                  <span className="font-mono text-[11px] font-bold text-[#7DD3FC] tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
@@ -310,8 +329,8 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
               key={card.slug}
               className={`rounded-2xl border overflow-hidden transition-colors ${
                 isOpen
-                  ? 'border-[#B57D00]/45 bg-white shadow-sm'
-                  : 'border-[#2D2824]/10 bg-white/85'
+                  ? 'border-[#0F5E72]/45 bg-white shadow-sm'
+                  : 'border-[#18212A]/10 bg-white/90'
               }`}
             >
               <button
@@ -324,20 +343,20 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                   <span
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border shrink-0 ${
                       isOpen
-                        ? 'bg-[#FFC400]/22 border-[#FFC400]/50 text-[#2D2824]'
-                        : 'bg-[#FAF8F4] border-[#2D2824]/10 text-[#534B44]'
+                        ? 'bg-[#0F5E72] border-[#0F5E72] text-white'
+                        : 'bg-[#F2F6F9] border-[#18212A]/10 text-[#0F5E72]'
                     }`}
                   >
-                    <Icon className="h-4.5 w-4.5 text-[#B57D00]" />
+                    <Icon className="h-4.5 w-4.5" />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-sm font-extrabold text-[#2D2824] truncate">{card.title}</div>
-                    <div className="text-xs text-[#766D64] truncate">{card.subtitle}</div>
+                    <div className="text-sm font-extrabold text-[#18212A] truncate">{card.title}</div>
+                    <div className="text-xs text-[#64717D] truncate">{card.subtitle}</div>
                   </div>
                 </div>
                 <ChevronLeft
-                  className={`h-4 w-4 text-[#766D64] shrink-0 transition-transform duration-200 ${
-                    isOpen ? '-rotate-90 text-[#B57D00]' : ''
+                  className={`h-4 w-4 text-[#64717D] shrink-0 transition-transform duration-200 ${
+                    isOpen ? '-rotate-90 text-[#0F5E72]' : ''
                   }`}
                 />
               </button>
@@ -349,10 +368,10 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.24 }}
-                    className="overflow-hidden border-t border-[#2D2824]/[0.08]"
+                    className="overflow-hidden border-t border-[#18212A]/[0.08]"
                   >
                     <div className="p-4 space-y-4">
-                      <div className="aspect-[16/9] overflow-hidden rounded-xl border border-[#2D2824]/10 bg-[#F4EFE6]">
+                      <div className="aspect-[16/9] overflow-hidden rounded-xl border border-[#18212A]/10 bg-[#ECF1F5]">
                         <img
                           src={card.image}
                           alt={card.title}
@@ -361,10 +380,10 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                           className="h-full w-full object-cover"
                         />
                       </div>
-                      <ul className="space-y-1.5 text-xs text-[#534B44]">
+                      <ul className="space-y-1.5 text-xs text-[#43505C]">
                         {card.bullets.map((b) => (
                           <li key={b} className="flex items-start gap-2 leading-6">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#B57D00] shrink-0 mt-2" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#0F5E72] shrink-0 mt-2" />
                             <span>{b}</span>
                           </li>
                         ))}
@@ -372,16 +391,16 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           to={`/services/${card.slug}`}
-                          className="flex-1 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] px-4 text-xs font-extrabold text-[#2D2824]"
+                          className="flex-1 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#F2AE00] px-4 text-xs font-extrabold text-[#18212A]"
                         >
                           <span>مشاهده و سفارش</span>
                           <ArrowLeft className="h-3.5 w-3.5" />
                         </Link>
                         <Link
                           to={`/pricing?type=${pricingType}`}
-                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[#2D2824]/15 bg-[#FAF8F4] px-4 text-xs font-bold text-[#2D2824]"
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[#18212A]/15 bg-[#F4F8FA] px-4 text-xs font-bold text-[#18212A]"
                         >
-                          <Calculator className="h-3.5 w-3.5 text-[#B57D00]" />
+                          <Calculator className="h-3.5 w-3.5 text-[#0F5E72]" />
                           <span>هزینه تقریبی</span>
                         </Link>
                       </div>

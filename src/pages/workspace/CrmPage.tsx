@@ -307,7 +307,7 @@ export default function CrmPage() {
           </div>
           <div className="p-5 rounded-2xl border border-[#191919]/10 bg-white">
             <div className="text-xs text-[#6B6B73]">فرصت‌های باز</div>
-            <div className="text-2xl font-bold tabular-nums mt-1 text-[#9A7000]">{openCount}</div>
+            <div className="text-2xl font-bold tabular-nums mt-1 text-[#0F5E72]">{openCount}</div>
           </div>
           <div className="p-5 rounded-2xl border border-[#191919]/10 bg-white">
             <div className="text-xs text-[#6B6B73]">مشتریان فعال</div>
@@ -351,7 +351,7 @@ export default function CrmPage() {
                       fontSize: 12,
                     }}
                   />
-                  <Bar dataKey="count" fill="#C99400" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="count" fill="#0F5E72" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -479,7 +479,7 @@ export default function CrmPage() {
             <input dir="ltr" placeholder="UID مشتری (برای پورتال)" value={propClientUid} onChange={(e) => setPropClientUid(e.target.value)} className={INPUT_CLASS} />
             <input required type="number" min={0} placeholder="مبلغ به تومان" value={propAmount} onChange={(e) => setPropAmount(e.target.value)} className={INPUT_CLASS} />
             <input placeholder="زمان‌بندی (مثلاً ۶ هفته)" value={propTimeline} onChange={(e) => setPropTimeline(e.target.value)} className={INPUT_CLASS} />
-            <div className="flex items-center px-3 text-xs text-[#9A7000] font-semibold">
+            <div className="flex items-center px-3 text-xs text-[#0F5E72] font-semibold">
               واحد ثبت جدید: تومان
             </div>
             <button type="submit" className="min-h-[40px] px-6 py-2 rounded-full bg-[#191919] text-white text-xs font-bold cursor-pointer sm:col-span-3 sm:w-fit hover:bg-[#2B2B30]">
@@ -513,7 +513,7 @@ export default function CrmPage() {
                 ) : (
                   filteredLeads.map((lead) => (
                     <tr key={lead.id} className="hover:bg-[#FAFAF8]">
-                      <td className="py-3 px-4 font-mono text-[#9A7000] font-semibold" dir="ltr">
+                      <td className="py-3 px-4 font-mono text-[#0F5E72] font-semibold" dir="ltr">
                         {lead.trackingCode}
                       </td>
                       <td className="py-3 px-4">
@@ -580,7 +580,7 @@ export default function CrmPage() {
                       className="p-3 rounded-xl border border-[#191919]/10 bg-[#FAFAF8] space-y-2 text-xs"
                     >
                       <div className="font-semibold text-[#191919] truncate">{item.fullName}</div>
-                      <div className="text-[11px] font-mono text-[#9A7000]" dir="ltr">
+                      <div className="text-[11px] font-mono text-[#0F5E72]" dir="ltr">
                         {item.trackingCode}
                       </div>
                       <select
@@ -628,7 +628,7 @@ export default function CrmPage() {
                       <td className="py-3 px-4 text-[#6B6B73]" dir="ltr">
                         {c.email}
                       </td>
-                      <td className="py-3 px-4 text-[#9A7000] font-medium">
+                      <td className="py-3 px-4 text-[#0F5E72] font-medium">
                         {c.status === 'active'
                           ? 'فعال'
                           : c.status === 'paused'
@@ -671,7 +671,7 @@ export default function CrmPage() {
                         {formatCurrency(p.amount, p.currency)}
                       </td>
                       <td className="py-3 px-4 text-[#4B4B52]">{p.timeline || '—'}</td>
-                      <td className="py-3 px-4 text-[#9A7000] font-medium">
+                      <td className="py-3 px-4 text-[#0F5E72] font-medium">
                         {p.status === 'draft'
                           ? 'پیش‌نویس'
                           : p.status === 'sent'

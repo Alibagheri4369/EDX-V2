@@ -215,26 +215,26 @@ export default function ClientPortalPage() {
                         onClick={() => setSelectedProjId(p.id)}
                         className={`w-full text-start p-4 rounded-2xl border transition-colors cursor-pointer space-y-2 ${
                           p.id === selectedProjId
-                            ? 'border-[#191919] bg-white shadow-[0_8px_24px_-16px_rgba(25,25,25,0.12)]'
-                            : 'border-[#191919]/10 bg-[#FAFAF8] hover:border-[#191919]/25'
+                            ? 'border-[#0F5E72] bg-white shadow-[0_8px_24px_-16px_rgba(15,94,114,0.18)]'
+                            : 'border-[#18212A]/10 bg-[#F6F8FA] hover:border-[#0F5E72]/35'
                         }`}
                       >
-                        <div className="font-semibold text-sm text-[#191919]">{p.title}</div>
-                        <div className="text-xs text-[#6B6B73] flex justify-between">
+                        <div className="font-semibold text-sm text-[#18212A]">{p.title}</div>
+                        <div className="text-xs text-[#64717D] flex justify-between">
                           <span>{STATUS_FA[p.status] || p.status}</span>
-                          <span className="tabular-nums font-medium text-[#191919]">{p.progress}٪</span>
+                          <span className="tabular-nums font-medium text-[#18212A]">{p.progress}٪</span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full bg-[#191919]/10 overflow-hidden">
-                          <div className="h-full bg-[#C99400]" style={{ width: `${p.progress}%` }} />
+                        <div className="w-full h-1.5 rounded-full bg-[#18212A]/10 overflow-hidden">
+                          <div className="h-full bg-[#0F5E72]" style={{ width: `${p.progress}%` }} />
                         </div>
                       </button>
                     ))}
                   </div>
 
-                  <div className="lg:col-span-8 p-5 rounded-2xl border border-[#191919]/10 bg-white space-y-4">
+                  <div className="lg:col-span-8 p-5 rounded-2xl border border-[#18212A]/10 bg-white space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="text-xs text-[#4B4B52] flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#9A7000]" />
+                      <div className="text-xs text-[#43505C] flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#0F5E72]" />
                         <span>روی پیش‌نمایش کلیک کنید تا یادداشت نقطه‌ای (پین) ثبت شود.</span>
                       </div>
                       <span className="text-xs font-mono tabular-nums text-[#6B6B73]">
@@ -259,7 +259,7 @@ export default function ClientPortalPage() {
                           className={`absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center border-2 border-white shadow ${
                             pin.status === 'approved'
                               ? 'bg-emerald-600 text-white'
-                              : 'bg-[#191919] text-[#FFC400]'
+                              : 'bg-[#0F5E72] text-white'
                           }`}
                         >
                           {idx + 1}
@@ -300,10 +300,10 @@ export default function ClientPortalPage() {
                         {pins.map((pin, idx) => (
                           <div key={pin.id} className="py-2.5 flex items-start justify-between gap-3">
                             <div>
-                              <span className="font-mono font-bold text-[#9A7000] me-2">
+                              <span className="font-mono font-bold text-[#0F5E72] me-2">
                                 #{idx + 1}
                               </span>
-                              <span className="text-[#191919]">{pin.comment}</span>
+                              <span className="text-[#18212A]">{pin.comment}</span>
                             </div>
                             <span className="text-[11px] text-[#6B6B73] shrink-0">
                               {STATUS_FA[pin.status] || pin.status}
@@ -365,7 +365,7 @@ export default function ClientPortalPage() {
                             {formatCurrency(inv.amount, inv.currency)}
                           </div>
                         </div>
-                        <span className="font-medium text-[#9A7000]">
+                        <span className="font-medium text-[#0F5E72]">
                           {STATUS_FA[inv.status] || inv.status}
                         </span>
                       </div>

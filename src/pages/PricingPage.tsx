@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -26,6 +25,7 @@ import { handleFirestoreError, OperationType } from '../lib/firestoreError';
 import { useApp } from '../context/AppContext';
 import { pickText, UI_COPY } from '../i18n/translations';
 import { PageLandingHero } from '../components/ui/PageLandingHero';
+import { EdxDialog, EdxProgressBar, EdxSelect, type EdxSelectOption } from '../components/ui/EdxUiKit';
 import { EDX_ASSETS } from '../lib/assets';
 import {
   calculateProjectEstimate,
@@ -88,14 +88,28 @@ const SHARE_META: Record<
   'base' | 'pages' | 'features' | 'languages',
   { color: string; label: string }
 > = {
-  base: { color: '#C88A00', label: 'پایه و طراحی' },
-  pages: { color: '#36302B', label: 'صفحات' },
-  features: { color: '#7D736A', label: 'ماژول‌ها' },
-  languages: { color: '#FFC400', label: 'چندزبانه' },
+  base: { color: '#0F5E72', label: 'پایه و طراحی' },
+  pages: { color: '#18212A', label: 'صفحات' },
+  features: { color: '#64717D', label: 'ماژول‌ها' },
+  languages: { color: '#F2B200', label: 'چندزبانه' },
 };
 
 const INPUT_CLASS =
-  'w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#2D2824]/15 bg-white text-sm text-[#2D2824] placeholder:text-[#766D64]/70 focus:outline-none focus:border-[#B57D00] transition-colors';
+  'w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#18212A]/15 bg-white text-sm text-[#18212A] placeholder:text-[#64717D]/70 focus:outline-none focus:border-[#0F5E72] transition-colors';
+
+const CHANNEL_OPTIONS: EdxSelectOption[] = [
+  { value: 'email', label: 'ایمیل رسمی' },
+  { value: 'telegram', label: 'تلگرام' },
+  { value: 'whatsapp', label: 'واتس‌اپ' },
+  { value: 'phone', label: 'تماس تلفنی' },
+];
+
+const TIMELINE_OPTIONS: EdxSelectOption[] = [
+  { value: 'urgent', label: 'فوری (کمتر از ۱ ماه)', hint: 'اولویت اجرایی' },
+  { value: '1-2 months', label: '۱ تا ۲ ماه', hint: 'استاندارد' },
+  { value: '2-4 months', label: '۲ تا ۴ ماه', hint: 'پروژه جامع' },
+  { value: 'flexible', label: 'انعطاف‌پذیر' },
+];
 
 const BASELINE_OPTIONS_JSON = JSON.stringify(DEFAULT_PRICING_CONFIG.options);
 const BASELINE_DISCOUNTS_JSON = JSON.stringify(DEFAULT_PRICING_CONFIG.discountCodes);
@@ -550,8 +564,8 @@ export default function PricingPage() {
               aria-pressed={isSelected}
               className={`group relative min-h-[60px] text-start p-4 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${
                 isSelected
-                  ? 'border-[#B57D00] bg-[#FFC400]/[0.15] shadow-[inset_0_1px_0_rgba(255,196,0,0.28)]'
-                  : 'border-[#2D2824]/12 bg-white hover:border-[#2D2824]/28 hover:bg-[#FAF8F4]'
+                  ? 'border-[#0F5E72] bg-[#ECF5F8] shadow-[inset_0_1px_0_rgba(15,94,114,0.16)]'
+                  : 'border-[#18212A]/12 bg-white hover:border-[#0F5E72]/40 hover:bg-[#F6F8FA]'
               }`}
             >
               <div className="min-w-0">
@@ -561,23 +575,23 @@ export default function PricingPage() {
                       mode === 'multi' ? 'rounded-[4px]' : 'rounded-full'
                     } ${
                       isSelected
-                        ? 'bg-[#36302B] border-[#36302B] text-[#FFD633]'
-                        : 'border-[#2D2824]/25 group-hover:border-[#2D2824]'
+                        ? 'bg-[#0F5E72] border-[#0F5E72] text-white'
+                        : 'border-[#18212A]/25 group-hover:border-[#0F5E72]'
                     }`}
                   >
                     {isSelected && <Check className="h-2.5 w-2.5 stroke-[3]" />}
                   </span>
-                  <span className="text-sm font-semibold text-[#2D2824] leading-snug">
+                  <span className="text-sm font-semibold text-[#18212A] leading-snug">
                     {opt.labelFa}
                   </span>
                 </div>
-                <div className="mt-1.5 ps-6 flex flex-wrap items-center gap-2 text-xs text-[#766D64] tabular-nums">
-                  <span className={isSelected ? 'text-[#B57D00] font-bold' : ''}>
+                <div className="mt-1.5 ps-6 flex flex-wrap items-center gap-2 text-xs text-[#64717D] tabular-nums">
+                  <span className={isSelected ? 'text-[#0F5E72] font-bold' : ''}>
                     {priceDisplay}
                   </span>
                   {opt.weeksDelta > 0 && <span>· +{opt.weeksDelta} هفته</span>}
                   {opt.requiresExpertReview && (
-                    <span className="text-[#B57D00] font-semibold">· بررسی فنی</span>
+                    <span className="text-[#0F5E72] font-semibold">· بررسی فنی</span>
                   )}
                 </div>
               </div>
@@ -591,16 +605,16 @@ export default function PricingPage() {
   const renderEstimateBody = () => (
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold text-[#766D64]">هزینه تقریبی پروژه (تومان)</span>
+        <span className="text-[11px] font-semibold text-[#64717D]">هزینه تقریبی پروژه (تومان)</span>
         <span
           className={`text-[11px] font-semibold ${
             calculating
               ? 'text-[#B57D00]'
               : isCustomCmsConfig
-                ? 'text-[#B57D00]'
+                ? 'text-[#0F5E72]'
                 : isServerVerified
                   ? 'text-emerald-700'
-                  : 'text-[#766D64]'
+                  : 'text-[#64717D]'
           }`}
         >
           {calculating
@@ -615,19 +629,19 @@ export default function PricingPage() {
 
       {/* Main Toman Range */}
       <div>
-        <div className="text-2xl sm:text-[1.7rem] font-extrabold text-[#2D2824] tabular-nums leading-tight">
+        <div className="text-2xl sm:text-[1.7rem] font-extrabold text-[#18212A] tabular-nums leading-tight">
           {formatToman(estimate.estimatedMin)}
         </div>
-        <div className="text-xs text-[#534B44] mt-1 tabular-nums flex flex-wrap items-center gap-1.5">
+        <div className="text-xs text-[#43505C] mt-1 tabular-nums flex flex-wrap items-center gap-1.5">
           <span>تا سقف تقریبی</span>
-          <span className="font-bold text-[#B57D00]">{formatToman(estimate.estimatedMax)}</span>
+          <span className="font-bold text-[#0F5E72]">{formatToman(estimate.estimatedMax)}</span>
         </div>
       </div>
 
       {/* Visual Cost-Share Stacked Bar */}
       {costShares.length > 0 && (
         <div className="space-y-2">
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#F4EFE6] border border-[#2D2824]/10">
+          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#ECF1F5] border border-[#18212A]/10">
             {costShares.map((seg) => (
               <div
                 key={seg.key}
@@ -637,7 +651,7 @@ export default function PricingPage() {
               />
             ))}
           </div>
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#534B44] tabular-nums">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#43505C] tabular-nums">
             {costShares.map((seg) => (
               <span key={seg.key} className="inline-flex items-center gap-1.5">
                 <span
@@ -654,17 +668,17 @@ export default function PricingPage() {
       )}
 
       {/* Timeline */}
-      <div className="flex items-center justify-between py-3 border-y border-[#2D2824]/10 text-xs">
-        <span className="text-[#534B44]">زمان تقریبی اجرا</span>
-        <span className="font-bold text-[#2D2824] tabular-nums">
+      <div className="flex items-center justify-between py-3 border-y border-[#18212A]/10 text-xs">
+        <span className="text-[#43505C]">زمان تقریبی اجرا</span>
+        <span className="font-bold text-[#18212A] tabular-nums">
           {estimate.estimatedWeeksMin} تا {estimate.estimatedWeeksMax} هفته
         </span>
       </div>
 
       {/* Expert Review Notice */}
       {estimate.requiresExpertReview && (
-        <div className="p-3.5 rounded-xl border border-[#C88A00]/40 bg-[#FFC400]/[0.14] text-xs text-[#2D2824] flex items-start gap-2.5 leading-6">
-          <Sparkles className="w-4 h-4 text-[#B57D00] shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-xl border border-[#0F5E72]/25 bg-[#ECF5F8] text-xs text-[#18212A] flex items-start gap-2.5 leading-6">
+          <Sparkles className="w-4 h-4 text-[#0F5E72] shrink-0 mt-0.5" />
           <span>
             به‌دلیل مقیاس یا ماژول‌های تخصصی، قیمت نهایی نیازمند جلسه بررسی فنی تیم EDX است.
           </span>
@@ -675,8 +689,8 @@ export default function PricingPage() {
       <div className="space-y-2.5 max-h-52 overflow-y-auto pe-1">
         {estimate.breakdown.map((item) => (
           <div key={item.id} className="flex items-center justify-between gap-2 text-xs">
-            <span className="text-[#534B44] truncate">{item.labelFa}</span>
-            <span className="font-semibold text-[#2D2824] tabular-nums shrink-0">
+            <span className="text-[#43505C] truncate">{item.labelFa}</span>
+            <span className="font-semibold text-[#18212A] tabular-nums shrink-0">
               {formatToman(item.amount)}
             </span>
           </div>
@@ -690,9 +704,9 @@ export default function PricingPage() {
       </div>
 
       {/* Discount Code Box */}
-      <div className="pt-3 border-t border-[#2D2824]/10 space-y-2">
-        <div className="flex items-center gap-1.5 text-[11px] text-[#534B44]">
-          <Tag className="w-3.5 h-3.5 text-[#B57D00]" />
+      <div className="pt-3 border-t border-[#18212A]/10 space-y-2">
+        <div className="flex items-center gap-1.5 text-[11px] text-[#43505C]">
+          <Tag className="w-3.5 h-3.5 text-[#0F5E72]" />
           <span>کد تخفیف (مثال: EDXWELCOME)</span>
         </div>
         <div className="flex gap-2">
@@ -708,12 +722,12 @@ export default function PricingPage() {
             }}
             dir="ltr"
             placeholder="EDXWELCOME"
-            className="flex-1 min-w-0 min-h-[40px] px-3 py-2 rounded-xl border border-[#2D2824]/15 bg-[#FAF8F4] text-xs font-mono text-[#2D2824] placeholder:text-[#766D64]/60 focus:outline-none focus:border-[#B57D00]"
+            className="flex-1 min-w-0 min-h-[40px] px-3 py-2 rounded-xl border border-[#18212A]/15 bg-[#F6F8FA] text-xs font-mono text-[#18212A] placeholder:text-[#64717D]/60 focus:outline-none focus:border-[#0F5E72]"
           />
           <button
             type="button"
             onClick={handleApplyDiscount}
-            className="min-h-[40px] px-4 py-2 rounded-xl border border-[#2D2824]/15 bg-[#F4EFE6] text-xs font-bold text-[#2D2824] hover:bg-[#36302B] hover:text-white transition-colors cursor-pointer"
+            className="min-h-[40px] px-4 py-2 rounded-xl border border-[#18212A]/15 bg-[#ECF1F5] text-xs font-bold text-[#18212A] hover:bg-[#0F5E72] hover:border-[#0F5E72] hover:text-white transition-colors cursor-pointer"
           >
             اعمال
           </button>
@@ -753,7 +767,7 @@ export default function PricingPage() {
             setMobileDrawerOpen(false);
             setStep(5);
           }}
-          className="w-full min-h-[46px] py-2.5 px-4 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] hover:brightness-105 text-[#2D2824] font-extrabold text-sm transition-all shadow-xs cursor-pointer"
+          className="w-full min-h-[46px] py-2.5 px-4 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] hover:brightness-105 text-[#18212A] font-extrabold text-sm transition-all shadow-xs cursor-pointer"
         >
           ثبت برآورد و دریافت کد رهگیری
         </button>
@@ -763,7 +777,7 @@ export default function PricingPage() {
         <button
           type="button"
           onClick={handleCopySummary}
-          className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#534B44] hover:text-[#2D2824] cursor-pointer"
+          className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#43505C] hover:text-[#0F5E72] cursor-pointer"
         >
           {summaryCopied ? (
             <Check className="w-3.5 h-3.5 text-emerald-700" />
@@ -775,42 +789,42 @@ export default function PricingPage() {
         <button
           type="button"
           onClick={resetWizard}
-          className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#534B44] hover:text-[#2D2824] cursor-pointer"
+          className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#43505C] hover:text-[#0F5E72] cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>بازنشانی</span>
         </button>
       </div>
 
-      <div className="flex items-start gap-2 text-[11px] text-[#766D64] leading-6 pt-3 border-t border-[#2D2824]/10">
-        <Info className="w-3.5 h-3.5 shrink-0 mt-1 text-[#B57D00]" />
+      <div className="flex items-start gap-2 text-[11px] text-[#64717D] leading-6 pt-3 border-t border-[#18212A]/10">
+        <Info className="w-3.5 h-3.5 shrink-0 mt-1 text-[#0F5E72]" />
         <span>{pickText(UI_COPY.common.estimateDisclaimer, 'fa')}</span>
       </div>
     </div>
   );
 
   return (
-    <div className="bg-[#FAF8F4] text-[#2D2824]">
+    <div className="bg-[#F6F8FA] text-[#18212A]">
       <PageLandingHero
         kicker="محاسبه‌گر شفاف بودجه و زمان"
         title="هزینه تقریبی پروژه خود را محاسبه کنید"
         subtitle="مقادیر پایه متناسب با تمام خدمات طراحی سایت، فروشگاه، سئو، گوگل ادز، CRM و هوش مصنوعی به تومان محاسبه می‌شوند. این عدد یک برآورد تقریبی پیش از بررسی نهایی تیم مهندسی است."
-        image={EDX_ASSETS.heroLandingPricing}
+        image={EDX_ASSETS.heroPricingTopic}
         imageAlt="محاسبه آنلاین بودجه و زمان پروژه در EDX"
         scrollTargetId="pricing-calculator"
         scrollLabel="شروع محاسبه گام‌به‌گام"
         sideContent={
-          <div className="rounded-3xl border border-[#2D2824]/12 bg-white/90 backdrop-blur-xl p-6 shadow-[0_24px_60px_-20px_rgba(45,40,36,0.18)] space-y-4">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#2D2824]/10">
-              <span className="text-xs font-extrabold text-[#B57D00]">استاندارد برآورد آنلاین</span>
-              <span className="text-xs font-extrabold text-[#2D2824]">تومان (TOMAN)</span>
+          <div className="rounded-3xl border border-[#18212A]/12 bg-white/92 backdrop-blur-xl p-6 shadow-[0_24px_60px_-20px_rgba(16,32,46,0.16)] space-y-4">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#18212A]/10">
+              <span className="text-xs font-extrabold text-[#0F5E72]">استاندارد برآورد آنلاین</span>
+              <span className="text-xs font-extrabold text-[#18212A]">تومان (TOMAN)</span>
             </div>
-            <p className="text-xs leading-6 text-[#534B44]">
+            <p className="text-xs leading-6 text-[#43505C]">
               در ۶ گام سریع نوع سایت یا سامانه، زبان‌ها، ماژول‌ها و زمان تحویل را مشخص کنید تا بازه هزینه واقعی به تفکیک ماژول برایتان نمایش داده شود.
             </p>
-            <div className="grid grid-cols-2 gap-2.5 text-xs font-bold text-[#2D2824]">
-              <div className="rounded-xl bg-[#FAF8F4] border border-[#2D2824]/10 px-3 py-2.5">شفافیت کامل ردیف‌ها</div>
-              <div className="rounded-xl bg-[#FAF8F4] border border-[#2D2824]/10 px-3 py-2.5">بدون هزینه پنهان</div>
+            <div className="grid grid-cols-2 gap-2.5 text-xs font-bold text-[#18212A]">
+              <div className="rounded-xl bg-[#F2F7FA] border border-[#0F5E72]/15 px-3 py-2.5">شفافیت کامل ردیف‌ها</div>
+              <div className="rounded-xl bg-[#F2F7FA] border border-[#0F5E72]/15 px-3 py-2.5">بدون هزینه پنهان</div>
             </div>
           </div>
         }
@@ -818,7 +832,15 @@ export default function PricingPage() {
 
       <div id="pricing-calculator" className="pt-14 pb-16 lg:pb-24 px-5 sm:px-8 lg:px-10 max-w-[1380px] mx-auto">
 
-      {/* Horizontal Step Rail */}
+      {/* Architectural Step Progress Bar + Horizontal Step Rail */}
+      <div className="mb-4">
+        <EdxProgressBar
+          value={step + 1}
+          max={STEP_META.length}
+          label={`پیشرفت تنظیم مشخصات پروژه (گام ${step + 1} از ${STEP_META.length})`}
+        />
+      </div>
+
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-8">
         {STEP_META.map((s) => {
           const isCurrent = step === s.id;
@@ -830,19 +852,19 @@ export default function PricingPage() {
               onClick={() => setStep(s.id)}
               className={`relative min-h-[60px] text-start px-3.5 py-3 rounded-xl border transition-all cursor-pointer ${
                 isCurrent
-                  ? 'border-[#36302B] bg-[#36302B] text-[#FAF8F4]'
-                  : 'border-[#2D2824]/10 bg-white text-[#534B44] hover:border-[#B57D00]/40 hover:text-[#2D2824]'
+                  ? 'border-[#0F5E72] bg-[#12202B] text-white shadow-sm'
+                  : 'border-[#18212A]/10 bg-white text-[#43505C] hover:border-[#0F5E72]/40 hover:text-[#18212A]'
               }`}
             >
               <div className="flex items-center justify-between gap-1">
                 <span
                   className={`font-mono text-[11px] font-bold tabular-nums ${
-                    isCurrent ? 'text-[#FFC400]' : isPast ? 'text-[#B57D00]' : 'text-[#766D64]'
+                    isCurrent ? 'text-[#5EEAD4]' : isPast ? 'text-[#0F5E72]' : 'text-[#64717D]'
                   }`}
                 >
                   {String(s.id + 1).padStart(2, '0')}
                 </span>
-                {isPast && <Check className="w-3.5 h-3.5 text-[#B57D00]" />}
+                {isPast && <Check className="w-3.5 h-3.5 text-[#0F5E72]" />}
               </div>
               <div className="mt-1 text-xs font-semibold truncate">{s.short}</div>
             </button>
@@ -858,15 +880,15 @@ export default function PricingPage() {
               key={adv.id}
               className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border text-xs leading-6 ${
                 adv.severity === 'warn'
-                  ? 'border-[#C88A00]/45 bg-[#FFC400]/[0.14] text-[#2D2824]'
-                  : 'border-[#2D2824]/12 bg-white text-[#2D2824]'
+                  ? 'border-[#0F5E72]/30 bg-[#ECF5F8] text-[#18212A]'
+                  : 'border-[#18212A]/12 bg-white text-[#18212A]'
               }`}
             >
               <div className="flex items-start gap-2.5">
                 {adv.severity === 'warn' ? (
-                  <AlertTriangle className="w-4 h-4 text-[#B57D00] shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 text-[#0F5E72] shrink-0 mt-0.5" />
                 ) : (
-                  <Lightbulb className="w-4 h-4 text-[#B57D00] shrink-0 mt-0.5" />
+                  <Lightbulb className="w-4 h-4 text-[#0F5E72] shrink-0 mt-0.5" />
                 )}
                 <span>{adv.messageFa}</span>
               </div>
@@ -874,7 +896,7 @@ export default function PricingPage() {
                 <button
                   type="button"
                   onClick={() => applyAdvisoryAction(adv.removeIds, adv.addIds)}
-                  className="shrink-0 self-start sm:self-auto min-h-[36px] px-4 py-1.5 rounded-full bg-[#36302B] text-[#FAF8F4] text-[11px] font-bold hover:bg-[#463E37] transition-colors cursor-pointer"
+                  className="shrink-0 self-start sm:self-auto min-h-[36px] px-4 py-1.5 rounded-full bg-[#0F5E72] text-white text-[11px] font-bold hover:bg-[#147E96] transition-colors cursor-pointer"
                 >
                   {adv.actionLabelFa}
                 </button>
@@ -888,12 +910,12 @@ export default function PricingPage() {
         {/* Main Wizard Column */}
         <div className="lg:col-span-8 space-y-6">
           <div className="edx-glass-panel rounded-3xl p-6 sm:p-8">
-            <div className="pb-6 mb-6 border-b border-[#2D2824]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="pb-6 mb-6 border-b border-[#18212A]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 className="text-xl font-bold text-[#2D2824]">{STEP_META[step].title}</h2>
-                <p className="text-sm text-[#534B44] mt-1 leading-7">{STEP_META[step].subtitle}</p>
+                <h2 className="text-xl font-bold text-[#18212A]">{STEP_META[step].title}</h2>
+                <p className="text-sm text-[#43505C] mt-1 leading-7">{STEP_META[step].subtitle}</p>
               </div>
-              <span className="font-mono text-xs text-[#B57D00] font-bold shrink-0 tabular-nums" dir="ltr">
+              <span className="font-mono text-xs text-[#0F5E72] font-bold shrink-0 tabular-nums" dir="ltr">
                 {String(step + 1).padStart(2, '0')} / 06
               </span>
             </div>
@@ -901,17 +923,17 @@ export default function PricingPage() {
             {step === 0 && (
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-xs font-bold text-[#B57D00] mb-3">۱. نوع پروژه و خدمت</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">۱. نوع پروژه و خدمت</h3>
                   {renderOptionGrid('project_type', 'single-core', projectType, applyProjectTypeWithPresets)}
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-bold text-[#B57D00] mb-3">۲. روش توسعه و معماری</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">۲. روش توسعه و معماری</h3>
                   {renderOptionGrid('dev_method', 'single-core', devMethod, setDevMethod)}
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-bold text-[#B57D00] mb-3">۳. سطح طراحی رابط کاربری</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">۳. سطح طراحی رابط کاربری</h3>
                   {renderOptionGrid('design_level', 'single-core', designLevel, setDesignLevel)}
                 </div>
               </div>
@@ -920,11 +942,11 @@ export default function PricingPage() {
             {step === 1 && (
               <div className="space-y-8">
                 {/* Page Count Control */}
-                <div className="p-5 rounded-2xl border border-[#2D2824]/10 bg-[#F4EFE6]/75 space-y-4">
+                <div className="p-5 rounded-2xl border border-[#18212A]/10 bg-[#ECF1F5]/75 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <div className="text-sm font-bold text-[#2D2824]">تعداد صفحات تخمینی</div>
-                      <div className="text-xs text-[#534B44] mt-1 tabular-nums">
+                      <div className="text-sm font-bold text-[#18212A]">تعداد صفحات تخمینی</div>
+                      <div className="text-xs text-[#43505C] mt-1 tabular-nums">
                         {pricingConfig.includedBasePages} صفحه پایه شامل قیمت است. هر صفحه اضافه:{' '}
                         {formatToman(pricingConfig.pricePerExtraPageToman)}
                       </div>
@@ -934,7 +956,7 @@ export default function PricingPage() {
                         type="button"
                         aria-label="کاهش تعداد صفحات"
                         onClick={() => setPageCount((p) => Math.max(1, p - 1))}
-                        className="w-11 h-11 rounded-xl border border-[#2D2824]/15 bg-white flex items-center justify-center text-[#2D2824] hover:border-[#2D2824] cursor-pointer"
+                        className="w-11 h-11 rounded-xl border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
@@ -947,13 +969,13 @@ export default function PricingPage() {
                         onChange={(e) =>
                           setPageCount(Math.max(1, Math.min(200, Number(e.target.value) || 1)))
                         }
-                        className="w-20 h-11 text-center font-bold text-sm rounded-xl border border-[#2D2824]/15 bg-white text-[#2D2824] tabular-nums"
+                        className="w-20 h-11 text-center font-bold text-sm rounded-xl border border-[#18212A]/15 bg-white text-[#18212A] tabular-nums"
                       />
                       <button
                         type="button"
                         aria-label="افزایش تعداد صفحات"
                         onClick={() => setPageCount((p) => Math.min(200, p + 1))}
-                        className="w-11 h-11 rounded-xl border border-[#2D2824]/15 bg-white flex items-center justify-center text-[#2D2824] hover:border-[#2D2824] cursor-pointer"
+                        className="w-11 h-11 rounded-xl border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -966,7 +988,7 @@ export default function PricingPage() {
                     aria-label="اسلایدر تعداد صفحات"
                     value={Math.min(60, pageCount)}
                     onChange={(e) => setPageCount(Number(e.target.value))}
-                    className="w-full accent-[#B57D00]"
+                    className="w-full accent-[#0F5E72]"
                   />
                   <div className="flex flex-wrap gap-2">
                     {[1, 5, 8, 12, 20, 35, 50].map((preset) => (
@@ -976,8 +998,8 @@ export default function PricingPage() {
                         onClick={() => setPageCount(preset)}
                         className={`min-h-[36px] px-3.5 py-1 rounded-full text-xs font-mono border cursor-pointer transition-colors tabular-nums ${
                           pageCount === preset
-                            ? 'bg-[#36302B] border-[#36302B] text-[#FAF8F4] font-bold'
-                            : 'border-[#2D2824]/12 bg-white text-[#534B44] hover:text-[#2D2824]'
+                            ? 'bg-[#0F5E72] border-[#0F5E72] text-white font-bold'
+                            : 'border-[#18212A]/12 bg-white text-[#43505C] hover:text-[#18212A]'
                         }`}
                       >
                         {preset}
@@ -987,11 +1009,11 @@ export default function PricingPage() {
                 </div>
 
                 {/* Multi-Language Stepper */}
-                <div className="p-5 rounded-2xl border border-[#2D2824]/10 bg-[#F4EFE6]/75 space-y-4">
+                <div className="p-5 rounded-2xl border border-[#18212A]/10 bg-[#ECF1F5]/75 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <div className="text-sm font-bold text-[#2D2824]">تعداد زبان‌های وب‌سایت</div>
-                      <div className="text-xs text-[#534B44] mt-1 tabular-nums">
+                      <div className="text-sm font-bold text-[#18212A]">تعداد زبان‌های وب‌سایت</div>
+                      <div className="text-xs text-[#43505C] mt-1 tabular-nums">
                         هر زبان اضافه (پشتیبانی کامل RTL/LTR): +{pricingConfig.pricePerExtraLanguagePercent}٪ روی جمع پروژه
                       </div>
                     </div>
@@ -1000,18 +1022,18 @@ export default function PricingPage() {
                         type="button"
                         aria-label="کاهش تعداد زبان‌ها"
                         onClick={() => setLanguagesCount((l) => Math.max(1, l - 1))}
-                        className="w-11 h-11 rounded-xl border border-[#2D2824]/15 bg-white flex items-center justify-center text-[#2D2824] hover:border-[#2D2824] cursor-pointer"
+                        className="w-11 h-11 rounded-xl border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
-                      <span className="w-12 h-11 inline-flex items-center justify-center font-bold text-sm rounded-xl border border-[#2D2824]/15 bg-white text-[#2D2824] tabular-nums">
+                      <span className="w-12 h-11 inline-flex items-center justify-center font-bold text-sm rounded-xl border border-[#18212A]/15 bg-white text-[#18212A] tabular-nums">
                         {languagesCount}
                       </span>
                       <button
                         type="button"
                         aria-label="افزایش تعداد زبان‌ها"
                         onClick={() => setLanguagesCount((l) => Math.min(10, l + 1))}
-                        className="w-11 h-11 rounded-xl border border-[#2D2824]/15 bg-white flex items-center justify-center text-[#2D2824] hover:border-[#2D2824] cursor-pointer"
+                        className="w-11 h-11 rounded-xl border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -1033,8 +1055,8 @@ export default function PricingPage() {
                           onClick={() => setLanguagesCount(lang.val)}
                           className={`min-h-[44px] px-3 py-2.5 text-xs font-semibold rounded-xl border transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#36302B] border-[#36302B] text-[#FAF8F4]'
-                              : 'border-[#2D2824]/12 bg-white text-[#534B44] hover:text-[#2D2824]'
+                              ? 'bg-[#0F5E72] border-[#0F5E72] text-white'
+                              : 'border-[#18212A]/12 bg-white text-[#43505C] hover:text-[#18212A]'
                           }`}
                         >
                           {lang.label}
@@ -1049,11 +1071,11 @@ export default function PricingPage() {
             {step === 2 && (
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">تحویل‌های UI/UX</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">تحویل‌های UI/UX</h3>
                   {renderOptionGrid('ui_ux', 'multi')}
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">سیستم مدیریت محتوا (CMS)</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">سیستم مدیریت محتوا (CMS)</h3>
                   {renderOptionGrid('cms', 'single-feature')}
                 </div>
               </div>
@@ -1062,11 +1084,11 @@ export default function PricingPage() {
             {step === 3 && (
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">قابلیت‌های کاربردی</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">قابلیت‌های کاربردی</h3>
                   {renderOptionGrid('functional', 'multi')}
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">ماژول‌های فروشگاهی</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">ماژول‌های فروشگاهی</h3>
                   {renderOptionGrid('ecommerce', 'multi')}
                 </div>
               </div>
@@ -1075,27 +1097,27 @@ export default function PricingPage() {
             {step === 4 && (
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">CRM و ERP</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">CRM و ERP</h3>
                   {renderOptionGrid('crm_erp', 'multi')}
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">هوش مصنوعی و اتوماسیون</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">هوش مصنوعی و اتوماسیون</h3>
                   {renderOptionGrid('ai_automation', 'multi')}
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">SEO، GEO و سرعت</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">SEO، GEO و سرعت</h3>
                   {renderOptionGrid('seo_perf', 'multi')}
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">زیرساخت و استقرار</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">زیرساخت و استقرار</h3>
                   {renderOptionGrid('infrastructure', 'single-feature')}
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">PWA و موبایل</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">PWA و موبایل</h3>
                   {renderOptionGrid('pwa_mobile', 'multi')}
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-[#9A7000] mb-3">پشتیبانی و توسعه مستمر</h3>
+                  <h3 className="text-xs font-bold text-[#0F5E72] mb-3">پشتیبانی و توسعه مستمر</h3>
                   {renderOptionGrid('maintenance', 'single-feature')}
                 </div>
               </div>
@@ -1105,25 +1127,25 @@ export default function PricingPage() {
               <div>
                 {trackingCode ? (
                   <div className="py-10 text-center space-y-5">
-                    <CheckCircle2 className="w-12 h-12 mx-auto text-[#C99400]" />
-                    <h3 className="text-2xl font-bold text-[#2D2824]">
+                    <CheckCircle2 className="w-12 h-12 mx-auto text-[#0F5E72]" />
+                    <h3 className="text-2xl font-bold text-[#18212A]">
                       درخواست پروژه با موفقیت در CRM ثبت شد
                     </h3>
-                    <p className="text-sm leading-7 text-[#534B44] max-w-md mx-auto">
-                      کد رهگیری زیر را نگه دارید. تیم مهندسی EDX پس از بررسی نیازمندی‌ها از طریق کانال انتخابی با شما تماس می‌گیرد.
+                    <p className="text-sm leading-7 text-[#43505C] max-w-md mx-auto">
+                      کد رهگیری زیر را نگه دارید؛ کارشناسان EDX پس از بررسی نیازمندی‌ها از طریق کانال انتخابی با شما تماس می‌گیرند.
                     </p>
-                    <div className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl border border-[#B57D00]/50 bg-[#FFC400]/14 font-mono text-lg font-bold text-[#2D2824]">
+                    <div className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl border border-[#0F5E72]/35 bg-[#ECF5F8] font-mono text-lg font-bold text-[#18212A]">
                       <span dir="ltr">{trackingCode}</span>
                       <button
                         type="button"
                         onClick={copyTrackingCode}
-                        className="p-1.5 rounded-lg hover:bg-[#2D2824]/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-[#0F5E72]/10 transition-colors cursor-pointer"
                         aria-label="کپی کد رهگیری"
                       >
                         {copied ? (
                           <Check className="w-4 h-4 text-emerald-700" />
                         ) : (
-                          <Copy className="w-4 h-4 text-[#B57D00]" />
+                          <Copy className="w-4 h-4 text-[#0F5E72]" />
                         )}
                       </button>
                     </div>
@@ -1131,7 +1153,7 @@ export default function PricingPage() {
                       <button
                         type="button"
                         onClick={resetWizard}
-                        className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full border border-[#2D2824]/15 text-sm font-medium text-[#2D2824] hover:border-[#2D2824] cursor-pointer"
+                        className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full border border-[#18212A]/15 text-sm font-medium text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                       >
                         <RotateCcw className="w-4 h-4" />
                         <span>محاسبه پروژه جدید</span>
@@ -1207,16 +1229,13 @@ export default function PricingPage() {
                         <span className="text-xs font-semibold text-[#4B4B52]">
                           کانال ترجیحی تماس
                         </span>
-                        <select
+                        <EdxSelect
                           value={preferredChannel}
-                          onChange={(e) => setPreferredChannel(e.target.value)}
-                          className={INPUT_CLASS}
-                        >
-                          <option value="email">ایمیل</option>
-                          <option value="telegram">تلگرام</option>
-                          <option value="whatsapp">واتس‌اپ</option>
-                          <option value="phone">تماس تلفنی</option>
-                        </select>
+                          onValueChange={setPreferredChannel}
+                          ariaLabel="کانال ترجیحی تماس"
+                          options={CHANNEL_OPTIONS}
+                          triggerClassName="bg-white"
+                        />
                       </label>
                     </div>
 
@@ -1224,16 +1243,13 @@ export default function PricingPage() {
                       <span className="text-xs font-semibold text-[#4B4B52]">
                         بازه زمانی مورد انتظار
                       </span>
-                      <select
+                      <EdxSelect
                         value={timeline}
-                        onChange={(e) => setTimeline(e.target.value)}
-                        className={INPUT_CLASS}
-                      >
-                        <option value="urgent">فوری (کمتر از ۱ ماه)</option>
-                        <option value="1-2 months">۱ تا ۲ ماه</option>
-                        <option value="2-4 months">۲ تا ۴ ماه</option>
-                        <option value="flexible">انعطاف‌پذیر</option>
-                      </select>
+                        onValueChange={setTimeline}
+                        ariaLabel="بازه زمانی مورد انتظار"
+                        options={TIMELINE_OPTIONS}
+                        triggerClassName="bg-white"
+                      />
                     </label>
 
                     <label className="block space-y-1.5">
@@ -1249,12 +1265,12 @@ export default function PricingPage() {
                       />
                     </label>
 
-                    <label className="flex items-start gap-2.5 text-xs text-[#534B44] cursor-pointer pt-1 leading-6">
+                    <label className="flex items-start gap-2.5 text-xs text-[#43505C] cursor-pointer pt-1 leading-6">
                       <input
                         type="checkbox"
                         checked={privacyConsent}
                         onChange={(e) => setPrivacyConsent(e.target.checked)}
-                        className="mt-1 accent-[#B57D00]"
+                        className="mt-1 accent-[#0F5E72]"
                       />
                       <span>
                         با ذخیره این اطلاعات در CRM جهت بررسی پروژه و تماس تیم EDX موافقم.
@@ -1264,7 +1280,7 @@ export default function PricingPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] hover:brightness-105 text-[#2D2824] font-extrabold text-sm transition-all shadow-xs disabled:opacity-60 cursor-pointer"
+                      className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] hover:brightness-105 text-[#18212A] font-extrabold text-sm transition-all shadow-xs disabled:opacity-60 cursor-pointer"
                     >
                       <Send className="w-4 h-4" />
                       <span>
@@ -1286,7 +1302,7 @@ export default function PricingPage() {
                 type="button"
                 disabled={step === 0}
                 onClick={() => setStep((s) => Math.max(0, s - 1) as WizardStepId)}
-                className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full border border-[#2D2824]/15 bg-white text-sm font-medium text-[#2D2824] disabled:opacity-40 hover:border-[#B57D00] transition-colors cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full border border-[#18212A]/15 bg-white text-sm font-medium text-[#18212A] disabled:opacity-40 hover:border-[#0F5E72] transition-colors cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>{pickText(UI_COPY.common.back, 'fa')}</span>
@@ -1296,7 +1312,7 @@ export default function PricingPage() {
                 <button
                   type="button"
                   onClick={() => setStep((s) => Math.min(5, s + 1) as WizardStepId)}
-                  className="inline-flex min-h-[44px] items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] hover:brightness-105 text-[#2D2824] text-sm font-extrabold transition-all shadow-xs cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] hover:brightness-105 text-[#18212A] text-sm font-extrabold transition-all shadow-xs cursor-pointer"
                 >
                   <span>{step === 4 ? 'تکمیل و ثبت درخواست' : pickText(UI_COPY.common.next, 'fa')}</span>
                   <ArrowLeft className="w-4 h-4" />
@@ -1306,18 +1322,18 @@ export default function PricingPage() {
           )}
 
           {/* Mobile & Tablet In-Wizard Sticky Estimate Bar (stops cleanly before factors & footer) */}
-          <div className="lg:hidden sticky bottom-3 z-30 ms-[4.25rem] sm:ms-[4.5rem] rounded-2xl border border-[#2D2824]/14 bg-white/95 backdrop-blur-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(45,40,36,0.22)]">
+          <div className="lg:hidden sticky bottom-3 z-30 ms-[4.25rem] sm:ms-[4.5rem] rounded-2xl border border-[#18212A]/14 bg-white/95 backdrop-blur-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(16,32,46,0.20)]">
             <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(true)}
                 className="min-w-0 text-start cursor-pointer"
               >
-                <div className="text-[10.5px] font-semibold text-[#766D64] flex items-center gap-1">
+                <div className="text-[10.5px] font-semibold text-[#64717D] flex items-center gap-1">
                   <span>هزینه تقریبی پروژه (تومان)</span>
-                  <ChevronUp className="w-3.5 h-3.5 text-[#B57D00]" />
+                  <ChevronUp className="w-3.5 h-3.5 text-[#0F5E72]" />
                 </div>
-                <div className="text-xs sm:text-sm font-extrabold text-[#2D2824] tabular-nums truncate">
+                <div className="text-xs sm:text-sm font-extrabold text-[#18212A] tabular-nums truncate">
                   {formatToman(estimate.estimatedMin)} – {formatToman(estimate.estimatedMax)}
                 </div>
               </button>
@@ -1327,7 +1343,7 @@ export default function PricingPage() {
                   setMobileDrawerOpen(false);
                   setStep(5);
                 }}
-                className="shrink-0 min-h-[40px] px-4 sm:px-5 py-2 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] text-[#2D2824] text-xs font-extrabold shadow-2xs cursor-pointer whitespace-nowrap"
+                className="shrink-0 min-h-[40px] px-4 sm:px-5 py-2 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] text-[#18212A] text-xs font-extrabold shadow-2xs cursor-pointer whitespace-nowrap"
               >
                 ثبت برآورد
               </button>
@@ -1342,12 +1358,12 @@ export default function PricingPage() {
       </div>
 
       {/* Plain-Language Pricing Factors & Post-Submission Guide */}
-      <section className="mt-16 pt-12 border-t border-[#2D2824]/10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section className="mt-16 pt-12 border-t border-[#18212A]/10 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-7 space-y-5">
-          <h2 className="text-2xl font-bold text-[#2D2824]">
+          <h2 className="text-2xl font-bold text-[#18212A]">
             چه عواملی روی هزینه طراحی سایت و سیستم اثر می‌گذارند؟
           </h2>
-          <ul className="divide-y divide-[#2D2824]/10 border-y border-[#2D2824]/10">
+          <ul className="divide-y divide-[#18212A]/10 border-y border-[#18212A]/10">
             {[
               'نوع پروژه و عمق فنی: یک سایت شرکتی معرفی با یک فروشگاه آنلاین یا سامانه CRM و وب‌اپلیکیشن نیازمند زمان طراحی، دیتابیس و امنیت کاملاً متفاوت است.',
               'تعداد صفحات و زبان‌ها: پشتیبانی همزمان از چند زبان (RTL/LTR) مستلزم چیدمان، کنترل کیفیت و بازبینی جداگانه برای هر زبان است.',
@@ -1357,9 +1373,9 @@ export default function PricingPage() {
             ].map((item, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-4 py-4 text-sm leading-8 text-[#534B44]"
+                className="flex items-start gap-4 py-4 text-sm leading-8 text-[#43505C]"
               >
-                <span className="font-mono text-xs font-bold text-[#B57D00] pt-1 shrink-0 tabular-nums">
+                <span className="font-mono text-xs font-bold text-[#0F5E72] pt-1 shrink-0 tabular-nums">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span>{item}</span>
@@ -1369,64 +1385,49 @@ export default function PricingPage() {
         </div>
 
         <div className="lg:col-span-5 edx-glass-panel rounded-3xl p-6 sm:p-8 space-y-5 self-start">
-          <h2 className="text-xl font-bold text-[#2D2824]">بعد از ثبت برآورد چه اتفاقی می‌افتد؟</h2>
-          <ol className="space-y-4 text-sm leading-8 text-[#534B44]">
+          <h2 className="text-xl font-bold text-[#18212A]">بعد از ثبت برآورد چه اتفاقی می‌افتد؟</h2>
+          <ol className="space-y-4 text-sm leading-8 text-[#43505C]">
             {[
               'بلافاصله یک کد رهگیری اختصاصی دریافت می‌کنید و نیازهای انتخابی شما در CRM ثبت می‌شود.',
-              'تیم فنی درخواست را انسانی بررسی می‌کند تا مطمئن شود هیچ ماژول اضافی یا غیرضروری در برآورد شما نبوده است.',
+              'تیم فنی درخواست شما را با دقت بررسی می‌کند تا مطمئن شود هیچ بخش اضافه یا غیرضروری در برآورد لحاظ نشده است.',
               'پیشنهاد نهایی و زمان‌بندی واقعی بدون اجبار به شروع همکاری برایتان ارسال می‌شود.',
             ].map((stepText, idx) => (
               <li key={idx} className="flex items-start gap-3">
-                <span className="font-mono text-xs font-bold text-[#B57D00] pt-1 shrink-0 tabular-nums">
+                <span className="font-mono text-xs font-bold text-[#0F5E72] pt-1 shrink-0 tabular-nums">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span>{stepText}</span>
               </li>
             ))}
           </ol>
-          <p className="text-xs leading-6 text-[#766D64] pt-3 border-t border-[#2D2824]/10">
+          <p className="text-xs leading-6 text-[#64717D] pt-3 border-t border-[#18212A]/10">
             {pickText(UI_COPY.common.estimateDisclaimer, 'fa')}
           </p>
         </div>
       </section>
 
-      {/* Mobile Estimate Drawer */}
-      <AnimatePresence>
-        {mobileDrawerOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setMobileDrawerOpen(false)}
-            className="lg:hidden fixed inset-0 z-50 bg-[#2D2824]/45 backdrop-blur-sm flex items-end"
-            role="dialog"
-            aria-modal="true"
-            aria-label="جزئیات هزینه تقریبی پروژه"
-          >
-            <motion.div
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
-              transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-h-[85vh] overflow-y-auto rounded-t-3xl bg-white border-t border-[#2D2824]/12 p-6 space-y-4"
+      {/* Mobile Estimate Drawer (Radix Dialog) */}
+      <EdxDialog
+        open={mobileDrawerOpen}
+        onOpenChange={setMobileDrawerOpen}
+        title="جزئیات هزینه تقریبی پروژه و کد تخفیف"
+        maxWidthClass="max-w-lg"
+      >
+        <div className="p-6 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#18212A]/10">
+            <span className="font-bold text-sm text-[#18212A]">جزئیات هزینه تقریبی و کد تخفیف</span>
+            <button
+              type="button"
+              onClick={() => setMobileDrawerOpen(false)}
+              aria-label="بستن جزئیات برآورد"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#18212A]/15 text-[#18212A] hover:bg-[#ECF1F5] cursor-pointer"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-[#2D2824]/10">
-                <span className="font-bold text-sm text-[#2D2824]">جزئیات هزینه تقریبی و کد تخفیف</span>
-                <button
-                  type="button"
-                  onClick={() => setMobileDrawerOpen(false)}
-                  aria-label="بستن جزئیات برآورد"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2D2824]/15 text-[#2D2824] cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              {renderEstimateBody()}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          {renderEstimateBody()}
+        </div>
+      </EdxDialog>
       </div>
     </div>
   );

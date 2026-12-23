@@ -447,7 +447,7 @@ export default function AdminCmsPage() {
                 <div key={entry.id} className="p-4 text-xs space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold text-[#191919]">{entry.title}</span>
-                    <span className="text-[11px] font-semibold text-[#9A7000]">
+                    <span className="text-[11px] font-semibold text-[#0F5E72]">
                       {entry.collectionName}
                     </span>
                   </div>

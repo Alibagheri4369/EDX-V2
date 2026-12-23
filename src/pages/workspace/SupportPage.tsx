@@ -216,14 +216,14 @@ export default function SupportPage() {
                         {t.ownerName || 'مشتری'}
                       </div>
                     </div>
-                    <span className="font-medium text-[#9A7000] shrink-0">
+                    <span className="font-medium text-[#0F5E72] shrink-0">
                       {STATUS_FA[t.status]}
                     </span>
                   </div>
                   <p className="text-[#4B4B52] leading-7">{t.message}</p>
                   {t.reply && (
                     <div className="p-3 rounded-xl bg-[#FAFAF8] border border-[#191919]/10 leading-6">
-                      <span className="font-semibold text-[#9A7000]">پاسخ EDX: </span>
+                      <span className="font-semibold text-[#0F5E72]">پاسخ EDX: </span>
                       <span className="text-[#191919]">{t.reply}</span>
                     </div>
                   )}

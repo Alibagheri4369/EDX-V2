@@ -12,7 +12,7 @@ interface SpotlightCardProps {
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
-  spotlightColor = 'rgba(255, 196, 0, 0.10)',
+  spotlightColor = 'rgba(15, 94, 114, 0.10)',
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -30,7 +30,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setOpacity(1)}
       onMouseLeave={() => setOpacity(0)}
-      className={`relative overflow-hidden rounded-2xl border border-[#2D2824]/[0.10] bg-white transition-all duration-300 hover:border-[#B57D00]/45 shadow-[0_6px_24px_-12px_rgba(45,40,36,0.08)] ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-[#18212A]/[0.10] bg-white transition-all duration-300 hover:border-[#0F5E72]/40 shadow-[0_6px_24px_-12px_rgba(16,32,46,0.08)] ${className}`}
     >
       <div
         aria-hidden="true"

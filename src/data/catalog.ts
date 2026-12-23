@@ -68,7 +68,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     ],
     category: 'web',
     iconName: 'Code2',
-    image: EDX_ASSETS.heroEditorial,
+    image: EDX_ASSETS.studioTeam,
     whoNeedsIt: {
       fa: 'کسب‌وکارهایی که ظاهر متمایز، سرعت بالا در موبایل، ساختار سئوی تمیز یا اتصال به نرم‌افزارهای داخلی می‌خواهند و نمی‌خواهند هر چند ماه درگیر خطاهای افزونه‌های آماده شوند.',
       en: 'Brands that need distinct presentation, fast mobile load times, clean technical SEO, or connections to internal tools without fighting plugin conflicts.',
@@ -423,7 +423,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     ],
     category: 'platform',
     iconName: 'Users',
-    image: EDX_ASSETS.webappCrm,
+    image: EDX_ASSETS.portfolioCrm,
     whoNeedsIt: {
       fa: 'تیم‌های فروش و خدماتی که سرنخ‌ها را بین واتس‌اپ، تلگرام، ایمیل و اکسل جابه‌جا می‌کنند و می‌خواهند دقیقاً بدانند هر مشتری در چه مرحله‌ای است.',
       en: 'Sales and service teams currently juggling leads across WhatsApp, Telegram, email, and spreadsheets who need one reliable source of truth.',
@@ -508,7 +508,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     ],
     category: 'platform',
     iconName: 'FileText',
-    image: EDX_ASSETS.corporateWeb,
+    image: EDX_ASSETS.corporateBrand,
     whoNeedsIt: {
       fa: 'کسب‌وکارهایی که محتوا، خدمات، قیمت یا مقالات خود را مرتب به‌روز می‌کنند و یک پنل فارسی مرتب، سریع و بدون خطر به‌هم‌ریختن طراحی می‌خواهند.',
       en: 'Teams updating services, pricing, articles, or translations regularly who want a tidy admin panel that cannot accidentally break layout.',
@@ -757,7 +757,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     ],
     category: 'growth',
     iconName: 'TrendingUp',
-    image: EDX_ASSETS.heroEditorial,
+    image: EDX_ASSETS.growthSeo,
     whoNeedsIt: {
       fa: 'سایت‌هایی که ظاهر خوبی دارند اما در گوگل دیده نمی‌شوند، صفحات تکراری یا خطاهای فنی دارند یا در زمان راه‌اندازی به سئوی پایه فکر نکرده‌اند.',
       en: 'Sites that look good yet struggle to appear in search due to missing metadata, crawl errors, thin service pages, or slow mobile views.',
@@ -838,7 +838,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     ],
     category: 'platform',
     iconName: 'Cloud',
-    image: EDX_ASSETS.aiWorkflow,
+    image: EDX_ASSETS.academyCloud,
     whoNeedsIt: {
       fa: 'تیم‌ها و کسب‌وکارهایی که وب‌اپلیکیشن یا فروشگاه در حال رشد دارند و نمی‌خواهند با هر به‌روزرسانی سایت از دسترس خارج شود.',
       en: 'Teams launching growing web apps or stores who need predictable, safe releases and clear backup recovery.',
@@ -918,7 +918,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     ],
     category: 'growth',
     iconName: 'Palette',
-    image: EDX_ASSETS.heroLightStudio,
+    image: EDX_ASSETS.heroColoredStudio,
     whoNeedsIt: {
       fa: 'کسب‌وکارهای تازه‌تأسیس یا برندهایی که پیش از طراحی سایت جدید می‌خواهند ظاهر پراکنده خود را منسجم و حرفه‌ای کنند.',
       en: 'New ventures or established teams unifying scattered visuals ahead of a website redesign.',
@@ -998,7 +998,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     ],
     category: 'growth',
     iconName: 'GraduationCap',
-    image: EDX_ASSETS.teamStudio,
+    image: EDX_ASSETS.heroAcademyTopic,
     whoNeedsIt: {
       fa: 'علاقه‌مندان یادگیری عملی برنامه‌نویسی وب، فریلنسرها و تیم‌هایی که می‌خواهند از ابزارهای AI و اتوماسیون درست و مسئولانه استفاده کنند.',
       en: 'Aspiring developers, freelancers, and product teams wanting structured, responsible workflows with modern AI and automation tools.',
@@ -1070,7 +1070,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     secondaryKeywords: [{ fa: 'سایت رزومه آنلاین', en: 'online portfolio site', de: 'Portfolio Website' }],
     category: 'web',
     iconName: 'UserCheck',
-    image: EDX_ASSETS.heroEditorial,
+    image: EDX_ASSETS.studioTeam,
     whoNeedsIt: {
       fa: 'مشاوران کسب‌وکار، مدرسان، پزشکان، معماران، برنامه‌نویسان و مدیرانی که می‌خواهند اعتبار تخصصی خود را متمرکز و قابل جست‌وجو ارائه دهند.',
       en: 'Consultants, instructors, architects, engineers, and executives building an authoritative online home.',
@@ -1581,7 +1581,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     secondaryKeywords: [{ fa: 'افزایش سرعت وردپرس', en: 'WordPress speed optimization', de: 'WordPress schneller machen' }],
     category: 'platform',
     iconName: 'LifeBuoy',
-    image: EDX_ASSETS.webappCrm,
+    image: EDX_ASSETS.academyCloud,
     whoNeedsIt: {
       fa: 'مالکان سایت‌ها و فروشگاه‌های وردپرسی که وقت یا تیم فنی برای آپدیت‌های حساس و رفع خطاهای ناگهانی ندارند.',
       en: 'WordPress and WooCommerce site owners lacking an in-house technician for sensitive updates and emergencies.',
@@ -1653,7 +1653,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     secondaryKeywords: [{ fa: 'استراتژی محتوای سئو', en: 'SEO content roadmap', de: 'SEO Content Strategie' }],
     category: 'growth',
     iconName: 'SearchCheck',
-    image: EDX_ASSETS.heroEditorial,
+    image: EDX_ASSETS.growthSeo,
     whoNeedsIt: {
       fa: 'کسب‌وکارهایی که تیم محتوا یا ادمین سایت دارند و یک نقشه راه دقیق فنی و محتوایی برای تصمیم‌گیری می‌خواهند.',
       en: 'Businesses with an internal editor or marketing team wanting expert direction.',
@@ -1725,7 +1725,7 @@ export const EDX_SERVICES: ServiceItem[] = [
     secondaryKeywords: [{ fa: 'تبلیغات در گوگل', en: 'search ads campaigns', de: 'Suchmaschinenwerbung' }],
     category: 'growth',
     iconName: 'Megaphone',
-    image: EDX_ASSETS.ecommerceUx,
+    image: EDX_ASSETS.growthSeo,
     whoNeedsIt: {
       fa: 'کسب‌وکارهایی که به فروش یا سرنخ سریع نیاز دارند و می‌خواهند پیش از سرمایه‌گذاری بلندمدت سئو، بازدهی کلمات کلیدی را بسنجند.',
       en: 'Businesses seeking immediate search leads or testing high-value keywords ahead of organic SEO scale.',
@@ -1819,7 +1819,7 @@ export const SPECIALIZED_WEB_CARDS: SpecializedWebCardItem[] = [
       'فرم مستقیم رزرو مشاوره آنلاین',
     ],
     iconName: 'UserCheck',
-    image: EDX_ASSETS.heroEditorial,
+    image: EDX_ASSETS.studioTeam,
     accentLabel: 'برند فردی',
   },
   {
@@ -1833,7 +1833,7 @@ export const SPECIALIZED_WEB_CARDS: SpecializedWebCardItem[] = [
       'بکاپ خودکار و پشتیبانی فنی مطمئن',
     ],
     iconName: 'Globe',
-    image: EDX_ASSETS.sectionBackdropLight,
+    image: EDX_ASSETS.mobilePwa,
     accentLabel: 'وردپرس بهینه',
   },
   {
@@ -1910,7 +1910,7 @@ export const DIGITAL_MARKETING_DUAL: DigitalMarketingDualBlock[] = [
     slug: 'seo-visibility',
     tag: 'SEO',
     title: 'سئو و بهینه‌سازی سایت',
-    ctaHint: 'جهت بررسی ساختار فنی، تحلیل رقبا و سفارش سئو اصولی اقدام کنید',
+    ctaHint: 'ساختار فنی سایت و جایگاه رقبای خود را با یک برنامه سئوی اصولی ارزیابی کنید',
     ctaLabel: 'مشاهده و سفارش سئو',
     accentTone: 'emerald',
     iconName: 'TrendingUp',
@@ -1941,7 +1941,7 @@ export const DIGITAL_MARKETING_DUAL: DigitalMarketingDualBlock[] = [
     slug: 'google-ads',
     tag: 'Google Ads',
     title: 'گوگل ادز و تبلیغات کلیکی',
-    ctaHint: 'جهت راه‌اندازی کمپین هدفمند و مدیریت بودجه تبلیغات گوگل اقدام کنید',
+    ctaHint: 'با کمپین هدفمند گوگل ادز و صفحه فرود بهینه، سریع‌تر به تماس و فروش برسید',
     ctaLabel: 'مشاهده و سفارش گوگل ادز',
     accentTone: 'blue',
     iconName: 'Megaphone',
@@ -1970,187 +1970,333 @@ export const DIGITAL_MARKETING_DUAL: DigitalMarketingDualBlock[] = [
   },
 ];
 
+export interface PortfolioGalleryView {
+  label: string;
+  image: string;
+}
+
 export interface PortfolioDemoItem {
   id: string;
   title: LocalizedText;
   category: string;
   industry: LocalizedText;
+  originLabel?: string;
+  clientCredit?: string;
+  liveUrl?: string;
   summary: LocalizedText;
   challenge: LocalizedText;
   solution: LocalizedText;
+  highlights?: string[];
   techStack: string[];
   image: string;
+  gallery?: PortfolioGalleryView[];
   isDemo: boolean;
 }
 
 export const DEMO_PORTFOLIO: PortfolioDemoItem[] = [
   {
-    id: 'demo-ir-ecommerce',
+    id: 'project-wavelo-tech',
     title: {
-      fa: 'فروشگاه آنلاین ایرانی زارون | کالاهای لوکس و صنایع‌دستی (Demo)',
-      en: 'Zaroon Persian Luxury & Crafts Storefront (Demo)',
-      de: 'Zaroon Online-Shop Konzept (Demo)',
-    },
-    category: 'ecommerce',
-    industry: { fa: 'فروشگاه اینترنتی ایرانی', en: 'Iranian E-Commerce', de: 'E-Commerce Konzept' },
-    summary: {
-      fa: 'نمونه نمایشی طراحی فروشگاه مدرن با چیدمان راست‌به‌چپ فارسی، کارت‌های محصول خلوت، قیمت‌گذاری تومانی و سبد خرید سریع موبایل.',
-      en: 'Persian RTL luxury e-commerce showcase with crisp product cards, Toman pricing clarity, and thumb-friendly mobile checkout.',
-      de: 'Persisches RTL-Shop-Konzept mit klaren Produktkarten und mobilem Checkout.',
-    },
-    challenge: {
-      fa: 'چطور محصولات هنری و لوکس با جزئیات زیاد بدون شلوغی صفحه در دسکتاپ و موبایل نمایش داده شوند و خرید با کمترین کلیک انجام شود؟',
-      en: 'Presenting rich craftsmanship details cleanly across desktop and mobile without cluttered layouts.',
-      de: 'Hochwertige Produktdetails übersichtlich auf Desktop und Mobil ohne visuelle Überladung darstellen.',
-    },
-    solution: {
-      fa: 'پالت روشن استودیویی، فیلتر دسته‌بندی تک‌لمسی، نمایش شفاف قیمت به تومان و دکمه‌های خرید پرکنتراست.',
-      en: 'Bright editorial cards, instant category filtering, transparent Toman pricing, and high-contrast purchase triggers.',
-      de: 'Helles Studio-Design, schnelle Filter, transparente Preise und klare Kaufbuttons.',
-    },
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Payment Gateway'],
-    image: EDX_ASSETS.irEcommerceWeb,
-    isDemo: true,
-  },
-  {
-    id: 'demo-ir-medical',
-    title: {
-      fa: 'پورتال کلینیک تخصصی و نوبت‌دهی آنلاین رازی (Demo)',
-      en: 'Razi Medical Clinic & Online Booking Portal (Demo)',
-      de: 'Razi Klinikportal & Online-Terminbuchung (Demo)',
-    },
-    category: 'medical',
-    industry: { fa: 'پزشکی و کلینیک', en: 'Medical & Healthcare', de: 'Medizin & Klinik' },
-    summary: {
-      fa: 'نمونه نمایشی پورتال کلینیک ایرانی با معرفی پزشکان، انتخاب تقویم نوبت‌دهی آنلاین در تبلت و لپ‌تاپ و دسترسی سریع به ساعات حضور.',
-      en: 'Iranian medical portal concept featuring specialist bios, interactive appointment slots, and clear clinic schedules.',
-      de: 'Klinikportal-Konzept mit Arztprofilen und Online-Terminkalender.',
-    },
-    challenge: {
-      fa: 'حذف تماس‌های تکراری تلفنی بیماران برای اطلاع از ساعت حضور پزشکان و امکان رزرو ساده برای کاربران غیرفنی در موبایل.',
-      en: 'Reducing clinic phone congestion while keeping online booking straightforward for patients of all ages.',
-      de: 'Entlastung der Telefonannahme durch intuitive Terminbuchung für alle Altersgruppen.',
-    },
-    solution: {
-      fa: 'کارت‌های پزشک با تخصص و دکمه «رزرو نوبت» واضح، تقویم زمان‌های خالی و نمایش نشانی دقیق کلینیک.',
-      en: 'Scannable doctor cards, live open-slot calendar view, and transparent location directions.',
-      de: 'Klare Arztkarten, übersichtlicher Terminkalender und verständliche Anfahrtsinfos.',
-    },
-    techStack: ['React', 'TypeScript', 'Booking Engine', 'SMS Alerts'],
-    image: EDX_ASSETS.irMedicalWeb,
-    isDemo: true,
-  },
-  {
-    id: 'demo-ir-realestate',
-    title: {
-      fa: 'پلتفرم املاک و ساخت‌وساز لوکس آریاسازه تهران (Demo)',
-      en: 'AriaSaze Tehran Architecture & Real Estate Portal (Demo)',
-      de: 'AriaSaze Immobilien- & Bauportal Konzept (Demo)',
-    },
-    category: 'realestate',
-    industry: { fa: 'املاک و ساختمان', en: 'Real Estate & Architecture', de: 'Immobilien & Bau' },
-    summary: {
-      fa: 'نمونه نمایشی سامانه معرفی پروژه‌های مسکونی و معاملات ملکی تهران با فیلتر منطقه، متراژ، تعداد خواب و درخواست اطلاعات پروژه.',
-      en: 'Iranian residential & luxury real estate web platform with Tehran district search filters, area specs, and instant inquiry triggers.',
-      de: 'Immobilienplattform-Konzept mit Bezirksfiltern, Wohnflächendaten und direkter Anfrage.',
-    },
-    challenge: {
-      fa: 'نمایش تعداد زیاد فایل‌های ملکی و برج‌های مسکونی طوری که خریدار یا سرمایه‌گذار به‌سرعت محله و متراژ مناسب را جدا کند.',
-      en: 'Letting buyers isolate district, square footage, and room count instantly across extensive listings.',
-      de: 'Schnelle Eingrenzung nach Lage, Fläche und Zimmeranzahl bei umfangreichen Angeboten.',
-    },
-    solution: {
-      fa: 'نوار جست‌وجوی چندفیلتری بالای صفحه، کارت‌های معماری منظم با متراژ خوانا و نمای کاملاً بهینه در تبلت و دسکتاپ.',
-      en: 'Top sticky filter strip, architectural cards with tabular dimensions, and crisp tablet responsiveness.',
-      de: 'Kopfzeilen-Suchfilter, strukturierte Projektkarten und optimierte Tablet-Ansicht.',
-    },
-    techStack: ['React', 'TypeScript', 'Search Filters', 'SEO Local'],
-    image: EDX_ASSETS.irRealestateWeb,
-    isDemo: true,
-  },
-  {
-    id: 'demo-ir-legal-tourism',
-    title: {
-      fa: 'وب‌سایت خدمات حقوقی و رزرواسیون گردشگری ایران‌تور (Demo)',
-      en: 'Iran Legal & Cultural Tourism Portal Concept (Demo)',
-      de: 'Rechtsberatung & Tourismusportal Konzept (Demo)',
-    },
-    category: 'tourism',
-    industry: { fa: 'گردشگری و خدمات حقوقی', en: 'Tourism & Legal Advisory', de: 'Tourismus & Recht' },
-    summary: {
-      fa: 'نمونه نمایشی طراحی صفحات رزرو تورهای تخصصی ایران، خدمات اقامت و ویزا و فرم محرمانه دریافت مشاوره حقوقی.',
-      en: 'Clean editorial layout presenting cultural tourism itineraries alongside legal/visa advisory booking cards.',
-      de: 'Redaktionelles Portal für Kulturreisen, Visa-Services und rechtliche Beratung.',
-    },
-    challenge: {
-      fa: 'ارائه همزمان حس اطمینان رسمی برای بخش مشاوره و جذابیت بصری برای تورها و مقصدهای گردشگری ایران.',
-      en: 'Balancing authoritative trust for advisory forms with warm visual appeal for travel packages.',
-      de: 'Verbindung von seriöser Beratungsstruktur und einladender Reisedarstellung.',
-    },
-    solution: {
-      fa: 'بنر عریض با کنتراست کنترل‌شده، کارت‌های خدمات ۴ستونه متعادل و دکمه‌های طلایی خوانا برای ثبت‌نام یا مشاوره.',
-      en: 'Balanced editorial banner, structured 4-card service strip, and calm high-contrast booking actions.',
-      de: 'Ausgewogener Header, 4-Spalten-Serviceleiste und klar sichtbare Buchungsaktionen.',
-    },
-    techStack: ['React', 'Tailwind CSS', 'Multilingual RTL/LTR', 'Booking Flow'],
-    image: EDX_ASSETS.irLegalTourismWeb,
-    isDemo: true,
-  },
-  {
-    id: 'demo-enterprise-crm',
-    title: {
-      fa: 'نمونه نمایشی پنل CRM و پیگیری فروش (Demo)',
-      en: 'Sales CRM & Pipeline Workspace (Demo)',
-      de: 'CRM- & Vertriebs-Workspace (Demo)',
-    },
-    category: 'crm',
-    industry: { fa: 'نرم‌افزار سازمانی', en: 'Business Operations', de: 'Unternehmenssoftware' },
-    summary: {
-      fa: 'نمونه نمایشی داشبورد مدیریت سرنخ‌ها، مراحل فروش Kanban، ثبت پیشنهاد قیمت و پیگیری پروژه‌های فعال.',
-      en: 'Demonstration dashboard illustrating lead intake, Kanban sales stages, proposals, and active project tracking.',
-      de: 'Demonstrations-Dashboard für Lead-Erfassung, Kanban-Vertriebsstufen, Angebote und Projektverfolgung.',
-    },
-    challenge: {
-      fa: 'جایگزینی فایل‌های اکسل پراکنده با یک صفحه خوانا که مدیر فروش و تیم اجرا وضعیت هر مشتری را یکجا ببینند.',
-      en: 'Replacing scattered spreadsheets with one scannable view shared by sales and delivery teams.',
-      de: 'Ersetzen verstreuter Tabellen durch eine klare Ansicht für Vertrieb und Umsetzung.',
-    },
-    solution: {
-      fa: 'نمایش عددی منظم (Tabular Numbers)، تفکیک شفاف مراحل کار، و کنترل دسترسی بر اساس نقش کاربر.',
-      en: 'Tabular numeric layouts, distinct pipeline stages, and strict role-based data visibility.',
-      de: 'Tabellarische Zahlenformate, klare Pipeline-Stufen und rollenbasierte Zugriffsrechte.',
-    },
-    techStack: ['React', 'Recharts', 'Node.js', 'Firestore'],
-    image: EDX_ASSETS.webappCrm,
-    isDemo: true,
-  },
-  {
-    id: 'demo-ai-workflow',
-    title: {
-      fa: 'نمونه معماری مشاور هوشمند و ثبت درخواست (Demo)',
-      en: 'Server-Side AI Advisor Flow (Demo)',
-      de: 'Serverseitiger KI-Berater-Flow (Demo)',
+      fa: 'پلتفرم WaveloT.tech | سیستم پایش توجه و مربی هوشمند آفلاین (هلند)',
+      en: 'WaveloT.tech — Multi-Screen Gaze & Offline AI Coach (Netherlands)',
+      de: 'WaveloT.tech — Edge-AI Fokus-Architektur (Niederlande)',
     },
     category: 'ai',
-    industry: { fa: 'هوش مصنوعی و اتوماسیون', en: 'AI & Automation', de: 'KI & Automatisierung' },
+    industry: { fa: 'هوش مصنوعی و فناوری · هلند', en: 'Edge-AI & Tech · NL', de: 'Edge-AI & Tech · NL' },
+    originLabel: 'آیندهوون، هلند 🇳🇱',
+    clientCredit: 'سفارش آقای نوید از کشور هلند',
+    liveUrl: 'https://wavelov7-main.vercel.app/',
     summary: {
-      fa: 'الگوی نمایشی اتصال امن دستیار هوشمند به فرم برآورد هزینه و ثبت درخواست مشاوره بدون افشای کلید API.',
-      en: 'Demonstration pattern routing safe server-side AI guidance directly into the cost estimator and inquiry form.',
-      de: 'Demonstrationsmuster für sichere serverseitige KI-Beratung verbunden mit Kalkulator und Anfrageformular.',
+      fa: 'طراحی و توسعه اختصاصی پلتفرم wavelo.tech با معماری سه‌زبانه (انگلیسی، هلندی و فارسی) و معرفی سیستم پایش نگاه چندصفحه‌ای با پردازش ۱۰۰٪ آفلاین روی دستگاه.',
+      en: 'Bespoke trilingual engineering showcase for WaveloT.tech in Eindhoven, Netherlands with precision dark UI architecture.',
+      de: 'Maßgeschneiderte dreisprachige Webplattform für WaveloT.tech in Eindhoven, Niederlande.',
     },
     challenge: {
-      fa: 'کمک به کاربر غیرفنی برای انتخاب خدمت درست، بدون آنکه سیستم قیمت قطعی غیرواقعی تولید کند یا اطلاعات امنیتی را در معرض خطر بگذارد.',
-      en: 'Guiding non-technical visitors toward the right service without fabricating binding quotes or exposing keys.',
-      de: 'Nicht-technische Besucher ehrlich beraten, ohne erfundene Preise auszugeben oder API-Keys offenzulegen.',
+      fa: 'معرفی یک فناوری دقیق سخت‌افزاری و هوش مصنوعی لبه‌ای (Edge AI) به مخاطبان بین‌المللی بدون شلوغی و با انتقال فوری حس اعتماد فنی.',
+      en: 'Communicating deep offline Edge-AI eye-tracking architecture with crisp visual authority and trilingual clarity.',
+      de: 'Klare und vertrauenswürdige Präsentation von Edge-AI-Technologie für internationale Kunden.',
     },
     solution: {
-      fa: 'مسیر پروکسی سمت سرور در Express، محدودیت نرخ درخواست و هدایت کاربر به برآوردگر قیمت و فرم تماس انسانی.',
-      en: 'Express proxy routing, request rate-limiting, and clear handoff to the pricing wizard or human team.',
-      de: 'Express-Proxy, Rate-Limiting und direkte Weiterleitung an Kalkulator oder menschliche Prüfung.',
+      fa: 'طراحی رابط کاربری مدرن و پرکنتراست از صفر، پشتیبانی روان از سه زبان EN / NL / FA و نمایش سینمایی محصول برای جذب مشتریان سازمانی در اروپا.',
+      en: 'Custom dark editorial hero, seamless EN/NL/FA localization switcher, and hardware-framed visual storytelling.',
+      de: 'Kontrastreiches Editorial-Interface mit nahtloser EN/NL/FA-Umschaltung.',
     },
-    techStack: ['TypeScript', 'Express', 'Gemini API', 'n8n'],
-    image: EDX_ASSETS.aiWorkflow,
-    isDemo: true,
+    highlights: [
+      'سفارش اختصاصی از کشور هلند با پیش‌نمایش آنلاین فعال',
+      'پشتیبانی کامل سه‌زبانه انگلیسی، هلندی و فارسی',
+      'کدنویسی اختصاصی با سرعت بارگذاری بسیار بالا',
+    ],
+    techStack: ['Custom UI/UX', 'Trilingual EN/NL/FA', 'Vercel Production'],
+    image: EDX_ASSETS.waveloTech,
+    isDemo: false,
+  },
+  {
+    id: 'project-klaproos-interieur',
+    title: {
+      fa: 'وب‌سایت طراحی داخلی منزل Klaproos Interieur (هلند)',
+      en: 'Klaproos Interieur — Architectural Interior Studio (Netherlands)',
+      de: 'Klaproos Interieur — Innenarchitektur-Studio (Niederlande)',
+    },
+    category: 'corporate',
+    industry: { fa: 'معماری و طراحی داخلی · هلند', en: 'Interior Design · NL', de: 'Innenarchitektur · NL' },
+    originLabel: 'هلند 🇳🇱',
+    clientCredit: 'طراحی و استقرار ۰ تا ۱۰۰ اختصاصی EDX',
+    liveUrl: 'https://klaproosinterieur.nl/',
+    summary: {
+      fa: 'طراحی ۰ تا ۱۰۰ اختصاصی برای استودیو معماری و طراحی داخلی در کشور هلند بدون هیچ قالب یا کامپوننت آماده؛ مجهز به سه زبان هلندی، فارسی و انگلیسی، بخش ثبت نظرات مشتریان و سیستم ضدربات کلودفلر.',
+      en: '100% custom-coded luxury interior design platform in the Netherlands featuring Cloudflare bot protection, trilingual NL/FA/EN switching, client reviews, and consultation booking.',
+      de: 'Von Grund auf individuell programmiertes Studio-Portal mit Cloudflare-Schutz, Kundenbewertungen und dreisprachiger Führung.',
+    },
+    challenge: {
+      fa: 'انتقال آرامش و ظرافت معماری داخلی در نمایشگر موبایل، تبلت و دسکتاپ همراه با حفاظت کامل فرم‌های مشاوره و نظرات در برابر ربات‌های اسپم.',
+      en: 'Delivering calm architectural warmth across all devices while locking down feedback and consultation forms with zero template bloat.',
+      de: 'Architektonische Ästhetik auf allen Geräten bei gleichzeitigem Schutz vor Spam-Anfragen.',
+    },
+    solution: {
+      fa: 'کدنویسی صفر تا صد از طراحی اولیه تا استقرار نهایی؛ پیاده‌سازی تشخیص ربات Cloudflare، بخش نظرات، درخواست مشاوره و ترجمه دقیق سه‌زبانه.',
+      en: 'Zero-template bespoke engineering with Cloudflare Turnstile verification, review publishing workflow, and tailored mobile/tablet/desktop breakpoints.',
+      de: 'Maßgeschneiderte Entwicklung ohne Fertigvorlagen inklusive Cloudflare-Verifizierung und Beratungsformular.',
+    },
+    highlights: [
+      '۰ تا ۱۰۰ کدنویسی اختصاصی بدون هیچ قالب یا کامپوننت آماده',
+      'مجهز به سیستم تشخیص ربات کلودفلر، ثبت نظرات و درخواست مشاوره',
+      'سه‌زبانه کامل (هلندی، فارسی و انگلیسی) با ریسپانسیو موبایل، تبلت و دسکتاپ',
+    ],
+    techStack: ['0-to-100 Custom Code', 'Cloudflare Bot Shield', 'Trilingual NL/FA/EN'],
+    image: EDX_ASSETS.klaproosInterieur,
+    isDemo: false,
+  },
+  {
+    id: 'project-bexstore-marketplace',
+    title: {
+      fa: 'فروشگاه جامع BexStore | طراحی اختصاصی با سرور Node.js',
+      en: 'BexStore — Full-Scale Custom E-Commerce & Node.js Platform',
+      de: 'BexStore — Individuelle E-Commerce-Plattform mit Node.js',
+    },
+    category: 'ecommerce',
+    industry: { fa: 'فروشگاه اینترنتی بزرگ · ایران', en: 'Full-Scale Retail', de: 'Großhandel & Shop' },
+    originLabel: 'ایران 🇮🇷',
+    clientCredit: 'طراحی و توسعه ۰ تا ۱۰۰ مشابه دیجی‌کالا با سرور اختصاصی',
+    summary: {
+      fa: 'پلتفرم فروشگاه آنلاین بزرگ BexStore که طبق درخواست کارفرما با الهام از ساختار مارکت‌پلیس‌هایی مثل دیجی‌کالا کاملاً از صفر با معماری اختصاصی و سرور Node.js طراحی و کدنویسی شده است.',
+      en: 'Enterprise-grade multi-category retail store built completely from scratch with bespoke Node.js backend systems, flash deals, and sleek mobile navigation.',
+      de: 'Vollständig eigenentwickelte E-Commerce-Plattform mit Node.js-Server und mobiler Kategorieführung.',
+    },
+    challenge: {
+      fa: 'مدیریت دسته‌بندی‌های متنوع کالای دیجیتال تا مد و لوازم خانگی با سرعت بالا، پیشنهادهای شگفت‌انگیز لحظه‌ای و تجربه راحت در گوشی موبایل.',
+      en: 'Handling dozens of product verticals, flash timers, and deep category drawers at high speed on mobile connections.',
+      de: 'Schnelle Navigation über zahlreiche Produktkategorien und zeitgesteuerte Aktionsangebote.',
+    },
+    solution: {
+      fa: 'پیاده‌سازی اختصاصی بک‌اند Node.js، منوی کشویی حرفه‌ای موبایل، نوار پیشنهاد شگفت‌انگیز با شمارش معکوس و مدیریت آسان کالاها و تخفیف‌ها.',
+      en: 'Dedicated Node.js server architecture paired with lightning-fast search, smart flash-sale carousels, and clean mobile drawer navigation.',
+      de: 'Dedizierter Node.js-Server mit mobiler Schubladen-Navigation und Angebotsverwaltung.',
+    },
+    highlights: [
+      'طراحی ۰ تا ۱۰۰ اختصاصی مشابه دیجی‌کالا بدون قالب آماده',
+      'دارای سیستم‌های اختصاصی فروشگاه و سرور قدرتمند Node.js',
+      'منوی کشویی حرفه‌ای موبایل و بخش پیشنهاد شگفت‌انگیز',
+    ],
+    techStack: ['Node.js Backend', 'Custom E-Commerce', 'Mobile Drawer UI'],
+    image: EDX_ASSETS.bexstorePoster,
+    gallery: [
+      { label: 'معرفی جامع و امکانات پلتفرم', image: EDX_ASSETS.bexstorePoster },
+      { label: 'نمای موبایل و منوی دسته‌بندی', image: EDX_ASSETS.bexstoreMobile },
+    ],
+    isDemo: false,
+  },
+  {
+    id: 'project-shikan-boutique',
+    title: {
+      fa: 'فروشگاه پوشاک مینیمال شیکان (Shikan Boutique)',
+      en: 'Shikan Boutique — Minimalist Fashion E-Commerce Store',
+      de: 'Shikan Boutique — Minimalistischer Mode-Shop',
+    },
+    category: 'ecommerce',
+    industry: { fa: 'مد و پوشاک مینیمال · ایران', en: 'Fashion & Apparel', de: 'Mode & Boutique' },
+    originLabel: 'ایران 🇮🇷',
+    clientCredit: 'طراحی و توسعه اختصاصی تیم مهندسی EDX',
+    summary: {
+      fa: 'طراحی سایت مینیمال و لوکس برای فروشگاه پوشاک و اکسسوری شیکان با تمرکز بر نمایش ظریف کالکشن‌ها، رنگ‌بندی آرامش‌بخش کرم‌صدفی و تجربه خرید سریع موبایل.',
+      en: 'Minimalist luxury apparel storefront tailored for Shikan Boutique, engineered from scratch for crisp mobile and desktop lookbooks.',
+      de: 'Minimalistischer Online-Shop für Mode mit Fokus auf ruhige Markenästhetik und mobile Nutzung.',
+    },
+    challenge: {
+      fa: 'خلق فضایی خلوت و شیک شبیه بوتیک‌های بین‌المللی تا لباس‌ها و اکسسوری‌ها بدون شلوغی بنرهای اضافی بدرخشند.',
+      en: 'Crafting an airy international fashion aesthetic that lets garment silhouettes stand out on every screen size.',
+      de: 'Schaffung einer ruhigen, hochwertigen Einkaufsatmosphäre auf Mobilgeräten und Desktop.',
+    },
+    solution: {
+      fa: 'طراحی اختصاصی UI/UX مینیمال از صفر، دسته‌بندی دقیق لباس‌های زنانه و اکسسوری‌ها، و یکپارچگی کامل میان نسخه مک‌بوک و موبایل.',
+      en: 'Zero-template warm-stone lookbook layout with tactile size/category cards and seamless iPhone & desktop harmony.',
+      de: 'Maßgeschneidertes Lookbook-Layout mit sauberer Produktgliederung.',
+    },
+    highlights: [
+      'طراحی اختصاصی مینیمال متناسب با هویت برندهای مد و پوشاک',
+      'تجربه خرید روان و سریع در آیفون، اندروید و دسکتاپ',
+      'ساخته و کدنویسی‌شده توسط تیم اختصاصی مهندسی EDX',
+    ],
+    techStack: ['Minimalist UI', 'Custom Storefront', 'Mobile First'],
+    image: EDX_ASSETS.shikanDesktop,
+    gallery: [
+      { label: 'نمای دسکتاپ (مک‌بوک)', image: EDX_ASSETS.shikanDesktop },
+      { label: 'نمای موبایل (آیفون)', image: EDX_ASSETS.shikanMobile },
+    ],
+    isDemo: false,
+  },
+  {
+    id: 'project-petshop-mehr',
+    title: {
+      fa: 'فروشگاه و خدمات حیوانات خانگی پتشاپ مهر',
+      en: 'Petshop Mehr — Dedicated Pet Supplies & Vet Services Portal',
+      de: 'Petshop Mehr — Online-Shop & Haustierservice',
+    },
+    category: 'ecommerce',
+    industry: { fa: 'فروشگاه تخصصی و خدمات · ایران', en: 'Pet Retail & Care', de: 'Haustierbedarf & Service' },
+    originLabel: 'ایران · اصفهان 🇮🇷',
+    clientCredit: 'طراحی ۰ تا ۱۰۰ اختصاصی EDX بدون قالب آماده',
+    summary: {
+      fa: 'پلتفرم فروشگاه آنلاین پتشاپ مهر شامل دسته‌بندی اختصاصی غذا و لوازم حیوانات خانگی، بخش پیشنهادهای ویژه، خدمات دامپزشکی، آرایشگاه و مهدکودک با طراحی شاد و کدنویسی ۰ تا ۱۰۰.',
+      en: 'Cheerful, zero-template online pet store and veterinary service showcase crafted completely from scratch by EDX.',
+      de: 'Vollständig individuell programmierter Tierbedarf-Shop mit Tierarzt- und Pflegebuchung.',
+    },
+    challenge: {
+      fa: 'جدا کردن راحت نیازهای صاحبان سگ، گربه، پرندگان و آبزیان در کنار معرفی خدمات حضوری کلینیک و آرایشگاه.',
+      en: 'Separating supplies across four pet categories alongside in-person grooming and veterinary care without clutter.',
+      de: 'Klare Strukturierung von Futter-, Zubehör- und Serviceangeboten für verschiedene Tierarten.',
+    },
+    solution: {
+      fa: 'طراحی اختصاصی با آیکون‌سازی و تصویرسازی هماهنگ، کارت‌های محصول تومانی با دکمه افزودن سریع به سبد خرید و نمایش کامل در موبایل و لپ‌تاپ.',
+      en: 'Bespoke cheerful visual language, one-tap shopping cart cards, and unified mobile/desktop layout.',
+      de: 'Freundliches Custom-Design mit Direktkauf-Karten für Desktop und Mobil.',
+    },
+    highlights: [
+      '۰ تا ۱۰۰ طراحی و کدنویسی اختصاصی بدون استفاده از قالب آماده',
+      'معرفی یکپارچه کالاهای فروشگاهی و خدمات دامپزشکی و پانسیون',
+      'واکنش‌گرا و تست‌شده در نمایشگرهای موبایل و لپ‌تاپ',
+    ],
+    techStack: ['0-to-100 Custom Code', 'Shopping Cart', 'Service Booking'],
+    image: EDX_ASSETS.petshopLaptop,
+    gallery: [
+      { label: 'نمای لپ‌تاپ', image: EDX_ASSETS.petshopLaptop },
+      { label: 'نمای موبایل', image: EDX_ASSETS.petshopMobile },
+      { label: 'پیش‌نمایش کامل صفحه', image: EDX_ASSETS.petshopFull },
+    ],
+    isDemo: false,
+  },
+  {
+    id: 'project-parseh-academy',
+    title: {
+      fa: 'پورتال و وب‌سایت آموزشگاه زبان پارسه',
+      en: 'Parseh Language Academy — Interactive Courses & Placement Portal',
+      de: 'Parseh Sprachakademie — Online-Kurse & Einstufungstest',
+    },
+    category: 'education',
+    industry: { fa: 'آموزش و آکادمی · ایران', en: 'Education & Academy', de: 'Bildung & Akademie' },
+    originLabel: 'ایران 🇮🇷',
+    clientCredit: 'طراحی اختصاصی تیم وب‌اپلیکیشن EDX',
+    summary: {
+      fa: 'طراحی وب‌سایت و پرتال آموزشگاه زبان پارسه برای دوره‌های انگلیسی، آلمانی، فرانسوی و آیلتس؛ شامل معرفی اساتید مجرب، سیستم ۳ مرحله‌ای تعیین سطح آنلاین و نمایش تجارب زبان‌آموزان.',
+      en: 'Interactive academy web platform for English, German, and French courses with a 3-step online placement flow and faculty directory.',
+      de: 'Akademie-Portal für Englisch-, Deutsch- und Französischkurse mit Online-Einstufungstest.',
+    },
+    challenge: {
+      fa: 'راهنمایی سریع زبان‌آموز برای انتخاب دوره درست میان زبان‌های مختلف و ثبت‌نام مستقیم در آزمون تعیین سطح رایگان.',
+      en: 'Guiding students smoothly from language browsing straight into a free 3-step online placement assessment.',
+      de: 'Klare Führung von der Kursauswahl bis zur direkten Anmeldung zum Einstufungstest.',
+    },
+    solution: {
+      fa: 'چیدمان منظم کارت‌های زبان با پرچم و جزئیات دوره، بنر برجسته تعیین سطح هوشمند، معرفی متدولوژی آموزشی و فرم ثبت‌نام سریع.',
+      en: 'Structured course cards, prominent placement CTA strip, faculty showcase, and clean mobile-first adaptation.',
+      de: 'Übersichtliche Kurskarten, prominent platzierter Einstufungstest und Dozentenvorstellung.',
+    },
+    highlights: [
+      'مسیر ۳ مرحله‌ای هوشمند ثبت‌نام تا دریافت کارنامه تعیین سطح',
+      'معرفی دوره‌های انگلیسی، آلمانی Goethe و فرانسوی DELF',
+      'نمایش یکپارچه در لپ‌تاپ و گوشی هوشمند',
+    ],
+    techStack: ['EdTech Portal', 'Placement Funnel', 'Responsive UI'],
+    image: EDX_ASSETS.parsehPaired,
+    gallery: [
+      { label: 'نمایش هم‌زمان دسکتاپ و موبایل', image: EDX_ASSETS.parsehPaired },
+      { label: 'نمای کامل ساختار صفحه', image: EDX_ASSETS.parsehFull },
+    ],
+    isDemo: false,
+  },
+  {
+    id: 'project-auto-parts-tehran',
+    title: {
+      fa: 'فروشگاه سراسری لوازم یدکی خودرو (شرکت توزیع تهران)',
+      en: 'Nationwide Auto Spare Parts Storefront (Tehran Distribution)',
+      de: 'Landesweiter Kfz-Ersatzteil-Shop (Teheran)',
+    },
+    category: 'ecommerce',
+    industry: { fa: 'لوازم یدکی و توزیع B2B/B2C · تهران', en: 'Automotive Parts · Tehran', de: 'Kfz-Teile · Teheran' },
+    originLabel: 'ایران · تهران 🇮🇷',
+    clientCredit: 'طراحی و تاییدشده توسط شرکت توزیع‌کننده قطعات خودرو به سراسر ایران',
+    summary: {
+      fa: 'طراحی اختصاصی فروشگاه و کاتالوگ قطعات خودرو برای شرکت توزیع‌کننده لوازم یدکی مستقر در تهران با قابلیت ارسال سراسری، فیلتر دقیق قطعات فنی و نمایش شفاف قیمت تومانی.',
+      en: 'Approved nationwide automotive spare parts storefront built for a Tehran-based distributor with rapid catalog filtering and mobile checkout.',
+      de: 'Zugelassener Ersatzteil-Shop für landesweiten Vertrieb aus Teheran mit präziser Teilefilterung.',
+    },
+    challenge: {
+      fa: 'پیدا کردن سریع قطعات حساس فنی مثل دیسک ترمز، دینام و فیلتر توسط تعمیرکاران و خریداران در کنار نمایش موجودی و قیمت به‌روز.',
+      en: 'Enabling mechanics and retail buyers to locate exact mechanical components quickly across desktop and mobile.',
+      de: 'Schnelles Auffinden technischer Ersatzteile mit sofortiger Verfügbarkeits- und Preisanzeige.',
+    },
+    solution: {
+      fa: 'ستون فیلتر پیشرفته دسته‌بندی فنی، شبکه تمیز کارت‌های محصول با دکمه افزودن به سبد خرید و رابط اختصاصی موبایل برای سفارش فوری.',
+      en: 'Technical multi-filter sidebar, high-contrast catalog cards, and thumb-friendly mobile product browser.',
+      de: 'Strukturierte Filterleiste, kontraststarke Produktkarten und optimierte Mobilansicht.',
+    },
+    highlights: [
+      'تاییدشده توسط شرکت توزیع سراسری لوازم یدکی خودرو در تهران',
+      'فیلتر پیشرفته قطعات و سبد خرید سریع موبایل و دسکتاپ',
+      'طراحی پرکنتراست و مناسب سفارش‌های تکی و عمده',
+    ],
+    techStack: ['B2B/B2C Catalog', 'Advanced Filters', 'Custom UI'],
+    image: EDX_ASSETS.autoPartsLaptop,
+    gallery: [
+      { label: 'نمای دسکتاپ استودیویی', image: EDX_ASSETS.autoPartsLaptop },
+      { label: 'نمای موبایل در دست کاربر', image: EDX_ASSETS.autoPartsMobile },
+      { label: 'نمای کامل کاتالوگ محصولات', image: EDX_ASSETS.autoPartsFull },
+    ],
+    isDemo: false,
+  },
+  {
+    id: 'project-greece-beauty-salon',
+    title: {
+      fa: 'وب‌سایت سالن زیبایی و مراقبت پوست (یونان 🇬🇷)',
+      en: 'Athens Luxury Beauty Salon & Skincare Platform (Greece)',
+      de: 'Luxus-Kosmetikstudio & Hautpflege-Plattform (Griechenland)',
+    },
+    category: 'medical',
+    industry: { fa: 'زیبایی، اسپا و کلینیک · یونان', en: 'Beauty & Skincare · Greece', de: 'Beauty & Pflege · Griechenland' },
+    originLabel: 'یونان 🇬🇷',
+    clientCredit: 'طراحی و پیاده‌سازی ۰ تا ۱۰۰ کدنویسی بدون وردپرس',
+    summary: {
+      fa: 'طراحی و کدنویسی ۰ تا ۱۰۰ اختصاصی از طراحی رابط کاربری تا پیاده‌سازی فنی برای سالن زیبایی و کلینیک مراقبت‌های پوستی در کشور یونان؛ بدون استفاده از وردپرس و با ساختار اختصاصی معرفی سرویس‌ها و رزرو.',
+      en: '100% custom-coded luxury beauty and skincare salon website delivered for a Greek salon without WordPress, featuring calm Mediterranean editorial design.',
+      de: 'Von Grund auf ohne WordPress entwickelte Website für ein Beauty- und Hautpflege-Studio in Griechenland.',
+    },
+    challenge: {
+      fa: 'خلق فضایی لوکس، آرامش‌بخش و مدیترانه‌ای در محیط وب که حس کیفیت خدمات پوستی و زیبایی کلینیک را بدون استفاده از قالب‌های تکراری وردپرسی منتقل کند.',
+      en: 'Translating serene Mediterranean spa luxury into a blazing-fast custom codebase free from heavy WordPress templates.',
+      de: 'Vermittlung mediterraner Studio-Ästhetik in einer schnellen, wartungsarmen Eigenentwicklung.',
+    },
+    solution: {
+      fa: 'کدنویسی کاملاً اختصاصی از صفر، انتخاب پالت رنگی صدفی، زیتونی و طلایی شامپاینی، صفحات معرفی سرویس‌های تخصصی و ساختار آماده برای نمایش ویدیوهای معرفی کلینیک.',
+      en: 'Pure custom front-end engineering with Aegean alabaster, olive sage, and champagne gold accents plus curated service showcases.',
+      de: 'Reine Eigenentwicklung mit abgestimmter Farbwelt und strukturierten Leistungsseiten.',
+    },
+    highlights: [
+      'کدنویسی کامل ۰ تا ۱۰۰ از طراحی تا پیاده‌سازی بدون وردپرس',
+      'ساخته‌شده برای بازار زیبایی و کلینیک مراقبت پوست در کشور یونان',
+      'طراحی لوکس واکنش‌گرا در دسکتاپ و موبایل',
+    ],
+    techStack: ['Zero-WordPress Code', 'Editorial UI/UX', 'Mobile Responsive'],
+    image: EDX_ASSETS.greeceBeautySalon,
+    isDemo: false,
   },
 ];
 
@@ -2456,14 +2602,14 @@ export const EDX_FAQS: Array<{ q: LocalizedText; a: LocalizedText }> = [
   },
   {
     q: {
-      fa: 'چرا در سایت EDX آمار مشتری، ستاره رضایت یا لوگوهای شرکتی دیده نمی‌شود؟',
-      en: 'Why are there no star ratings, client counts, or logo walls on EDX?',
-      de: 'Warum zeigt EDX keine Bewertungen, Projektzahlen oder Kundenlogos?',
+      fa: 'نحوه پرداخت مرحله‌ای، مالکیت دامنه و تحویل دسترسی‌ها چگونه است؟',
+      en: 'How do milestone payments, domain ownership, and access handover work?',
+      de: 'Wie funktionieren Meilensteinzahlungen, Domain-Eigentum und die Übergabe?',
     },
     a: {
-      fa: 'چون از انتشار هرگونه آمار ساختگی، نظر جعلی یا نمایش نمونه کار غیرواقعی خودداری می‌کنیم. نمونه‌های نمایشی فعلی با برچسب Demo مشخص شده‌اند و محصولات آینده نیز تا زمان انتشار واقعی برچسب Coming Soon دارند.',
-      en: 'Because we refuse to publish fabricated ratings, fake project counts, or synthetic reviews. Concepts are labeled Demo and upcoming tools are labeled Coming Soon until truly launched.',
-      de: 'Weil wir grundsätzlich keine erfundenen Zahlen, Bewertungen oder Kundenstimmen veröffentlichen. Konzepte tragen das Label Demo und geplante Tools Coming Soon.',
+      fa: 'پرداخت پروژه‌ها به‌صورت مرحله‌ای و متناسب با پیشرفت واقعی کار انجام می‌شود. از روز نخست، دامنه و حساب‌های کلود به نام کارفرما ثبت شده و در پایان کار کد منبع، دسترسی‌های کامل و آموزش مدیریت به شما تحویل داده می‌شود.',
+      en: 'Payments follow clear delivery milestones. Domains and cloud accounts stay under your own name from day one, and full source code, credentials, and team training are handed over at launch.',
+      de: 'Zahlungen erfolgen nach klaren Projektmeilensteinen. Domain und Cloud-Konten laufen von Anfang an auf Ihren Namen, inklusive vollständiger Code-Übergabe.',
     },
   },
 ];
@@ -2565,14 +2711,14 @@ export const WHY_EDX_ITEMS: LocalizedText[] = [
     de: 'Gleicher Fokus auf Mobile-UX, technisches SEO und klare Sprache',
   },
   {
-    fa: 'نگهداری امن کلیدهای API و جداسازی واقعی نقش‌های کاربری (RBAC)',
-    en: 'Server-side API key protection and genuine role-based access isolation',
-    de: 'Serverseitiger API-Schutz und echte rollenbasierte Zugriffstrennung',
+    fa: 'حفظ امنیت اطلاعات مشتریان، فرم‌ها و تفکیک دقیق سطح دسترسی مدیران',
+    en: 'Strong protection for client data, forms, and role-based admin permissions',
+    de: 'Sicherer Schutz für Kundendaten, Formulare und klare Zugriffsrechte',
   },
   {
-    fa: 'شفافیت کامل در برآورد هزینه و پرهیز از آمار یا نظرهای ساختگی',
-    en: 'Transparent scoping ranges with zero fake reviews or inflated numbers',
-    de: 'Transparente Erstschätzungen ohne erfundene Zahlen oder Bewertungen',
+    fa: 'برآورد شفاف هزینه و زمان‌بندی واقع‌بینانه پیش از شروع همکاری',
+    en: 'Transparent scoping ranges and realistic timelines before kickoff',
+    de: 'Transparente Erstschätzungen und realistische Zeitpläne vor Projektstart',
   },
   {
     fa: 'قابلیت توسعه مرحله‌ای از سایت معرفی تا فروشگاه، CRM و اتوماسیون',

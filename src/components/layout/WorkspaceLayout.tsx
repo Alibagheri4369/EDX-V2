@@ -61,7 +61,7 @@ export default function WorkspaceLayout({
 
   if (!authReady) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAFAF8] text-[#6B6B73] text-sm">
+      <div className="min-h-screen flex items-center justify-center bg-[#F6F8FA] text-[#64717D] text-sm">
         در حال بررسی نشست کاربری...
       </div>
     );
@@ -69,23 +69,23 @@ export default function WorkspaceLayout({
 
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAFAF8] px-4">
+      <div className="min-h-screen flex items-center justify-center bg-[#F6F8FA] px-4">
         <div className="edx-glass-panel max-w-md w-full p-8 rounded-3xl text-center space-y-5">
-          <Lock className="w-10 h-10 mx-auto text-[#C99400]" />
-          <h1 className="text-xl font-bold text-[#191919]">نیاز به ورود به حساب کاربری</h1>
-          <p className="text-sm text-[#6B6B73] leading-7">
+          <Lock className="w-10 h-10 mx-auto text-[#0F5E72]" />
+          <h1 className="text-xl font-bold text-[#18212A]">نیاز به ورود به حساب کاربری</h1>
+          <p className="text-sm text-[#64717D] leading-7">
             برای دسترسی به پورتال مشتری یا فضای کاری تیم EDX، لطفاً وارد حساب خود شوید.
           </p>
           <div className="flex items-center justify-center gap-3">
             <Link
               to="/login"
-              className="min-h-[44px] inline-flex items-center px-6 py-2.5 rounded-full bg-[#191919] hover:bg-[#2B2B30] text-white font-bold text-sm transition-colors"
+              className="min-h-[44px] inline-flex items-center px-6 py-2.5 rounded-full bg-[#18212A] hover:bg-[#0F5E72] text-white font-bold text-sm transition-colors"
             >
               ورود
             </Link>
             <Link
               to="/"
-              className="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-full border border-[#191919]/15 text-sm text-[#191919] hover:border-[#191919]/40 transition-colors"
+              className="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-full border border-[#18212A]/15 text-sm text-[#18212A] hover:border-[#0F5E72]/40 transition-colors"
             >
               صفحه اصلی
             </Link>
@@ -97,24 +97,24 @@ export default function WorkspaceLayout({
 
   if (requireAdmin && !isAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAFAF8] px-4">
+      <div className="min-h-screen flex items-center justify-center bg-[#F6F8FA] px-4">
         <div className="edx-glass-panel max-w-md w-full p-8 rounded-3xl text-center space-y-5">
           <Lock className="w-10 h-10 mx-auto text-red-600" />
-          <h1 className="text-xl font-bold text-[#191919]">عدم دسترسی به این بخش</h1>
-          <p className="text-sm text-[#6B6B73] leading-7">
+          <h1 className="text-xl font-bold text-[#18212A]">عدم دسترسی به این بخش</h1>
+          <p className="text-sm text-[#64717D] leading-7">
             این ماژول صرفاً برای مدیران تأییدشده تیم EDX قابل دسترسی است. می‌توانید پروژه‌ها، فاکتورها و تیکت‌های خود را در پورتال مشتری پیگیری کنید.
           </p>
           <div className="flex items-center justify-center gap-3">
             <Link
               to="/portal"
-              className="min-h-[44px] inline-flex items-center px-6 py-2.5 rounded-full bg-[#191919] hover:bg-[#2B2B30] text-white font-bold text-sm transition-colors"
+              className="min-h-[44px] inline-flex items-center px-6 py-2.5 rounded-full bg-[#18212A] hover:bg-[#0F5E72] text-white font-bold text-sm transition-colors"
             >
               رفتن به پورتال مشتری
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#191919]/15 text-sm text-[#191919] hover:border-red-500/60 cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#18212A]/15 text-sm text-[#18212A] hover:border-red-500/60 cursor-pointer"
             >
               خروج
             </button>
@@ -125,16 +125,16 @@ export default function WorkspaceLayout({
   }
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-white border-e border-[#191919]/[0.09]">
-      <div className="h-16 px-5 flex items-center justify-between border-b border-[#191919]/[0.08]">
+    <div className="flex flex-col h-full bg-white border-e border-[#18212A]/[0.09]">
+      <div className="h-16 px-5 flex items-center justify-between border-b border-[#18212A]/[0.08]">
         <Link to="/" className="flex items-center gap-2.5">
           <EdxLogo size="sm" />
-          <span className="font-bold text-sm text-[#2D2824]">فضای کاری EDX</span>
+          <span className="font-bold text-sm text-[#18212A]">فضای کاری EDX</span>
         </Link>
         <button
           type="button"
           onClick={() => setDrawerOpen(false)}
-          className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full text-[#6B6B73] hover:text-[#191919] cursor-pointer"
+          className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full text-[#64717D] hover:text-[#18212A] cursor-pointer"
           aria-label="بستن منو"
         >
           <X className="w-5 h-5" />
@@ -152,11 +152,11 @@ export default function WorkspaceLayout({
               onClick={() => setDrawerOpen(false)}
               className={`flex min-h-[44px] items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 active
-                  ? 'bg-[#FFC400]/20 text-[#191919] font-bold border border-[#FFC400]/50'
-                  : 'text-[#4B4B52] hover:text-[#191919] hover:bg-[#F3F2EE] border border-transparent'
+                  ? 'bg-[#ECF5F8] text-[#0F5E72] font-bold border border-[#0F5E72]/35'
+                  : 'text-[#43505C] hover:text-[#18212A] hover:bg-[#ECF1F5] border border-transparent'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#9A7000]' : 'text-[#6B6B73]'}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#0F5E72]' : 'text-[#64717D]'}`} />
               <span>{item.label}</span>
             </Link>
           );
@@ -190,7 +190,7 @@ export default function WorkspaceLayout({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#FAFAF8] text-[#191919]">
+    <div className="min-h-screen flex bg-[#F6F8FA] text-[#18212A]">
       {/* Desktop sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">{sidebarContent}</aside>
 
@@ -199,7 +199,7 @@ export default function WorkspaceLayout({
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="w-72 max-w-[85vw] h-full">{sidebarContent}</div>
           <div
-            className="flex-1 bg-[#191919]/40 backdrop-blur-xs"
+            className="flex-1 bg-[#121C24]/45 backdrop-blur-xs"
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
@@ -208,23 +208,23 @@ export default function WorkspaceLayout({
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-16 px-4 sm:px-6 border-b border-[#191919]/[0.08] bg-white/90 backdrop-blur-xl sticky top-0 z-30 flex items-center justify-between gap-4">
+        <header className="h-16 px-4 sm:px-6 border-b border-[#18212A]/[0.08] bg-white/90 backdrop-blur-xl sticky top-0 z-30 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#191919]/14 text-[#191919] cursor-pointer"
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#18212A]/14 text-[#18212A] cursor-pointer"
               aria-label="باز کردن منو"
             >
               <Menu className="w-4 h-4" />
             </button>
             <div className="min-w-0">
-              <div className="text-[11px] text-[#6B6B73]">فضای کاری EDX / {pageTitle}</div>
-              <h1 className="text-base sm:text-lg font-bold truncate text-[#191919]">{pageTitle}</h1>
+              <div className="text-[11px] text-[#64717D]">فضای کاری EDX / {pageTitle}</div>
+              <h1 className="text-base sm:text-lg font-bold truncate text-[#18212A]">{pageTitle}</h1>
             </div>
           </div>
 
-          <div className="text-[11px] font-semibold text-[#191919] px-3 py-1 rounded-full border border-[#FFC400]/60 bg-[#FFC400]/18 shrink-0">
+          <div className="text-[11px] font-semibold text-[#0F5E72] px-3 py-1 rounded-full border border-[#0F5E72]/30 bg-[#ECF5F8] shrink-0">
             واحد مالی: تومان
           </div>
         </header>

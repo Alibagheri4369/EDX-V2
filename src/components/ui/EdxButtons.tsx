@@ -44,8 +44,8 @@ export const EdxPrimaryButton: React.FC<BaseProps> = ({
   const radius = pill ? 'rounded-full' : 'rounded-xl';
   const styleClasses =
     variant === 'graphite'
-      ? 'bg-[#36302B] text-[#FAF8F4] border border-[#2D2824] shadow-[0_12px_26px_-12px_rgba(45,40,36,0.45)] hover:bg-[#463E37] hover:shadow-[0_16px_32px_-12px_rgba(45,40,36,0.55)]'
-      : 'bg-gradient-to-l from-[#FFD633] via-[#FFC400] to-[#F2AE00] text-[#2D2824] border border-[#E0A100]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_12px_28px_-12px_rgba(201,148,0,0.52)] hover:from-[#FFE055] hover:to-[#FFBA00] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_16px_32px_-12px_rgba(201,148,0,0.62)]';
+      ? 'bg-[#17242E] text-[#F8FAFC] border border-[#0F1921] shadow-[0_12px_26px_-12px_rgba(23,36,46,0.45)] hover:bg-[#0F5E72] hover:border-[#0F5E72] hover:shadow-[0_16px_32px_-12px_rgba(15,94,114,0.42)]'
+      : 'bg-gradient-to-l from-[#FFD43B] via-[#F5B800] to-[#E6A200] text-[#18212A] border border-[#D49500]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_12px_28px_-12px_rgba(180,128,0,0.44)] hover:from-[#FFE066] hover:to-[#F2AE00] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_16px_32px_-12px_rgba(180,128,0,0.54)]';
 
   const classes = `group relative inline-flex items-center justify-center gap-2 font-extrabold whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-55 disabled:pointer-events-none cursor-pointer ${radius} ${SIZE_CLASSES[size]} ${styleClasses} ${className}`;
 
@@ -89,7 +89,7 @@ export const EdxGlassButton: React.FC<BaseProps> = ({
   ariaLabel,
 }) => {
   const radius = pill ? 'rounded-full' : 'rounded-xl';
-  const classes = `group inline-flex items-center justify-center gap-2 font-bold whitespace-nowrap shrink-0 border border-[#2D2824]/16 bg-white/92 backdrop-blur-md text-[#2D2824] shadow-[0_6px_18px_-10px_rgba(45,40,36,0.14)] hover:border-[#B57D00]/55 hover:bg-[#FFFDF7] hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-55 cursor-pointer ${radius} ${SIZE_CLASSES[size]} ${className}`;
+  const classes = `group inline-flex items-center justify-center gap-2 font-bold whitespace-nowrap shrink-0 border border-[#18212A]/16 bg-white/94 backdrop-blur-md text-[#18212A] shadow-[0_6px_18px_-10px_rgba(24,33,42,0.14)] hover:border-[#0F5E72]/55 hover:text-[#0F5E72] hover:bg-white hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-55 cursor-pointer ${radius} ${SIZE_CLASSES[size]} ${className}`;
 
   if (to) {
     return (
@@ -125,7 +125,7 @@ export const EdxTextLink: React.FC<{
 }> = ({ to, children, className = '' }) => (
   <Link
     to={to}
-    className={`edx-underline-link text-sm font-bold text-[#2D2824] hover:text-[#B57D00] whitespace-nowrap transition-colors ${className}`}
+    className={`edx-underline-link text-sm font-bold text-[#0F5E72] hover:text-[#18212A] whitespace-nowrap transition-colors ${className}`}
   >
     {children}
   </Link>

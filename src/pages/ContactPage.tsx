@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { addDoc, collection, doc, getDocs, limit, query, serverTimestamp, setDoc } from 'firebase/firestore';
-import { motion } from 'framer-motion';
 import {
   CheckCircle2,
   ShieldAlert,
@@ -21,25 +20,74 @@ import { pickText, UI_COPY } from '../i18n/translations';
 import { generateTrackingCode } from '../utils/pricingEngine';
 import { EdxPrimaryButton } from '../components/ui/EdxButtons';
 import { PageLandingHero } from '../components/ui/PageLandingHero';
+import { EdxSelect, EdxTabs, type EdxSelectGroup } from '../components/ui/EdxUiKit';
 import { EDX_ASSETS } from '../lib/assets';
+
+const CONTACT_SERVICE_GROUPS: EdxSelectGroup[] = [
+  {
+    label: 'طراحی وب‌سایت و فروشگاه',
+    options: [
+      { value: 'custom-websites', label: 'طراحی سایت اختصاصی' },
+      { value: 'corporate-websites', label: 'طراحی سایت شرکتی' },
+      { value: 'ecommerce', label: 'فروشگاه اینترنتی' },
+      { value: 'medical-websites', label: 'طراحی سایت پزشکی و کلینیک' },
+      { value: 'real-estate-websites', label: 'طراحی سایت املاک و ساختمان' },
+      { value: 'legal-websites', label: 'طراحی سایت وکالت' },
+      { value: 'tourism-websites', label: 'طراحی سایت گردشگری' },
+      { value: 'wordpress-websites', label: 'طراحی سایت وردپرس' },
+    ],
+  },
+  {
+    label: 'سامانه‌های اختصاصی و نرم‌افزار',
+    options: [
+      { value: 'web-applications', label: 'وب‌اپلیکیشن و SaaS' },
+      { value: 'crm-development', label: 'CRM و سیستم‌های داخلی' },
+      { value: 'cms-development', label: 'توسعه CMS اختصاصی' },
+      { value: 'pwa-development', label: 'وب‌اپلیکیشن پیش‌رونده PWA' },
+    ],
+  },
+  {
+    label: 'رشد، اتوماسیون و زیرساخت',
+    options: [
+      { value: 'ai-automation', label: 'هوش مصنوعی و اتوماسیون' },
+      { value: 'seo-visibility', label: 'سئو فنی و مشاوره' },
+      { value: 'google-ads', label: 'گوگل ادز' },
+      { value: 'cloud-devops', label: 'زیرساخت ابری و DevOps' },
+      { value: 'branding-design', label: 'هویت بصری و UI' },
+      { value: 'other', label: 'سایر موارد' },
+    ],
+  },
+];
 
 const TIME_SLOTS = ['09:30', '11:00', '14:00', '16:00', '18:00'];
 
-function getUpcomingDates(count = 7): string[] {
-  const out: string[] = [];
+interface UpcomingDateOption {
+  iso: string;
+  weekdayFa: string;
+  shortFa: string;
+}
+
+function getUpcomingDates(count = 8): UpcomingDateOption[] {
+  const out: UpcomingDateOption[] = [];
   const d = new Date();
-  for (let i = 1; out.length < count && i < 15; i++) {
+  const weekdayFmt = new Intl.DateTimeFormat('fa-IR', { weekday: 'long' });
+  const dateFmt = new Intl.DateTimeFormat('fa-IR', { month: 'short', day: 'numeric' });
+  for (let i = 1; out.length < count && i < 16; i++) {
     const next = new Date(d.getTime() + i * 86_400_000);
     const yyyy = next.getFullYear();
     const mm = String(next.getMonth() + 1).padStart(2, '0');
     const dd = String(next.getDate()).padStart(2, '0');
-    out.push(`${yyyy}-${mm}-${dd}`);
+    out.push({
+      iso: `${yyyy}-${mm}-${dd}`,
+      weekdayFa: weekdayFmt.format(next),
+      shortFa: dateFmt.format(next),
+    });
   }
   return out;
 }
 
 const INPUT_CLASS =
-  'w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#2D2824]/15 bg-[#FAF8F4] text-sm text-[#2D2824] placeholder:text-[#766D64] focus:outline-none focus:border-[#B57D00] transition-colors';
+  'w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#18212A]/15 bg-[#F6F8FA] text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72] transition-colors';
 
 export default function ContactPage() {
   const { user } = useApp();
@@ -61,10 +109,10 @@ export default function ContactPage() {
   const [msgSent, setMsgSent] = useState(false);
 
   // Consultation booking state
-  const dates = useMemo(() => getUpcomingDates(7), []);
+  const dates = useMemo(() => getUpcomingDates(8), []);
   const [bookedSlotKeys, setBookedSlotKeys] = useState<Set<string>>(new Set());
   const [loadingSlots, setLoadingSlots] = useState(true);
-  const [selectedDate, setSelectedDate] = useState(dates[0]);
+  const [selectedDate, setSelectedDate] = useState(dates[0].iso);
   const [selectedSlot, setSelectedSlot] = useState('');
   const [topic, setTopic] = useState('');
   const [bookName, setBookName] = useState(user?.displayName || '');
@@ -245,17 +293,17 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-[#FAF8F4] text-[#2D2824]">
+    <div className="bg-[#F6F8FA] text-[#18212A]">
       <PageLandingHero
         kicker="تماس با تیم فنی و مشاوره پروژه"
-        title="نیازی به اصطلاحات فنی نیست؛ هر چه در ذهن دارید به زبان ساده بنویسید."
-        subtitle="پیام شما مستقیم برای بررسی انسانی به تیم می‌رسد و با حوصله پاسخ داده می‌شود. اگر گفت‌وگوی کوتاه می‌خواهید، می‌توانید یکی از زمان‌های آزاد مشاوره را انتخاب کنید."
-        image={EDX_ASSETS.heroLandingStudio}
+        title="نیازی به اصطلاحات فنی نیست؛ هر چه در ذهن دارید به زبان ساده بنویسید"
+        subtitle="پیام شما مستقیم به دست کارشناسان فنی EDX می‌رسد و با دقت بررسی و پاسخ داده می‌شود. اگر گفت‌وگوی کوتاه را ترجیح می‌دهید، یکی از زمان‌های آزاد مشاوره را رزرو کنید."
+        image={EDX_ASSETS.heroContactTopic}
         imageAlt="تماس و جلسه مشاوره پروژه با تیم EDX"
         scrollTargetId="contact-workspace"
         scrollLabel="شروع ارسال پیام یا رزرو زمان"
         highlights={[
-          { label: 'ارسال پیام با کد پیگیری', desc: 'بررسی انسانی درخواست و پاسخ دقیق متناسب با نیاز شما.' },
+          { label: 'ارسال پیام با کد پیگیری', desc: 'بررسی کارشناسی درخواست و پاسخ دقیق متناسب با نیاز شما.' },
           { label: 'رزرو آنلاین وقت مشاوره', desc: 'انتخاب مستقیم روز و ساعت آزاد بدون تماس‌های تکراری.' },
           { label: 'پاسخ‌گویی شفاف تومانی', desc: 'ارائه مسیر درست و هزینه تقریبی پیش از شروع پروژه.' },
         ]}
@@ -264,15 +312,15 @@ export default function ContactPage() {
       <div id="contact-workspace" className="pt-14 pb-24 px-5 sm:px-8 lg:px-10 max-w-[1320px] mx-auto space-y-12">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Structured Communication Channels Panel (Focused Replacement) */}
+          {/* Structured Communication Channels Panel */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="rounded-3xl border border-[#2D2824]/10 bg-white p-6 space-y-5 shadow-2xs">
-              <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#2D2824]/10">
-                <h2 className="text-sm font-extrabold text-[#2D2824] flex items-center gap-2">
-                  <RiCustomerService2Line className="h-4.5 w-4.5 text-[#B57D00]" />
+            <div className="rounded-3xl border border-[#18212A]/10 bg-white p-6 space-y-5 shadow-2xs">
+              <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#18212A]/10">
+                <h2 className="text-sm font-extrabold text-[#18212A] flex items-center gap-2">
+                  <RiCustomerService2Line className="h-4.5 w-4.5 text-[#0F5E72]" />
                   <span>راه‌های ارتباطی</span>
                 </h2>
-                <span className="text-[11px] font-bold text-[#B57D00]">پاسخ‌گویی مستقیم</span>
+                <span className="text-[11px] font-bold text-[#0F5E72]">پاسخ‌گویی مستقیم</span>
               </div>
 
               <div className="space-y-3.5">
@@ -281,16 +329,16 @@ export default function ContactPage() {
                   onClick={() => setActiveTab('message')}
                   className={`w-full text-start rounded-2xl border p-3.5 transition-all flex items-start gap-3 cursor-pointer ${
                     activeTab === 'message'
-                      ? 'border-[#FFC400]/60 bg-[#FFFDF7]'
-                      : 'border-[#2D2824]/[0.08] bg-[#FAF8F4] hover:border-[#B57D00]/40'
+                      ? 'border-[#0F5E72]/45 bg-[#ECF5F8]'
+                      : 'border-[#18212A]/[0.08] bg-[#F6F8FA] hover:border-[#0F5E72]/40'
                   }`}
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFC400]/20 text-[#B57D00] shrink-0">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F5E72]/12 text-[#0F5E72] shrink-0">
                     <RiMailSendLine className="h-4.5 w-4.5" />
                   </span>
                   <div className="space-y-0.5">
-                    <div className="text-xs font-extrabold text-[#2D2824]">ارسال شرح نیاز و پیام</div>
-                    <p className="text-[11px] leading-5 text-[#534B44]">
+                    <div className="text-xs font-extrabold text-[#18212A]">ارسال شرح نیاز و پیام</div>
+                    <p className="text-[11px] leading-5 text-[#43505C]">
                       ثبت مستقیم درخواست در فرم همین صفحه با دریافت کد پیگیری اختصاصی
                     </p>
                   </div>
@@ -301,43 +349,44 @@ export default function ContactPage() {
                   onClick={() => setActiveTab('consultation')}
                   className={`w-full text-start rounded-2xl border p-3.5 transition-all flex items-start gap-3 cursor-pointer ${
                     activeTab === 'consultation'
-                      ? 'border-[#FFC400]/60 bg-[#FFFDF7]'
-                      : 'border-[#2D2824]/[0.08] bg-[#FAF8F4] hover:border-[#B57D00]/40'
+                      ? 'border-[#0F5E72]/45 bg-[#ECF5F8]'
+                      : 'border-[#18212A]/[0.08] bg-[#F6F8FA] hover:border-[#0F5E72]/40'
                   }`}
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFC400]/20 text-[#B57D00] shrink-0">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F5E72]/12 text-[#0F5E72] shrink-0">
                     <RiCalendarCheckLine className="h-4.5 w-4.5" />
                   </span>
                   <div className="space-y-0.5">
-                    <div className="text-xs font-extrabold text-[#2D2824]">رزرو جلسه مشاوره فنی</div>
-                    <p className="text-[11px] leading-5 text-[#534B44]">
+                    <div className="text-xs font-extrabold text-[#18212A]">رزرو جلسه مشاوره فنی</div>
+                    <p className="text-[11px] leading-5 text-[#43505C]">
                       انتخاب روز و ساعت آزاد برای گفت‌وگوی کوتاه آنلاین با تیم فنی
                     </p>
                   </div>
                 </button>
 
-                <div className="rounded-2xl border border-[#2D2824]/[0.08] bg-[#FAF8F4] p-3.5 flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#2D2824]/10 text-[#534B44] shrink-0">
-                    <RiTimeLine className="h-4.5 w-4.5 text-[#B57D00]" />
+                <div className="rounded-2xl border border-[#18212A]/[0.08] bg-[#F6F8FA] p-3.5 flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#18212A]/10 text-[#43505C] shrink-0">
+                    <RiTimeLine className="h-4.5 w-4.5 text-[#0F5E72]" />
                   </span>
                   <div className="space-y-0.5">
-                    <div className="text-xs font-extrabold text-[#2D2824]">ساعات پاسخ‌گویی استودیو</div>
-                    <p className="text-[11px] leading-5 text-[#534B44]">
-                      شنبه تا چهارشنبه ۹:۳۰ تا ۱۸:۰۰ · لینک شبکه‌های رسمی در فوتر پایین صفحه
+                    <div className="text-xs font-extrabold text-[#18212A]">ساعات پاسخ‌گویی استودیو</div>
+                    <p className="text-[11px] leading-5 text-[#43505C]">
+                      شنبه تا چهارشنبه ۹:۳۰ تا ۱۸:۰۰ · پاسخ به پیام‌ها حداکثر ظرف یک روز کاری
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#2D2824]/[0.08] flex items-center gap-2 text-[11px] text-[#766D64]">
-                <RiShieldCheckLine className="h-4 w-4 text-[#B57D00] shrink-0" />
-                <span>بررسی توسط تیم مهندسی EDX بدون پیام‌های خودکار تبلیغاتی</span>
+              <div className="pt-2 border-t border-[#18212A]/[0.08] flex items-center gap-2 text-[11px] text-[#64717D]">
+                <RiShieldCheckLine className="h-4 w-4 text-[#0F5E72] shrink-0" />
+                <span>گفت‌وگوی مستقیم با تیم فنی بدون تماس‌های تبلیغاتی</span>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#2D2824]/10 bg-[#F4EFE6] p-5 text-xs text-[#534B44] leading-7 space-y-3">
+            <div className="rounded-2xl border border-[#18212A]/10 bg-[#ECF1F5] p-5 text-xs text-[#43505C] leading-7 space-y-3">
               <p>
-                اگر دوست دارید قبل از تماس حدود سرمایه و زمان اجرا را به تومان ببینید، بخش تخمین هزینه تقریبی دقیقاً برای همین طراحی شده است.
+                پیش از تماس می‌توانید حدود هزینه و زمان اجرای پروژه را به‌صورت آنلاین و به تومان
+                برآورد کنید.
               </p>
               <EdxPrimaryButton to="/pricing" size="sm" pill className="w-full">
                 <span>مشاهده هزینه تقریبی پروژه</span>
@@ -345,346 +394,336 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Form Column */}
+          {/* Form Column (Radix Tabs Synchronized with Left Channel Switcher) */}
           <div className="lg:col-span-8">
-            <div className="flex gap-8 border-b border-[#2D2824]/10 mb-6" role="tablist" aria-label="نوع ارتباط">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'message'}
-                onClick={() => setActiveTab('message')}
-                className={`relative pb-3.5 min-h-[44px] text-sm font-bold transition-colors cursor-pointer ${
-                  activeTab === 'message' ? 'text-[#2D2824]' : 'text-[#766D64] hover:text-[#2D2824]'
-                }`}
-              >
-                ارسال پیام
-                {activeTab === 'message' && (
-                  <motion.span
-                    layoutId="edx-contact-tab"
-                    className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#FFC400]"
-                  />
-                )}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'consultation'}
-                onClick={() => setActiveTab('consultation')}
-                className={`relative pb-3.5 min-h-[44px] text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
-                  activeTab === 'consultation' ? 'text-[#2D2824]' : 'text-[#766D64] hover:text-[#2D2824]'
-                }`}
-              >
-                <RiCalendarCheckLine className="w-4 h-4 text-[#B57D00]" />
-                <span>رزرو مشاوره فنی</span>
-                {activeTab === 'consultation' && (
-                  <motion.span
-                    layoutId="edx-contact-tab"
-                    className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#FFC400]"
-                  />
-                )}
-              </button>
-            </div>
-
-            <div className="rounded-3xl border border-[#2D2824]/10 bg-white p-6 sm:p-8 shadow-xs">
-              {activeTab === 'message' ? (
-                msgSent ? (
-                  <div className="py-10 text-center space-y-4">
-                    <CheckCircle2 className="w-12 h-12 mx-auto text-[#B57D00]" />
-                    <h3 className="text-xl font-bold text-[#2D2824]">پیام شما دریافت شد</h3>
-                    <p className="text-sm text-[#534B44]">
-                      تیم EDX پس از بررسی موضوع از طریق ایمیل یا کانال انتخابی‌تان پاسخ می‌دهد.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setMsgSent(false)}
-                      className="min-h-[44px] px-5 py-2 rounded-full border border-[#2D2824]/15 text-sm font-medium text-[#2D2824] hover:border-[#B57D00] cursor-pointer"
-                    >
-                      ارسال پیام جدید
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSendMessage} className="space-y-4">
-                    {msgError && (
-                      <div className="p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-700 text-sm flex items-start gap-2">
-                        <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
-                        <span>{msgError}</span>
-                      </div>
-                    )}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <label className="block space-y-1.5">
-                        <span className="text-xs font-semibold text-[#534B44]">
-                          نام و نام خانوادگی *
-                        </span>
-                        <input
-                          type="text"
-                          required
-                          minLength={2}
-                          value={fullName}
-                          onChange={(e) => setFullName(e.target.value)}
-                          className={INPUT_CLASS}
-                        />
-                      </label>
-                      <label className="block space-y-1.5">
-                        <span className="text-xs font-semibold text-[#534B44]">نام شرکت / برند</span>
-                        <input
-                          type="text"
-                          value={businessName}
-                          onChange={(e) => setBusinessName(e.target.value)}
-                          className={INPUT_CLASS}
-                        />
-                      </label>
-                      <label className="block space-y-1.5">
-                        <span className="text-xs font-semibold text-[#534B44]">ایمیل *</span>
-                        <input
-                          type="email"
-                          required
-                          dir="ltr"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className={INPUT_CLASS}
-                        />
-                      </label>
-                      <label className="block space-y-1.5">
-                        <span className="text-xs font-semibold text-[#534B44]">شماره تماس</span>
-                        <input
-                          type="text"
-                          dir="ltr"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          className={INPUT_CLASS}
-                        />
-                      </label>
-                      <label className="block space-y-1.5">
-                        <span className="text-xs font-semibold text-[#534B44]">شهر / کشور</span>
-                        <input
-                          type="text"
-                          value={country}
-                          onChange={(e) => setCountry(e.target.value)}
-                          className={INPUT_CLASS}
-                        />
-                      </label>
-                      <label className="block space-y-1.5">
-                        <span className="text-xs font-semibold text-[#534B44]">موضوع خدمت</span>
-                        <select
-                          value={service}
-                          onChange={(e) => setService(e.target.value)}
-                          className={INPUT_CLASS}
-                        >
-                          <option value="custom-websites">طراحی سایت اختصاصی</option>
-                          <option value="corporate-websites">طراحی سایت شرکتی</option>
-                          <option value="ecommerce">فروشگاه اینترنتی</option>
-                          <option value="medical-websites">طراحی سایت پزشکی و کلینیک</option>
-                          <option value="real-estate-websites">طراحی سایت املاک و ساختمان</option>
-                          <option value="legal-websites">طراحی سایت وکالت</option>
-                          <option value="tourism-websites">طراحی سایت گردشگری</option>
-                          <option value="wordpress-websites">طراحی سایت وردپرس</option>
-                          <option value="web-applications">وب‌اپلیکیشن و SaaS</option>
-                          <option value="crm-development">CRM و سیستم‌های داخلی</option>
-                          <option value="cms-development">توسعه CMS اختصاصی</option>
-                          <option value="pwa-development">وب‌اپلیکیشن پیش‌رونده PWA</option>
-                          <option value="ai-automation">هوش مصنوعی و اتوماسیون</option>
-                          <option value="seo-visibility">سئو فنی و مشاوره</option>
-                          <option value="google-ads">گوگل ادز</option>
-                          <option value="cloud-devops">زیرساخت ابری و DevOps</option>
-                          <option value="branding-design">هویت بصری و UI</option>
-                          <option value="other">سایر موارد</option>
-                        </select>
-                      </label>
-                    </div>
-                    <label className="block space-y-1.5">
-                      <span className="text-xs font-semibold text-[#534B44]">عنوان پیام *</span>
-                      <input
-                        type="text"
-                        required
-                        minLength={2}
-                        value={subject}
-                        onChange={(e) => setSubject(e.target.value)}
-                        className={INPUT_CLASS}
-                      />
-                    </label>
-                    <label className="block space-y-1.5">
-                      <span className="text-xs font-semibold text-[#534B44]">متن پیام *</span>
-                      <textarea
-                        rows={5}
-                        required
-                        minLength={5}
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        className={INPUT_CLASS}
-                      />
-                    </label>
-                    <label className="flex items-start gap-2.5 text-xs text-[#534B44] cursor-pointer leading-6">
-                      <input
-                        type="checkbox"
-                        checked={privacyConsent}
-                        onChange={(e) => setPrivacyConsent(e.target.checked)}
-                        className="mt-1 accent-[#B57D00]"
-                      />
-                      <span>با ذخیره اطلاعات فرم جهت پاسخ‌گویی به پیام موافقم.</span>
-                    </label>
-                    <button
-                      type="submit"
-                      disabled={sendingMsg}
-                      className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] hover:brightness-105 text-[#2D2824] font-extrabold text-sm transition-all shadow-xs disabled:opacity-60 cursor-pointer"
-                    >
-                      <RiSendPlane2Fill className="w-4 h-4 rotate-180" />
-                      <span>
-                        {sendingMsg ? pickText(UI_COPY.common.loading, 'fa') : 'ارسال پیام'}
-                      </span>
-                    </button>
-                  </form>
-                )
-              ) : bookedOk ? (
-                <div className="py-10 text-center space-y-4">
-                  <CheckCircle2 className="w-12 h-12 mx-auto text-[#B57D00]" />
-                  <h3 className="text-xl font-bold text-[#2D2824]">درخواست مشاوره ثبت شد</h3>
-                  <div dir="ltr" className="font-mono text-sm font-bold text-[#B57D00]">
-                    {bookedOk}
-                  </div>
-                  <p className="text-xs text-[#534B44]">
-                    این زمان رزرو شد و تأیید نهایی به ایمیل شما ارسال می‌شود.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setBookedOk(null)}
-                    className="min-h-[44px] px-5 py-2 rounded-full border border-[#2D2824]/15 text-sm font-medium text-[#2D2824] hover:border-[#B57D00] cursor-pointer"
-                  >
-                    رزرو نوبت دیگر
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleBookConsultation} className="space-y-5">
-                  {bookError && (
-                    <div className="p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-700 text-sm flex items-start gap-2">
-                      <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
-                      <span>{bookError}</span>
-                    </div>
-                  )}
-
-                  <div>
-                    <div className="text-xs font-bold text-[#B57D00] mb-2.5">۱. انتخاب روز</div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {dates.map((dateStr) => (
-                        <button
-                          key={dateStr}
-                          type="button"
-                          onClick={() => setSelectedDate(dateStr)}
-                          dir="ltr"
-                          className={`min-h-[44px] px-3 py-2.5 rounded-xl border text-xs font-mono transition-colors cursor-pointer ${
-                            selectedDate === dateStr
-                              ? 'bg-[#36302B] border-[#36302B] text-[#FAF8F4] font-bold'
-                              : 'border-[#2D2824]/12 bg-[#FAF8F4] text-[#534B44] hover:text-[#2D2824]'
-                          }`}
-                        >
-                          {dateStr}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="text-xs font-bold text-[#B57D00] mb-2.5 flex items-center gap-1.5">
-                      <RiTimeLine className="w-4 h-4" />
-                      <span>۲. انتخاب بازه آزاد</span>
-                    </div>
-                    {loadingSlots ? (
-                      <div className="text-xs text-[#766D64]">
-                        {pickText(UI_COPY.common.loading, 'fa')}
-                      </div>
-                    ) : freeSlotsForDate.length === 0 ? (
-                      <div className="text-xs text-red-600">تمام زمان‌های این روز رزرو شده است.</div>
-                    ) : (
-                      <div className="flex flex-wrap gap-2">
-                        {freeSlotsForDate.map((slot) => (
+            <EdxTabs
+              variant="underline"
+              layoutId="edx-contact-tab"
+              value={activeTab}
+              onValueChange={setActiveTab}
+              items={[
+                {
+                  value: 'message',
+                  label: 'ارسال پیام',
+                  icon: <RiMailSendLine className="w-4 h-4 text-[#0F5E72]" />,
+                  content: (
+                    <div className="rounded-3xl border border-[#18212A]/10 bg-white p-6 sm:p-8 shadow-xs">
+                      {msgSent ? (
+                        <div className="py-10 text-center space-y-4">
+                          <CheckCircle2 className="w-12 h-12 mx-auto text-[#0F5E72]" />
+                          <h3 className="text-xl font-bold text-[#18212A]">پیام شما دریافت شد</h3>
+                          <p className="text-sm text-[#43505C]">
+                            تیم EDX پس از بررسی موضوع از طریق ایمیل یا کانال انتخابی‌تان پاسخ می‌دهد.
+                          </p>
                           <button
-                            key={slot}
                             type="button"
-                            onClick={() => setSelectedSlot(slot)}
-                            dir="ltr"
-                            className={`min-h-[44px] px-5 py-2 rounded-full border text-xs font-mono transition-colors cursor-pointer ${
-                              selectedSlot === slot
-                                ? 'border-[#36302B] bg-[#36302B] text-[#FAF8F4] font-bold'
-                                : 'border-[#2D2824]/14 bg-[#FAF8F4] text-[#2D2824] hover:border-[#B57D00]'
-                            }`}
+                            onClick={() => setMsgSent(false)}
+                            className="min-h-[44px] px-5 py-2 rounded-full border border-[#18212A]/15 text-sm font-medium text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                           >
-                            {slot}
+                            ارسال پیام جدید
                           </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                        </div>
+                      ) : (
+                        <form onSubmit={handleSendMessage} className="space-y-4">
+                          {msgError && (
+                            <div className="p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-700 text-sm flex items-start gap-2">
+                              <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                              <span>{msgError}</span>
+                            </div>
+                          )}
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label className="block space-y-1.5">
+                              <span className="text-xs font-semibold text-[#43505C]">
+                                نام و نام خانوادگی *
+                              </span>
+                              <input
+                                type="text"
+                                required
+                                minLength={2}
+                                value={fullName}
+                                onChange={(e) => setFullName(e.target.value)}
+                                className={INPUT_CLASS}
+                              />
+                            </label>
+                            <label className="block space-y-1.5">
+                              <span className="text-xs font-semibold text-[#43505C]">نام شرکت / برند</span>
+                              <input
+                                type="text"
+                                value={businessName}
+                                onChange={(e) => setBusinessName(e.target.value)}
+                                className={INPUT_CLASS}
+                              />
+                            </label>
+                            <label className="block space-y-1.5">
+                              <span className="text-xs font-semibold text-[#43505C]">ایمیل *</span>
+                              <input
+                                type="email"
+                                required
+                                dir="ltr"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className={INPUT_CLASS}
+                              />
+                            </label>
+                            <label className="block space-y-1.5">
+                              <span className="text-xs font-semibold text-[#43505C]">شماره تماس</span>
+                              <input
+                                type="text"
+                                dir="ltr"
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
+                                className={INPUT_CLASS}
+                              />
+                            </label>
+                            <label className="block space-y-1.5">
+                              <span className="text-xs font-semibold text-[#43505C]">شهر / کشور</span>
+                              <input
+                                type="text"
+                                value={country}
+                                onChange={(e) => setCountry(e.target.value)}
+                                className={INPUT_CLASS}
+                              />
+                            </label>
+                            <div className="block space-y-1.5">
+                              <label
+                                htmlFor="contact-service-select"
+                                className="block text-xs font-semibold text-[#43505C]"
+                              >
+                                موضوع خدمت
+                              </label>
+                              <EdxSelect
+                                id="contact-service-select"
+                                value={service}
+                                onValueChange={setService}
+                                groups={CONTACT_SERVICE_GROUPS}
+                                ariaLabel="موضوع خدمت"
+                              />
+                            </div>
+                          </div>
+                          <label className="block space-y-1.5">
+                            <span className="text-xs font-semibold text-[#43505C]">عنوان پیام *</span>
+                            <input
+                              type="text"
+                              required
+                              minLength={2}
+                              value={subject}
+                              onChange={(e) => setSubject(e.target.value)}
+                              className={INPUT_CLASS}
+                            />
+                          </label>
+                          <label className="block space-y-1.5">
+                            <span className="text-xs font-semibold text-[#43505C]">متن پیام *</span>
+                            <textarea
+                              rows={5}
+                              required
+                              minLength={5}
+                              value={message}
+                              onChange={(e) => setMessage(e.target.value)}
+                              className={INPUT_CLASS}
+                            />
+                          </label>
+                          <label className="flex items-start gap-2.5 text-xs text-[#43505C] cursor-pointer leading-6">
+                            <input
+                              type="checkbox"
+                              checked={privacyConsent}
+                              onChange={(e) => setPrivacyConsent(e.target.checked)}
+                              className="mt-1 accent-[#0F5E72]"
+                            />
+                            <span>با ذخیره اطلاعات فرم جهت پاسخ‌گویی به پیام موافقم.</span>
+                          </label>
+                          <button
+                            type="submit"
+                            disabled={sendingMsg}
+                            className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] hover:brightness-105 text-[#18212A] font-extrabold text-sm transition-all shadow-xs disabled:opacity-60 cursor-pointer"
+                          >
+                            <RiSendPlane2Fill className="w-4 h-4 rotate-180" />
+                            <span>
+                              {sendingMsg ? pickText(UI_COPY.common.loading, 'fa') : 'ارسال پیام'}
+                            </span>
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  ),
+                },
+                {
+                  value: 'consultation',
+                  label: 'رزرو مشاوره فنی',
+                  icon: <RiCalendarCheckLine className="w-4 h-4 text-[#0F5E72]" />,
+                  content: (
+                    <div className="rounded-3xl border border-[#18212A]/10 bg-white p-6 sm:p-8 shadow-xs">
+                      {bookedOk ? (
+                        <div className="py-10 text-center space-y-4">
+                          <CheckCircle2 className="w-12 h-12 mx-auto text-[#0F5E72]" />
+                          <h3 className="text-xl font-bold text-[#18212A]">درخواست مشاوره ثبت شد</h3>
+                          <div dir="ltr" className="font-mono text-sm font-bold text-[#0F5E72]">
+                            {bookedOk}
+                          </div>
+                          <p className="text-xs text-[#43505C]">
+                            این زمان رزرو شد و تأیید نهایی به ایمیل شما ارسال می‌شود.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => setBookedOk(null)}
+                            className="min-h-[44px] px-5 py-2 rounded-full border border-[#18212A]/15 text-sm font-medium text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
+                          >
+                            رزرو نوبت دیگر
+                          </button>
+                        </div>
+                      ) : (
+                        <form onSubmit={handleBookConsultation} className="space-y-5">
+                          {bookError && (
+                            <div className="p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-700 text-sm flex items-start gap-2">
+                              <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                              <span>{bookError}</span>
+                            </div>
+                          )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="block space-y-1.5">
-                      <span className="text-xs font-semibold text-[#534B44]">موضوع جلسه *</span>
-                      <input
-                        type="text"
-                        required
-                        minLength={2}
-                        value={topic}
-                        onChange={(e) => setTopic(e.target.value)}
-                        className={INPUT_CLASS}
-                      />
-                    </label>
-                    <label className="block space-y-1.5">
-                      <span className="text-xs font-semibold text-[#534B44]">نام کامل *</span>
-                      <input
-                        type="text"
-                        required
-                        minLength={2}
-                        value={bookName}
-                        onChange={(e) => setBookName(e.target.value)}
-                        className={INPUT_CLASS}
-                      />
-                    </label>
-                    <label className="block space-y-1.5">
-                      <span className="text-xs font-semibold text-[#534B44]">ایمیل *</span>
-                      <input
-                        type="email"
-                        required
-                        dir="ltr"
-                        value={bookEmail}
-                        onChange={(e) => setBookEmail(e.target.value)}
-                        className={INPUT_CLASS}
-                      />
-                    </label>
-                    <label className="block space-y-1.5">
-                      <span className="text-xs font-semibold text-[#534B44]">
-                        شماره تماس / تلگرام
-                      </span>
-                      <input
-                        type="text"
-                        dir="ltr"
-                        value={bookPhone}
-                        onChange={(e) => setBookPhone(e.target.value)}
-                        className={INPUT_CLASS}
-                      />
-                    </label>
-                  </div>
+                          <div>
+                            <div className="text-xs font-bold text-[#0F5E72] mb-2.5">۱. انتخاب روز مشاوره</div>
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                              {dates.map((dItem) => {
+                                const isChosen = selectedDate === dItem.iso;
+                                return (
+                                  <button
+                                    key={dItem.iso}
+                                    type="button"
+                                    onClick={() => setSelectedDate(dItem.iso)}
+                                    aria-pressed={isChosen}
+                                    className={`min-h-[58px] px-3 py-2.5 rounded-2xl border text-start transition-all cursor-pointer ${
+                                      isChosen
+                                        ? 'bg-[#0F5E72] border-[#0F5E72] text-white shadow-xs'
+                                        : 'border-[#18212A]/12 bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72]/45 hover:bg-white'
+                                    }`}
+                                  >
+                                    <div className="flex items-center justify-between gap-1 text-xs font-extrabold">
+                                      <span>{dItem.weekdayFa}</span>
+                                      <span className={isChosen ? 'text-[#5EEAD4]' : 'text-[#0F5E72]'}>
+                                        {dItem.shortFa}
+                                      </span>
+                                    </div>
+                                    <div
+                                      dir="ltr"
+                                      className={`mt-1 text-[10.5px] font-mono tabular-nums ${
+                                        isChosen ? 'text-white/80' : 'text-[#64717D]'
+                                      }`}
+                                    >
+                                      {dItem.iso}
+                                    </div>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
 
-                  <label className="block space-y-1.5">
-                    <span className="text-xs font-semibold text-[#534B44]">توضیحات تکمیلی</span>
-                    <textarea
-                      rows={3}
-                      value={bookNotes}
-                      onChange={(e) => setBookNotes(e.target.value)}
-                      className={INPUT_CLASS}
-                    />
-                  </label>
+                          <div>
+                            <div className="text-xs font-bold text-[#0F5E72] mb-2.5 flex items-center gap-1.5">
+                              <RiTimeLine className="w-4 h-4" />
+                              <span>۲. انتخاب بازه آزاد</span>
+                            </div>
+                            {loadingSlots ? (
+                              <div className="text-xs text-[#64717D]">
+                                {pickText(UI_COPY.common.loading, 'fa')}
+                              </div>
+                            ) : freeSlotsForDate.length === 0 ? (
+                              <div className="text-xs text-red-600">تمام زمان‌های این روز رزرو شده است.</div>
+                            ) : (
+                              <div className="flex flex-wrap gap-2">
+                                {freeSlotsForDate.map((slot) => (
+                                  <button
+                                    key={slot}
+                                    type="button"
+                                    onClick={() => setSelectedSlot(slot)}
+                                    dir="ltr"
+                                    aria-pressed={selectedSlot === slot}
+                                    className={`min-h-[44px] px-5 py-2 rounded-full border text-xs font-mono transition-colors cursor-pointer ${
+                                      selectedSlot === slot
+                                        ? 'border-[#0F5E72] bg-[#0F5E72] text-white font-bold shadow-xs'
+                                        : 'border-[#18212A]/14 bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72]'
+                                    }`}
+                                  >
+                                    {slot}
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+                          </div>
 
-                  <button
-                    type="submit"
-                    disabled={booking || !selectedSlot}
-                    className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] hover:brightness-105 text-[#2D2824] font-extrabold text-sm transition-all shadow-xs disabled:opacity-60 cursor-pointer"
-                  >
-                    <RiCalendarCheckLine className="w-4 h-4" />
-                    <span>
-                      {booking ? pickText(UI_COPY.common.loading, 'fa') : 'ثبت رزرو مشاوره'}
-                    </span>
-                  </button>
-                </form>
-              )}
-            </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label className="block space-y-1.5">
+                              <span className="text-xs font-semibold text-[#43505C]">موضوع جلسه *</span>
+                              <input
+                                type="text"
+                                required
+                                minLength={2}
+                                value={topic}
+                                onChange={(e) => setTopic(e.target.value)}
+                                className={INPUT_CLASS}
+                              />
+                            </label>
+                            <label className="block space-y-1.5">
+                              <span className="text-xs font-semibold text-[#43505C]">نام کامل *</span>
+                              <input
+                                type="text"
+                                required
+                                minLength={2}
+                                value={bookName}
+                                onChange={(e) => setBookName(e.target.value)}
+                                className={INPUT_CLASS}
+                              />
+                            </label>
+                            <label className="block space-y-1.5">
+                              <span className="text-xs font-semibold text-[#43505C]">ایمیل *</span>
+                              <input
+                                type="email"
+                                required
+                                dir="ltr"
+                                value={bookEmail}
+                                onChange={(e) => setBookEmail(e.target.value)}
+                                className={INPUT_CLASS}
+                              />
+                            </label>
+                            <label className="block space-y-1.5">
+                              <span className="text-xs font-semibold text-[#43505C]">
+                                شماره تماس / تلگرام
+                              </span>
+                              <input
+                                type="text"
+                                dir="ltr"
+                                value={bookPhone}
+                                onChange={(e) => setBookPhone(e.target.value)}
+                                className={INPUT_CLASS}
+                              />
+                            </label>
+                          </div>
+
+                          <label className="block space-y-1.5">
+                            <span className="text-xs font-semibold text-[#43505C]">توضیحات تکمیلی</span>
+                            <textarea
+                              rows={3}
+                              value={bookNotes}
+                              onChange={(e) => setBookNotes(e.target.value)}
+                              className={INPUT_CLASS}
+                            />
+                          </label>
+
+                          <button
+                            type="submit"
+                            disabled={booking || !selectedSlot}
+                            className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] hover:brightness-105 text-[#18212A] font-extrabold text-sm transition-all shadow-xs disabled:opacity-60 cursor-pointer"
+                          >
+                            <RiCalendarCheckLine className="w-4 h-4" />
+                            <span>
+                              {booking ? pickText(UI_COPY.common.loading, 'fa') : 'ثبت رزرو مشاوره'}
+                            </span>
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  ),
+                },
+              ]}
+            />
           </div>
         </div>
       </div>

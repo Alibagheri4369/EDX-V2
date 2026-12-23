@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,7 +7,6 @@ import {
   Building2,
   Calculator,
   Check,
-  ChevronDown,
   Cloud,
   Code2,
   Cpu,
@@ -31,15 +29,14 @@ import {
   TrendingUp,
   UserCheck,
   Users,
+  X,
 } from 'lucide-react';
 import { EDX_SERVICES, PROCESS_STEPS, type ServiceItem } from '../data/catalog';
 import { pickText } from '../i18n/translations';
 import { EdxGlassButton, EdxPrimaryButton } from '../components/ui/EdxButtons';
-import {
-  InteractiveSpotlightTile,
-  SegmentedTabs,
-  type TileTint,
-} from '../components/ui/InteractiveShowcaseBlocks';
+import { SegmentedTabs } from '../components/ui/InteractiveShowcaseBlocks';
+import { EdxAccordion, EdxTabs } from '../components/ui/EdxUiKit';
+import { ServiceShowcaseBentoCard } from '../components/ui/ServiceShowcaseBentoCard';
 import { PageLandingHero } from '../components/ui/PageLandingHero';
 import { EDX_ASSETS } from '../lib/assets';
 
@@ -83,13 +80,6 @@ const CATEGORY_LABEL: Record<ServiceItem['category'], string> = {
   growth: 'سئو، گوگل ادز، برند و آموزش',
 };
 
-const CATEGORY_TINT: Record<ServiceItem['category'], TileTint> = {
-  web: 'amber',
-  platform: 'sky',
-  ai: 'violet',
-  growth: 'emerald',
-};
-
 const PRICING_SERVICE_LINK: Record<string, string> = {
   'custom-websites': 'pt-custom',
   'corporate-websites': 'pt-corporate',
@@ -119,7 +109,6 @@ export const ServicesPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
   const [category, setCategory] = useState<'all' | ServiceItem['category']>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const selectedService = useMemo(
     () => (slug ? EDX_SERVICES.find((s) => s.slug === slug) : undefined),
@@ -158,26 +147,26 @@ export const ServicesPage: React.FC = () => {
           ].slice(0, 3);
 
     return (
-      <div className="bg-[#FAF8F4] text-[#2D2824] pb-24">
+      <div className="bg-[#F6F8FA] text-[#18212A] pb-24">
         <PageLandingHero
           kicker={CATEGORY_LABEL[selectedService.category]}
           title={pickText(selectedService.title, 'fa')}
           subtitle={pickText(selectedService.longDesc, 'fa')}
-          image={EDX_ASSETS.heroLandingServices}
+          image={selectedService.image || EDX_ASSETS.heroServicesTopic}
           imageAlt={selectedService.title.fa}
           breadcrumb={
-            <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-xs text-[#766D64]">
-              <Link to="/" className="hover:text-[#2D2824]">صفحه اصلی</Link>
+            <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-xs text-[#64717D]">
+              <Link to="/" className="hover:text-[#0F5E72]">صفحه اصلی</Link>
               <span>/</span>
-              <Link to="/services" className="hover:text-[#2D2824]">خدمات</Link>
+              <Link to="/services" className="hover:text-[#0F5E72]">خدمات</Link>
               <span>/</span>
-              <span className="font-semibold text-[#2D2824]">{selectedService.title.fa}</span>
+              <span className="font-semibold text-[#18212A]">{selectedService.title.fa}</span>
             </nav>
           }
           actions={
             <>
               <EdxPrimaryButton to={pricingHref} size="lg" pill>
-                <Calculator className="h-4 w-4 text-[#2D2824]" />
+                <Calculator className="h-4 w-4 text-[#18212A]" />
                 <span>محاسبه هزینه تقریبی</span>
                 <ArrowLeft className="h-4 w-4" />
               </EdxPrimaryButton>
@@ -188,8 +177,8 @@ export const ServicesPage: React.FC = () => {
           }
           sideContent={
             selectedService.image ? (
-              <div className="rounded-3xl border border-[#2D2824]/12 bg-white/92 backdrop-blur-md p-2.5 shadow-[0_24px_60px_-20px_rgba(45,40,36,0.22)]">
-                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-[#F4EFE6]">
+              <div className="rounded-3xl border border-[#18212A]/12 bg-white/92 backdrop-blur-md p-2.5 shadow-[0_24px_60px_-20px_rgba(15,35,50,0.16)]">
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-[#ECF1F5]">
                   <img
                     src={selectedService.image}
                     alt={selectedService.title.fa}
@@ -197,12 +186,12 @@ export const ServicesPage: React.FC = () => {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="px-3 pt-3 pb-1 flex items-center justify-between text-xs text-[#534B44]">
-                  <span className="inline-flex items-center gap-1.5 font-bold text-[#2D2824]">
-                    <Icon className="h-4 w-4 text-[#B57D00]" />
+                <div className="px-3 pt-3 pb-1 flex items-center justify-between text-xs text-[#43505C]">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-[#18212A]">
+                    <Icon className="h-4 w-4 text-[#0F5E72]" />
                     <span>{selectedService.title.fa}</span>
                   </span>
-                  <span className="font-bold text-[#B57D00]">طراحی اختصاصی</span>
+                  <span className="font-bold text-[#0F5E72]">طراحی اختصاصی</span>
                 </div>
               </div>
             ) : undefined
@@ -211,157 +200,194 @@ export const ServicesPage: React.FC = () => {
 
         <div className="mx-auto max-w-[1280px] px-5 pt-14 sm:px-8 space-y-16">
 
-          {/* Problem / Audience / Real Example */}
+          {/* Problem / Audience / Real Example (Park UI Editorial Context Triad) */}
           <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl border border-[#2D2824]/10 bg-white space-y-2.5">
-              <div className="text-xs font-bold text-[#B57D00]">مناسب چه کسب‌وکارهایی؟</div>
-              <p className="text-sm leading-7 text-[#534B44]">
+            <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-white space-y-2.5 shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-extrabold text-[#0F5E72]">
+                <span>مناسب چه کسب‌وکارهایی؟</span>
+                <Users className="h-4 w-4" />
+              </div>
+              <p className="text-sm leading-7 text-[#43505C]">
                 {pickText(selectedService.whoNeedsIt, 'fa')}
               </p>
             </div>
-            <div className="p-6 rounded-2xl border border-[#2D2824]/10 bg-white space-y-2.5">
-              <div className="text-xs font-bold text-[#B57D00]">چه مشکلی را برطرف می‌کند؟</div>
-              <p className="text-sm leading-7 text-[#534B44]">
+            <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-white space-y-2.5 shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-extrabold text-[#0F5E72]">
+                <span>چه مشکلی را برطرف می‌کند؟</span>
+                <SearchCheck className="h-4 w-4" />
+              </div>
+              <p className="text-sm leading-7 text-[#43505C]">
                 {pickText(selectedService.problemSolved, 'fa')}
               </p>
             </div>
-            <div className="p-6 rounded-2xl border border-[#2D2824]/10 bg-[#F4EFE6] space-y-2.5">
-              <div className="text-xs font-bold text-[#2D2824]">مثال کاربرد واقعی</div>
-              <p className="text-sm leading-7 text-[#534B44]">
+            <div className="p-6 rounded-2xl border border-[#0F5E72]/25 bg-[#ECF5F8] space-y-2.5 shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-extrabold text-[#0F5E72]">
+                <span>مثال کاربرد واقعی</span>
+                <Layers className="h-4 w-4" />
+              </div>
+              <p className="text-sm leading-7 text-[#18212A]">
                 {pickText(selectedService.exampleScenario, 'fa')}
               </p>
             </div>
           </section>
 
-          {/* Features & Deliverables */}
-          <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="p-7 rounded-3xl border border-[#2D2824]/10 bg-white space-y-5">
-              <h2 className="text-xl font-extrabold text-[#2D2824]">ویژگی‌ها و قابلیت‌های کلیدی</h2>
-              <ul className="space-y-3">
-                {selectedService.features.map((f, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm leading-7 text-[#534B44]">
-                    <Check className="h-4 w-4 text-[#B57D00] shrink-0 mt-1.5" />
-                    <span>{pickText(f, 'fa')}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="p-7 rounded-3xl border border-[#2D2824]/10 bg-white space-y-5">
-              <h2 className="text-xl font-extrabold text-[#2D2824]">مواردی که تحویل می‌گیرید</h2>
-              <ul className="space-y-3">
-                {selectedService.deliverables.map((d, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm leading-7 text-[#534B44]">
-                    <span className="font-mono text-xs font-bold text-[#B57D00] pt-1 tabular-nums">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span>{pickText(d, 'fa')}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="pt-4 border-t border-[#2D2824]/[0.08] space-y-1.5">
-                <div className="text-xs font-bold text-[#2D2824]">بعد از تحویل پروژه</div>
-                <p className="text-xs sm:text-sm leading-7 text-[#766D64]">
-                  {pickText(selectedService.afterDelivery, 'fa')}
-                </p>
+          {/* Radix Tabbed Specification Workbench (shadcn/ui + Ant Design Descriptions rhythm) */}
+          <section className="rounded-3xl border border-[#18212A]/12 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#18212A]/[0.08]">
+              <div>
+                <div className="text-xs font-bold text-[#0F5E72]">جزئیات فنی و اجرایی خدمت</div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#18212A] mt-0.5">
+                  امکانات، خروجی‌های تحویلی و پیش‌نیازهای شروع
+                </h2>
               </div>
             </div>
-          </section>
 
-          {/* Prerequisites & Pricing Factors */}
-          <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="p-7 rounded-3xl border border-[#2D2824]/10 bg-[#F4EFE6] space-y-4">
-              <h2 className="text-lg font-extrabold text-[#2D2824]">برای شروع به چه اطلاعاتی نیاز داریم؟</h2>
-              <ul className="space-y-2.5 text-sm leading-7 text-[#534B44]">
-                {selectedService.neededToStart.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="text-[#B57D00] font-bold">•</span>
-                    <span>{pickText(item, 'fa')}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <EdxTabs
+              layoutId={`edx-svc-detail-${selectedService.slug}`}
+              defaultValue="features"
+              items={[
+                {
+                  value: 'features',
+                  label: 'قابلیت‌ها و خروجی تحویلی',
+                  content: (
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
+                      <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-[#F6F8FA] space-y-4">
+                        <h3 className="text-base font-extrabold text-[#18212A]">
+                          ویژگی‌ها و قابلیت‌های کلیدی
+                        </h3>
+                        <ul className="space-y-3">
+                          {selectedService.features.map((f, idx) => (
+                            <li key={idx} className="flex items-start gap-3 text-sm leading-7 text-[#43505C]">
+                              <Check className="h-4 w-4 text-[#0F5E72] shrink-0 mt-1.5" />
+                              <span>{pickText(f, 'fa')}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
 
-            <div className="p-7 rounded-3xl border border-[#2D2824]/10 bg-[#F4EFE6] space-y-4">
-              <h2 className="text-lg font-extrabold text-[#2D2824]">عوامل مؤثر بر هزینه و زمان اجرا</h2>
-              <ul className="space-y-2.5 text-sm leading-7 text-[#534B44]">
-                {selectedService.pricingFactors.map((factor, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="text-[#B57D00] font-bold">•</span>
-                    <span>{pickText(factor, 'fa')}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                      <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-[#F6F8FA] space-y-4">
+                        <h3 className="text-base font-extrabold text-[#18212A]">
+                          مواردی که تحویل می‌گیرید
+                        </h3>
+                        <ul className="space-y-3">
+                          {selectedService.deliverables.map((d, idx) => (
+                            <li key={idx} className="flex items-start gap-3 text-sm leading-7 text-[#43505C]">
+                              <span className="font-mono text-xs font-bold text-[#0F5E72] pt-1 tabular-nums">
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                              <span>{pickText(d, 'fa')}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  ),
+                },
+                {
+                  value: 'prerequisites',
+                  label: 'پیش‌نیازها و پشتیبانی بعدی',
+                  content: (
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
+                      <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-[#ECF1F5]/75 space-y-4">
+                        <h3 className="text-base font-extrabold text-[#18212A]">
+                          برای شروع به چه اطلاعاتی نیاز داریم؟
+                        </h3>
+                        <ul className="space-y-2.5 text-sm leading-7 text-[#43505C]">
+                          {selectedService.neededToStart.map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-2.5">
+                              <span className="text-[#0F5E72] font-bold">•</span>
+                              <span>{pickText(item, 'fa')}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="p-6 rounded-2xl border border-[#0F5E72]/20 bg-[#ECF5F8] space-y-3">
+                        <h3 className="text-base font-extrabold text-[#18212A]">
+                          پشتیبانی و توسعه پس از تحویل پروژه
+                        </h3>
+                        <p className="text-sm leading-8 text-[#43505C]">
+                          {pickText(selectedService.afterDelivery, 'fa')}
+                        </p>
+                      </div>
+                    </div>
+                  ),
+                },
+                {
+                  value: 'pricing-factors',
+                  label: 'عوامل مؤثر بر هزینه و زمان',
+                  content: (
+                    <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-[#F6F8FA] space-y-4 mt-1">
+                      <h3 className="text-base font-extrabold text-[#18212A]">
+                        عوامل مؤثر بر هزینه و زمان اجرا
+                      </h3>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm leading-7 text-[#43505C]">
+                        {selectedService.pricingFactors.map((factor, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2.5 rounded-xl border border-[#18212A]/[0.08] bg-white p-3.5"
+                          >
+                            <span className="font-mono text-xs font-bold text-[#0F5E72] pt-1 tabular-nums">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span>{pickText(factor, 'fa')}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ),
+                },
+              ]}
+            />
           </section>
 
           {/* Delivery Timeline Summary */}
-          <section className="p-7 rounded-3xl border border-[#2D2824]/10 bg-white space-y-6">
-            <h2 className="text-xl font-extrabold text-[#2D2824]">روند اجرای پروژه در EDX</h2>
+          <section className="p-7 rounded-3xl border border-[#18212A]/10 bg-white space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-xl font-extrabold text-[#18212A]">روند اجرای پروژه در EDX</h2>
+              <span className="text-xs font-bold text-[#0F5E72]">۷ گام شفاف تا تحویل نهایی</span>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
-              {PROCESS_STEPS.map((st) => (
+              {PROCESS_STEPS.map((st, idx) => (
                 <div
                   key={st.step}
-                  className="p-3.5 rounded-2xl border border-[#2D2824]/[0.08] bg-[#FAF8F4] space-y-1.5"
+                  className="p-3.5 rounded-2xl border border-[#18212A]/[0.08] bg-[#F6F8FA] hover:border-[#0F5E72]/40 transition-colors space-y-1.5"
                 >
-                  <div className="font-mono text-xs font-bold text-[#B57D00] tabular-nums">{st.step}</div>
-                  <div className="text-xs font-bold text-[#2D2824]">{st.title}</div>
-                  <div className="text-[11px] leading-5 text-[#766D64]">{st.desc.fa}</div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-[#0F5E72] tabular-nums">
+                      {st.step}
+                    </span>
+                    <span className="text-[10px] font-bold text-[#64717D]">گام {idx + 1}</span>
+                  </div>
+                  <div className="text-xs font-bold text-[#18212A]">{st.title}</div>
+                  <div className="text-[11px] leading-5 text-[#64717D]">{st.desc.fa}</div>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Service FAQs */}
+          {/* Service FAQs (Radix Accordion) */}
           {selectedService.faqs.length > 0 && (
-            <section className="p-7 rounded-3xl border border-[#2D2824]/10 bg-white space-y-5">
-              <h2 className="text-xl font-extrabold text-[#2D2824]">سؤالات متداول این خدمت</h2>
-              <div className="divide-y divide-[#2D2824]/10">
-                {selectedService.faqs.map((faq, idx) => {
-                  const isOpen = openFaq === idx;
-                  return (
-                    <div key={idx} className="py-4 first:pt-1 last:pb-1">
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="w-full flex items-center justify-between gap-4 text-start cursor-pointer"
-                      >
-                        <span className="text-sm font-bold text-[#2D2824]">{pickText(faq.q, 'fa')}</span>
-                        <ChevronDown
-                          className={`h-4 w-4 text-[#766D64] shrink-0 transition-transform ${
-                            isOpen ? 'rotate-180 text-[#B57D00]' : ''
-                          }`}
-                        />
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            className="overflow-hidden"
-                          >
-                            <p className="pt-3 text-sm leading-7 text-[#534B44]">
-                              {pickText(faq.a, 'fa')}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
+            <section className="space-y-5">
+              <h2 className="text-xl font-extrabold text-[#18212A]">سؤالات متداول این خدمت</h2>
+              <EdxAccordion
+                defaultValue="svc-faq-0"
+                items={selectedService.faqs.map((faq, idx) => ({
+                  id: `svc-faq-${idx}`,
+                  question: pickText(faq.q, 'fa'),
+                  answer: pickText(faq.a, 'fa'),
+                }))}
+              />
             </section>
           )}
 
           {/* Related Services & Back Link */}
           <section className="space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-extrabold text-[#2D2824]">سایر خدمات مرتبط</h2>
+              <h2 className="text-xl font-extrabold text-[#18212A]">سایر خدمات مرتبط</h2>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[#2D2824] hover:text-[#B57D00]"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#18212A] hover:text-[#0F5E72]"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
                 <span>بازگشت به فهرست کل خدمات</span>
@@ -372,13 +398,13 @@ export const ServicesPage: React.FC = () => {
                 <Link
                   key={rel.slug}
                   to={`/services/${rel.slug}`}
-                  className="p-5 rounded-2xl border border-[#2D2824]/10 bg-white hover:border-[#B57D00]/45 transition-all space-y-2"
+                  className="p-5 rounded-2xl border border-[#18212A]/10 bg-white hover:border-[#0F5E72]/45 transition-all space-y-2"
                 >
-                  <div className="text-[11px] font-bold text-[#B57D00]">
+                  <div className="text-[11px] font-bold text-[#0F5E72]">
                     {CATEGORY_LABEL[rel.category]}
                   </div>
-                  <div className="text-base font-bold text-[#2D2824]">{rel.title.fa}</div>
-                  <p className="text-xs leading-6 text-[#766D64] line-clamp-2">{rel.shortDesc.fa}</p>
+                  <div className="text-base font-bold text-[#18212A]">{rel.title.fa}</div>
+                  <p className="text-xs leading-6 text-[#64717D] line-clamp-2">{rel.shortDesc.fa}</p>
                 </Link>
               ))}
             </div>
@@ -390,18 +416,18 @@ export const ServicesPage: React.FC = () => {
 
   // Main Services Catalog (/services)
   return (
-    <div className="bg-[#FAF8F4] text-[#2D2824] pb-24">
+    <div className="bg-[#F6F8FA] text-[#18212A] pb-24">
       <PageLandingHero
         kicker="مرکز خدمات دیجیتال EDX"
         title="خدمات طراحی سایت، فروشگاه اینترنتی، سئو، CRM و اتوماسیون"
-        subtitle={`تمامی ${EDX_SERVICES.length.toLocaleString('fa-IR')} خدمت تخصصی EDX در حوزه‌های طراحی سایت مشاغل، فروشگاه، سئو و گوگل ادز، CRM و اتوماسیون با توضیح شفاف کاربرد و محاسبه هزینه تقریبی در دسترس شماست.`}
-        image={EDX_ASSETS.heroLandingServices}
+        subtitle={`از طراحی وب‌سایت اختصاصی و فروشگاه اینترنتی تا سئو، گوگل ادز، سامانه CRM و اتوماسیون هوشمند؛ هر یک از ${EDX_SERVICES.length.toLocaleString('fa-IR')} خدمت EDX را با توضیح روشن کاربرد و برآورد هزینه ببینید.`}
+        image={EDX_ASSETS.heroServicesTopic}
         imageAlt="مرکز خدمات دیجیتال استودیو EDX"
         scrollTargetId="services-catalog"
         scrollLabel="مشاهده فهرست خدمات"
         actions={
           <EdxPrimaryButton to="/pricing" size="lg" pill>
-            <Calculator className="h-4 w-4 text-[#2D2824]" />
+            <Calculator className="h-4 w-4 text-[#18212A]" />
             <span>محاسبه هزینه تقریبی پروژه</span>
           </EdxPrimaryButton>
         }
@@ -413,179 +439,190 @@ export const ServicesPage: React.FC = () => {
       />
 
       <div id="services-catalog" className="mx-auto max-w-[1320px] px-5 pt-14 sm:px-8 space-y-14">
-        {/* Interactive Category Tabs + Search */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#2D2824]/[0.08]">
-          <SegmentedTabs
-            options={CATEGORY_FILTER}
-            value={category}
-            onChange={setCategory}
-            layoutId="edx-services-page-tab"
-          />
-
-          <div className="relative w-full lg:w-72">
-            <Search className="h-4 w-4 absolute start-3.5 top-1/2 -translate-y-1/2 text-[#766D64]" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="جست‌وجوی خدمت (مثلاً فروشگاه، CRM)..."
-              className="w-full min-h-[42px] ps-10 pe-4 py-2 rounded-full border border-[#2D2824]/14 bg-white text-xs text-[#2D2824] placeholder:text-[#766D64] focus:outline-none focus:border-[#B57D00]"
+        {/* Interactive Category Tabs + Search Toolbar */}
+        <div className="flex flex-col gap-4 pb-6 border-b border-[#18212A]/[0.08]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <SegmentedTabs
+              options={CATEGORY_FILTER}
+              value={category}
+              onChange={setCategory}
+              layoutId="edx-services-page-tab"
             />
+
+            <div className="relative w-full lg:w-80">
+              <Search className="h-4 w-4 absolute start-3.5 top-1/2 -translate-y-1/2 text-[#64717D]" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="جست‌وجوی خدمت (مثلاً فروشگاه، CRM)..."
+                className="w-full min-h-[44px] ps-10 pe-10 py-2 rounded-full border border-[#18212A]/14 bg-white text-xs text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="پاک کردن جست‌وجو"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#64717D] hover:bg-[#ECF1F5] hover:text-[#18212A] absolute end-2 top-1/2 -translate-y-1/2 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-xs text-[#64717D] tabular-nums">
+            <span>
+              نمایش{' '}
+              <strong className="text-[#0F5E72] font-extrabold">
+                {filteredServices.length.toLocaleString('fa-IR')}
+              </strong>{' '}
+              خدمت از {EDX_SERVICES.length.toLocaleString('fa-IR')}
+            </span>
+            {(category !== 'all' || searchQuery) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCategory('all');
+                  setSearchQuery('');
+                }}
+                className="text-xs font-bold text-[#0F5E72] hover:underline cursor-pointer"
+              >
+                بازنشانی فیلترها
+              </button>
+            )}
           </div>
         </div>
 
         {/* Service Cards */}
         {filteredServices.length === 0 ? (
-          <div className="p-12 rounded-3xl border border-[#2D2824]/10 bg-white text-center space-y-3">
-            <p className="text-sm text-[#766D64]">خدمتی با این عبارت پیدا نشد.</p>
+          <div className="p-12 rounded-3xl border border-[#18212A]/10 bg-white text-center space-y-3">
+            <p className="text-sm text-[#64717D]">خدمتی با این عبارت پیدا نشد.</p>
             <button
               type="button"
               onClick={() => {
                 setCategory('all');
                 setSearchQuery('');
               }}
-              className="px-5 py-2 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] text-[#2D2824] text-xs font-extrabold cursor-pointer"
+              className="px-5 py-2 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] text-[#18212A] text-xs font-extrabold cursor-pointer"
             >
               نمایش همه خدمات
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {filteredServices.map((svc, idx) => {
               const Icon = ICONS[svc.iconName] || Code2;
               const pricingType = PRICING_SERVICE_LINK[svc.slug] || 'pt-corporate';
               return (
-                <InteractiveSpotlightTile
+                <ServiceShowcaseBentoCard
                   key={svc.slug}
-                  backdropSrc={svc.image}
-                  tint={CATEGORY_TINT[svc.category]}
-                  className="overflow-hidden flex flex-col justify-between"
-                >
-                  <div>
-                    {svc.image && (
-                      <Link
-                        to={`/services/${svc.slug}`}
-                        className="block aspect-[16/10] overflow-hidden bg-[#F4EFE6] border-b border-[#2D2824]/[0.08]"
-                      >
-                        <img
-                          src={svc.image}
-                          alt={svc.title.fa}
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover hover:scale-[1.03] transition-transform duration-500"
-                        />
-                      </Link>
-                    )}
-
-                    <div className="p-6 space-y-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#B57D00]">
-                          <Icon className="h-4 w-4 text-[#2D2824]" />
-                          <span>{CATEGORY_LABEL[svc.category]}</span>
-                        </div>
-                        <span className="font-mono text-xs font-bold text-[#766D64] tabular-nums">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                      </div>
-
-                      <Link to={`/services/${svc.slug}`} className="block">
-                        <h2 className="text-lg font-extrabold text-[#2D2824] hover:text-[#B57D00] transition-colors">
-                          {svc.title.fa}
-                        </h2>
-                      </Link>
-
-                      <p className="text-sm leading-7 text-[#534B44]">{svc.shortDesc.fa}</p>
-
-                      <div className="pt-2 text-xs leading-6 text-[#766D64]">
-                        <strong className="text-[#2D2824]">مناسب: </strong>
-                        {svc.whoNeedsIt.fa}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="px-6 py-4 bg-white/80 backdrop-blur-xs border-t border-[#2D2824]/[0.08] flex items-center justify-between gap-3 text-xs">
-                    <Link
-                      to={`/services/${svc.slug}`}
-                      className="inline-flex items-center gap-1.5 font-bold text-[#2D2824] hover:text-[#B57D00]"
-                    >
-                      <span>توضیحات کامل و FAQ</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <Link
-                      to={`/pricing?type=${pricingType}`}
-                      className="font-bold text-[#B57D00] hover:text-[#2D2824]"
-                    >
-                      محاسبه هزینه تقریبی
-                    </Link>
-                  </div>
-                </InteractiveSpotlightTile>
+                  service={svc}
+                  index={idx}
+                  categoryLabel={CATEGORY_LABEL[svc.category]}
+                  Icon={Icon}
+                  pricingType={pricingType}
+                  showAudience
+                />
               );
             })}
           </div>
         )}
 
-        {/* Plain-Language Comparison Matrix: Website vs CMS vs CRM vs Web App */}
-        <section className="rounded-3xl border border-[#2D2824]/10 bg-white p-6 sm:p-10 space-y-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="text-xs font-bold text-[#B57D00]">راهنمای انتخاب سریع</div>
-            <h2 className="text-2xl font-extrabold text-[#2D2824]">
-              تفاوت سایت شرکتی، CMS، CRM و وب‌اپلیکیشن به زبان ساده
-            </h2>
+        {/* Interactive Comparison Bento Matrix: Website vs CMS vs CRM vs Web App */}
+        <section className="relative overflow-hidden rounded-3xl border border-[#0F5E72]/25 bg-[#121E28] text-[#F6F8FA] p-6 sm:p-10 shadow-[0_24px_60px_-28px_rgba(10,24,36,0.5)] space-y-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#2DD4BF] to-transparent"
+          />
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 max-w-3xl">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs font-extrabold text-[#5EEAD4]">
+                <span className="h-[2px] w-6 rounded-full bg-[#2DD4BF]" aria-hidden="true" />
+                <span>راهنمای انتخاب سریع</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+                تفاوت سایت شرکتی، CMS، CRM و وب‌اپلیکیشن به زبان ساده
+              </h2>
+            </div>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs sm:text-sm text-start border-collapse">
-              <thead>
-                <tr className="border-b border-[#2D2824]/12 text-[#766D64]">
-                  <th className="py-3.5 px-4 text-start font-bold">راهکار</th>
-                  <th className="py-3.5 px-4 text-start font-bold">کاربرد اصلی</th>
-                  <th className="py-3.5 px-4 text-start font-bold">برای چه تیمی مناسب است؟</th>
-                  <th className="py-3.5 px-4 text-end font-bold">لینک</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#2D2824]/[0.08]">
-                {[
-                  {
-                    name: 'سایت شرکتی و معرفی',
-                    use: 'معرفی خدمات، ایجاد اعتماد و دریافت درخواست مشاوره یا استعلام قیمت',
-                    who: 'شرکت‌ها، مجموعه‌های خدماتی، مهندسی و B2B',
-                    to: '/services/corporate-websites',
-                  },
-                  {
-                    name: 'پنل مدیریت محتوا (CMS)',
-                    use: 'ویرایش متن‌ها، مقالات، تصاویر، تعرفه‌ها و زبان‌های سایت بدون کدنویسی',
-                    who: 'تیم‌هایی که محتوا یا قیمت‌ها را مرتب به‌روز می‌کنند',
-                    to: '/services/cms-development',
-                  },
-                  {
-                    name: 'سیستم مدیریت مشتری (CRM)',
-                    use: 'ثبت سرنخ‌ها، پیگیری مراحل فروش، پیش‌فاکتور و سابقه مشتریان',
-                    who: 'تیم‌های فروش و خدماتی که پیگیری پیام و مشتری دارند',
-                    to: '/services/crm-development',
-                  },
-                  {
-                    name: 'وب‌اپلیکیشن اختصاصی',
-                    use: 'اتوماسیون فرآیندهای داخلی، پورتال مشتریان یا محصول نرم‌افزاری SaaS',
-                    who: 'کسب‌وکارهایی که فراتر از معرفی سایت به سیستم کاری نیاز دارند',
-                    to: '/services/web-applications',
-                  },
-                ].map((row) => (
-                  <tr key={row.name} className="hover:bg-[#FAF8F4]">
-                    <td className="py-4 px-4 font-bold text-[#2D2824] whitespace-nowrap">{row.name}</td>
-                    <td className="py-4 px-4 text-[#534B44]">{row.use}</td>
-                    <td className="py-4 px-4 text-[#766D64]">{row.who}</td>
-                    <td className="py-4 px-4 text-end whitespace-nowrap">
-                      <Link
-                        to={row.to}
-                        className="inline-flex items-center gap-1 font-bold text-[#2D2824] hover:text-[#B57D00]"
-                      >
-                        <span>مشاهده</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                num: '01',
+                name: 'سایت شرکتی و معرفی',
+                tag: 'Web Presence',
+                use: 'معرفی خدمات، ایجاد اعتماد و دریافت درخواست مشاوره یا استعلام قیمت',
+                who: 'شرکت‌ها، مجموعه‌های خدماتی، مهندسی و B2B',
+                to: '/services/corporate-websites',
+                Icon: Building2,
+                tone: 'bg-sky-500/18 border-sky-400/35 text-sky-300',
+              },
+              {
+                num: '02',
+                name: 'پنل مدیریت محتوا (CMS)',
+                tag: 'Content Engine',
+                use: 'ویرایش متن‌ها، مقالات، تصاویر، تعرفه‌ها و زبان‌های سایت بدون کدنویسی',
+                who: 'تیم‌هایی که محتوا یا قیمت‌ها را مرتب به‌روز می‌کنند',
+                to: '/services/cms-development',
+                Icon: FileText,
+                tone: 'bg-teal-500/18 border-teal-400/35 text-teal-300',
+              },
+              {
+                num: '03',
+                name: 'سیستم مدیریت مشتری (CRM)',
+                tag: 'Sales Pipeline',
+                use: 'ثبت سرنخ‌ها، پیگیری مراحل فروش، پیش‌فاکتور و سابقه مشتریان',
+                who: 'تیم‌های فروش و خدماتی که پیگیری پیام و مشتری دارند',
+                to: '/services/crm-development',
+                Icon: Users,
+                tone: 'bg-amber-400/18 border-amber-300/35 text-[#FFD43B]',
+              },
+              {
+                num: '04',
+                name: 'وب‌اپلیکیشن اختصاصی',
+                tag: 'Custom SaaS',
+                use: 'اتوماسیون فرآیندهای داخلی، پورتال مشتریان یا محصول نرم‌افزاری SaaS',
+                who: 'کسب‌وکارهایی که فراتر از معرفی سایت به سیستم کاری نیاز دارند',
+                to: '/services/web-applications',
+                Icon: Layers,
+                tone: 'bg-indigo-500/18 border-indigo-400/35 text-indigo-300',
+              },
+            ].map((row) => {
+              const RowIcon = row.Icon;
+              return (
+                <Link
+                  key={row.name}
+                  to={row.to}
+                  className="group rounded-2xl border border-white/12 bg-white/[0.045] hover:bg-white/[0.09] hover:border-[#2DD4BF]/50 p-5 flex flex-col justify-between gap-5 transition-all"
+                >
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${row.tone}`}>
+                        <RowIcon className="h-5 w-5" />
+                      </span>
+                      <span dir="ltr" className="font-mono text-[11px] font-bold text-[#94A3B8] tabular-nums">
+                        {row.num} · {row.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-extrabold text-white group-hover:text-[#5EEAD4] transition-colors">
+                      {row.name}
+                    </h3>
+                    <p className="text-xs leading-6 text-[#CBD5E1]">{row.use}</p>
+                    <p className="text-[11.5px] leading-6 text-[#94A3B8] pt-2 border-t border-white/10">
+                      <strong className="text-white">مناسب: </strong>
+                      {row.who}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between text-xs font-bold text-[#5EEAD4] group-hover:text-[#FFD43B] transition-colors">
+                    <span>مشاهده جزئیات</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       </div>

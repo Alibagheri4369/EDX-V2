@@ -42,7 +42,7 @@ const PROMISE_PILLARS: PromisePillar[] = [
     motto: '«امنیت واقعی یعنی سیستم شما بی‌دغدغه و بدون وابستگی کار کند»',
     image: EDX_ASSETS.aiWorkflow,
     Icon: RiShieldCheckFill,
-    accentGradient: 'from-emerald-400/25 via-teal-400/10 to-transparent',
+    accentGradient: 'from-teal-400/25 via-emerald-400/10 to-transparent',
   },
   {
     id: 'speed',
@@ -59,7 +59,7 @@ const PROMISE_PILLARS: PromisePillar[] = [
     motto: '«سایت سریع اولین نشانه احترام به وقت مشتری است»',
     image: EDX_ASSETS.ecommerceUx,
     Icon: RiFlashlightFill,
-    accentGradient: 'from-[#FFC400]/28 via-amber-400/12 to-transparent',
+    accentGradient: 'from-[#0F5E72]/35 via-cyan-400/12 to-transparent',
   },
   {
     id: 'branding',
@@ -93,7 +93,7 @@ const PROMISE_PILLARS: PromisePillar[] = [
     motto: '«پایان کدنویسی تازه آغاز همراهی ما با رشد کسب‌وکار شماست»',
     image: EDX_ASSETS.teamStudio,
     Icon: RiAwardFill,
-    accentGradient: 'from-violet-400/25 via-amber-400/10 to-transparent',
+    accentGradient: 'from-indigo-400/25 via-teal-400/10 to-transparent',
   },
 ];
 
@@ -126,22 +126,22 @@ export const BrandPromiseShowcase: React.FC = () => {
       {/* Header Row */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FFC400]/35 bg-[#2B231B]/75 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-[#FFD633]">
-            <RiSparkling2Fill className="h-3.5 w-3.5 text-[#FFC400]" />
-            <span>تعهد نتیجه‌محور تیم EDX · نه اصطلاحات پیچیده فنی</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/30 bg-[#152430]/80 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-[#5EEAD4]">
+            <RiSparkling2Fill className="h-3.5 w-3.5 text-[#2DD4BF]" />
+            <span>چهار ستون کیفیت در هر پروژه EDX</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#FAF8F4] leading-snug">
-            امنیت، سرعت، برندینگ و کیفیت — دقیقاً همان نتیجه‌ای که از یک وب‌سایت حرفه‌ای می‌خواهید
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#F6F8FA] leading-snug">
+            سرعت، امنیت، هویت برند و کیفیت اجرا — پایه‌های یک وب‌سایت ماندگار
           </h2>
-          <p className="text-sm sm:text-base leading-8 text-[#DFD5C5]">
-            برای شما نتیجه و بازگشت سرمایه اهمیت دارد؛ هر چهار ستون زیر تضمین می‌کنند سایتی که
+          <p className="text-sm sm:text-base leading-8 text-[#CBD5E1]">
+            برای شما نتیجه و بازگشت سرمایه اهمیت دارد؛ هر چهار ستون زیر تضمین می‌کنند وب‌سایتی که
             تحویل می‌گیرید سریع باز شود، اعتماد بسازد، ایمن بماند و مشتری بیاورد.
           </p>
         </div>
 
         <Link
           to="/contact"
-          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#FFD633] via-[#FFC400] to-[#F2AE00] px-6 text-xs sm:text-sm font-extrabold text-[#2D2824] shadow-md hover:brightness-105 transition-all whitespace-nowrap shrink-0 self-start lg:self-auto"
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#FFD43B] via-[#F5B800] to-[#E6A200] px-6 text-xs sm:text-sm font-extrabold text-[#18212A] shadow-md hover:brightness-105 transition-all whitespace-nowrap shrink-0 self-start lg:self-auto"
         >
           <span>گفت‌وگو درباره نتیجه پروژه شما</span>
           <RiArrowLeftLine className="h-4 w-4" />
@@ -152,14 +152,14 @@ export const BrandPromiseShowcase: React.FC = () => {
       <div
         ref={stageRef}
         onMouseMove={handleMouseMove}
-        className="relative rounded-3xl border border-white/15 bg-[#231D18]/82 backdrop-blur-xl p-4 sm:p-6 lg:p-8 shadow-[0_30px_80px_-25px_rgba(0,0,0,0.6)] overflow-hidden"
+        className="relative rounded-3xl border border-white/14 bg-[#142029]/90 backdrop-blur-xl p-4 sm:p-6 lg:p-8 shadow-[0_30px_80px_-25px_rgba(4,12,18,0.65)] overflow-hidden"
       >
-        {/* Dynamic Mouse Spotlight Aura */}
+        {/* Dynamic Mouse Spotlight Aura (Cool Teal Complementary Glow) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px opacity-80 transition-opacity duration-300"
+          className="pointer-events-none absolute -inset-px opacity-85 transition-opacity duration-300"
           style={{
-            background: `radial-gradient(460px circle at ${spot.x}px ${spot.y}px, rgba(255, 196, 0, 0.14), transparent 70%)`,
+            background: `radial-gradient(460px circle at ${spot.x}px ${spot.y}px, rgba(20, 148, 168, 0.16), transparent 70%)`,
           }}
         />
 
@@ -179,23 +179,23 @@ export const BrandPromiseShowcase: React.FC = () => {
                   aria-pressed={isSelected}
                   className={`relative text-start rounded-2xl border p-4 transition-all cursor-pointer flex items-start gap-3.5 overflow-hidden ${
                     isSelected
-                      ? 'border-[#FFC400]/70 bg-white/12 shadow-[0_14px_34px_-14px_rgba(255,196,0,0.35)]'
-                      : 'border-white/10 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.07]'
+                      ? 'border-[#2DD4BF]/55 bg-[#1B2C38]/95 shadow-[0_14px_34px_-14px_rgba(15,94,114,0.45)]'
+                      : 'border-white/10 bg-white/[0.04] hover:border-[#5EEAD4]/30 hover:bg-white/[0.07]'
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="edx-promise-active-pill"
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="pointer-events-none absolute inset-y-2 start-0 w-1 rounded-full bg-[#FFC400]"
+                      className="pointer-events-none absolute inset-y-2 start-0 w-1 rounded-full bg-gradient-to-b from-[#2DD4BF] to-[#F2B200]"
                     />
                   )}
 
                   <span
                     className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border shrink-0 transition-all ${
                       isSelected
-                        ? 'bg-gradient-to-br from-[#FFE055] to-[#F5A600] border-[#FFE055]/60 text-[#2D2824] shadow-sm'
-                        : 'bg-white/10 border-white/12 text-[#FFD633]'
+                        ? 'bg-[#0F5E72] border-[#2DD4BF]/50 text-[#F6F8FA] shadow-sm'
+                        : 'bg-white/10 border-white/12 text-[#5EEAD4]'
                     }`}
                   >
                     <Icon className="h-5 w-5" />
@@ -203,17 +203,17 @@ export const BrandPromiseShowcase: React.FC = () => {
 
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold text-[#FFD633]">
+                      <span className={`text-[11px] font-bold ${isSelected ? 'text-[#5EEAD4]' : 'text-[#94A3B8]'}`}>
                         {pillar.tagline}
                       </span>
                       <span className="font-mono text-[11px] text-white/45 tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-extrabold text-[#FAF8F4]">
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#F6F8FA]">
                       {pillar.title}
                     </h3>
-                    <p className="text-[11.5px] leading-5 text-[#D8CEBF] line-clamp-2">
+                    <p className="text-[11.5px] leading-5 text-[#CBD5E1] line-clamp-2">
                       {pillar.headline}
                     </p>
                   </div>
@@ -231,7 +231,7 @@ export const BrandPromiseShowcase: React.FC = () => {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full rounded-2xl border border-white/15 bg-[#1B1612]/90 overflow-hidden flex flex-col justify-between"
+                className="relative w-full rounded-2xl border border-white/15 bg-[#0F1820]/95 overflow-hidden flex flex-col justify-between"
               >
                 {/* Contextual Background Studio Photo + Pillar Glow */}
                 <div className="relative h-44 sm:h-52 overflow-hidden">
@@ -245,17 +245,17 @@ export const BrandPromiseShowcase: React.FC = () => {
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1B1612] via-[#1B1612]/45 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F1820] via-[#0F1820]/45 to-transparent" />
                   <div
                     className={`absolute inset-0 bg-gradient-to-br ${activePillar.accentGradient}`}
                   />
 
                   <div className="absolute top-4 start-4 end-4 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#1B1612]/80 backdrop-blur-md px-3.5 py-1.5 text-xs font-extrabold text-[#FFD633]">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/35 bg-[#0F1820]/82 backdrop-blur-md px-3.5 py-1.5 text-xs font-extrabold text-[#5EEAD4]">
                       <ActiveIcon className="h-4 w-4" />
                       <span>{activePillar.title}</span>
                     </span>
-                    <span className="rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-white/90">
+                    <span className="rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-[#F6F8FA]">
                       تضمین نتیجه EDX
                     </span>
                   </div>
@@ -264,10 +264,10 @@ export const BrandPromiseShowcase: React.FC = () => {
                 {/* Copy, Concrete Results & Interactive Slogan Quote */}
                 <div className="p-5 sm:p-7 space-y-5 flex-1 flex flex-col justify-between">
                   <div className="space-y-3">
-                    <h3 className="text-lg sm:text-2xl font-extrabold text-[#FAF8F4] leading-snug">
+                    <h3 className="text-lg sm:text-2xl font-extrabold text-[#F6F8FA] leading-snug">
                       {activePillar.headline}
                     </h3>
-                    <p className="text-xs sm:text-sm leading-7 text-[#DDD3C3]">
+                    <p className="text-xs sm:text-sm leading-7 text-[#CBD5E1]">
                       {activePillar.description}
                     </p>
                   </div>
@@ -279,16 +279,16 @@ export const BrandPromiseShowcase: React.FC = () => {
                         initial={{ opacity: 0, x: 12 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.08 + oIdx * 0.07 }}
-                        className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs text-[#F5EFE5]"
+                        className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs text-[#E2E8F0]"
                       >
-                        <RiCheckDoubleLine className="h-4 w-4 text-[#FFC400] shrink-0 mt-0.5" />
+                        <RiCheckDoubleLine className="h-4 w-4 text-[#2DD4BF] shrink-0 mt-0.5" />
                         <span className="leading-6">{out}</span>
                       </motion.div>
                     ))}
                   </div>
 
                   {/* Editorial Quality Motto Quote */}
-                  <div className="rounded-2xl border border-[#FFC400]/30 bg-gradient-to-l from-[#FFC400]/12 to-transparent px-4 py-3 text-xs sm:text-[13px] font-extrabold text-[#FFD633]">
+                  <div className="rounded-2xl border border-[#F2B200]/30 bg-gradient-to-l from-[#F2B200]/12 via-[#0F5E72]/15 to-transparent px-4 py-3 text-xs sm:text-[13px] font-extrabold text-[#FFD43B]">
                     {activePillar.motto}
                   </div>
                 </div>
@@ -299,12 +299,15 @@ export const BrandPromiseShowcase: React.FC = () => {
 
         {/* Bottom Interactive Quality Motto Ribbon */}
         <div className="relative z-10 mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-center gap-2.5">
-          {MOTTO_RIBBON.map((item) => (
+          {MOTTO_RIBBON.map((item, idx) => (
             <span
               key={item}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-[11px] font-bold text-[#EDE4D5]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-[11px] font-bold text-[#E2E8F0]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FFC400]" aria-hidden="true" />
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${idx % 2 === 0 ? 'bg-[#2DD4BF]' : 'bg-[#F2B200]'}`}
+                aria-hidden="true"
+              />
               <span>{item}</span>
             </span>
           ))}

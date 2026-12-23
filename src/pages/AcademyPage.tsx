@@ -48,18 +48,18 @@ export const AcademyPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FAF8F4] text-[#2D2824]">
+    <div className="bg-[#F6F8FA] text-[#18212A]">
       <PageLandingHero
-        kicker="آکادمی EDX · سرفصل‌های آینده"
-        title="آموزش عملی طراحی وب، هوش مصنوعی و اتوماسیون روی پروژه واقعی"
-        subtitle="هدف این دوره‌ها انتقال تجربه اجرایی بدون حاشیه تئوری طولانی است. در حال حاضر ثبت‌نام در لیست انتظار انجام می‌شود و سامانه کامل آموزش آنلاین برای فاز بعدی برنامه‌ریزی شده است."
-        image={EDX_ASSETS.heroLandingAcademy}
+        kicker="آکادمی تخصصی EDX · دوره‌های پیش‌رو"
+        title="کارگاه‌های عملی طراحی وب، هوش مصنوعی و اتوماسیون"
+        subtitle="مسیر یادگیری در آکادمی EDX بر پایه پروژه‌های واقعی بازار کار طراحی شده است؛ از اصول طراحی و توسعه وب تا پیاده‌سازی جریان‌های هوشمند و خودکارسازی کارهای روزمره. سرفصل‌ها را بررسی کنید و در لیست انتظار دوره‌ها عضو شوید."
+        image={EDX_ASSETS.heroAcademyTopic}
         imageAlt="فضای آموزشی و کارگاه‌های فناوری آکادمی EDX"
         scrollTargetId="academy-courses"
         scrollLabel="مشاهده سرفصل‌های آموزشی"
         sideContent={
-          <div className="overflow-hidden rounded-3xl border border-[#2D2824]/12 bg-white/90 p-2.5 shadow-[0_24px_60px_-20px_rgba(45,40,36,0.2)]">
-            <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#F4EFE6]">
+          <div className="overflow-hidden rounded-3xl border border-[#18212A]/12 bg-white/92 p-2.5 shadow-[0_24px_60px_-20px_rgba(16,32,46,0.18)]">
+            <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#ECF1F5]">
               <img
                 src={EDX_ASSETS.teamStudio}
                 alt="کارگاه‌های عملی آکادمی EDX"
@@ -72,16 +72,34 @@ export const AcademyPage: React.FC = () => {
       />
 
       <div id="academy-courses" className="mx-auto max-w-[1320px] px-5 pt-14 pb-24 sm:px-8 lg:px-10 space-y-16">
-        <section className="space-y-4">
-          <div className="text-xs font-bold text-[#766D64] pb-2">
-            سرفصل‌های آموزشی (در حال ثبت لیست انتظار)
+        <section className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+            <div className="text-xs font-extrabold text-[#64717D]">
+              سرفصل دوره‌های تخصصی و کارگاهی آکادمی
+            </div>
+            <span className="text-[11px] font-bold text-[#0F5E72]">
+              {ACADEMY_COURSES.length} دوره تخصصی و کارگاهی
+            </span>
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-[#2D2824]/10 divide-y divide-[#2D2824]/[0.08] bg-white">
+          <div className="space-y-4">
             {ACADEMY_COURSES.map((course, idx) => {
               const isOpen = selectedSlug === course.slug;
               return (
-                <div key={course.slug}>
+                <div
+                  key={course.slug}
+                  className={`relative overflow-hidden rounded-3xl border transition-all duration-300 ${
+                    isOpen
+                      ? 'border-[#0F5E72]/55 bg-white shadow-[0_24px_56px_-26px_rgba(15,94,114,0.22)]'
+                      : 'border-[#18212A]/12 bg-white hover:border-[#0F5E72]/40 hover:shadow-[0_18px_40px_-24px_rgba(16,32,46,0.12)]'
+                  }`}
+                >
+                  <div
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-opacity duration-300 bg-gradient-to-l from-transparent via-[#0F5E72] to-transparent ${
+                      isOpen ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+
                   <button
                     type="button"
                     onClick={() => {
@@ -89,29 +107,43 @@ export const AcademyPage: React.FC = () => {
                       setErrorMsg(null);
                     }}
                     aria-expanded={isOpen}
-                    className="w-full px-5 sm:px-7 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-start hover:bg-[#FAF8F4] transition-colors cursor-pointer"
+                    className="w-full px-5 sm:px-7 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-start hover:bg-[#F6F8FA]/80 transition-colors cursor-pointer"
                   >
-                    <div className="flex items-start md:items-center gap-5 min-w-0">
-                      <span className="font-mono text-xs font-bold text-[#B57D00] pt-1 md:pt-0 shrink-0 tabular-nums">
+                    <div className="flex items-start md:items-center gap-4 sm:gap-5 min-w-0">
+                      <span
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl font-mono text-xs font-extrabold tabular-nums transition-colors ${
+                          isOpen
+                            ? 'bg-[#0F5E72] text-white'
+                            : 'bg-[#12202B] text-[#5EEAD4]'
+                        }`}
+                      >
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-[11px] text-[#766D64] mb-1">
+                        <div className="text-[11px] font-bold text-[#64717D] mb-1">
                           {pickText(course.category, 'fa')} · {pickText(course.level, 'fa')} ·{' '}
-                          <span className="text-[#B57D00] font-semibold">
+                          <span className="text-[#0F5E72] font-extrabold">
                             {course.status === 'upcoming' ? 'به‌زودی' : 'لیست انتظار'}
                           </span>
                         </div>
-                        <h2 className="text-lg sm:text-xl font-extrabold text-[#2D2824]">
+                        <h2 className="text-lg sm:text-xl font-black text-[#18212A]">
                           {pickText(course.title, 'fa')}
                         </h2>
                       </div>
                     </div>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'rotate-180 text-[#B57D00]' : 'text-[#766D64]'
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 self-end md:self-center ${
+                        isOpen
+                          ? 'border-[#0F5E72] bg-[#ECF5F8] text-[#0F5E72]'
+                          : 'border-[#18212A]/12 bg-[#F6F8FA] text-[#64717D]'
                       }`}
-                    />
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-300 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </span>
                   </button>
 
                   <AnimatePresence initial={false}>
@@ -121,32 +153,43 @@ export const AcademyPage: React.FC = () => {
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="overflow-hidden border-t border-[#2D2824]/[0.08] bg-[#FAF8F4]"
+                        className="overflow-hidden border-t border-[#18212A]/[0.08] bg-[#F6F8FA]/85"
                       >
-                        <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                          <div className="lg:col-span-6 space-y-4">
-                            <p className="text-sm leading-8 text-[#534B44]">
+                        <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                          <div className="lg:col-span-6 space-y-5">
+                            <p className="text-sm leading-8 text-[#43505C]">
                               {pickText(course.summary, 'fa')}
                             </p>
-                            <ul className="space-y-2.5 border-t border-[#2D2824]/[0.08] pt-4">
-                              {course.topics.map((t, i) => (
-                                <li key={i} className="flex items-center gap-2.5 text-sm text-[#2D2824]">
-                                  <span className="text-[#B57D00] font-bold">•</span>
-                                  <span>{pickText(t, 'fa')}</span>
-                                </li>
-                              ))}
-                            </ul>
+                            <div className="rounded-2xl border border-[#18212A]/10 bg-white p-4 sm:p-5 space-y-2.5">
+                              <div className="text-[11px] font-extrabold text-[#64717D] pb-1">
+                                محورهای عملی دوره
+                              </div>
+                              <ul className="space-y-2.5">
+                                {course.topics.map((t, i) => (
+                                  <li key={i} className="flex items-start gap-2.5 text-sm font-medium text-[#18212A]">
+                                    <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0F5E72]/15 text-[#0F5E72]">
+                                      <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                                    </span>
+                                    <span>{pickText(t, 'fa')}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
                           </div>
 
                           <div className="lg:col-span-6">
                             {submitted[course.slug] ? (
-                              <div className="p-6 rounded-2xl border border-emerald-600/30 bg-emerald-50 flex items-center gap-3 text-sm font-semibold text-emerald-800">
-                                <Check className="h-5 w-5 shrink-0" />
+                              <div className="p-6 rounded-2xl border border-emerald-500/35 bg-emerald-950 text-emerald-100 flex items-center gap-3 text-sm font-semibold shadow-lg">
+                                <Check className="h-5 w-5 text-emerald-400 shrink-0" />
                                 <span>درخواست اطلاع‌رسانی با موفقیت ثبت شد.</span>
                               </div>
                             ) : (
-                              <form onSubmit={(e) => handleInquiry(e, course.slug)} className="space-y-3">
-                                <div className="text-xs font-bold text-[#B57D00] mb-2">
+                              <form
+                                onSubmit={(e) => handleInquiry(e, course.slug)}
+                                className="relative overflow-hidden rounded-2xl border border-[#1E3342] bg-[#121E28] p-5 sm:p-6 text-white space-y-3.5 shadow-[0_20px_50px_-24px_rgba(10,22,32,0.55)]"
+                              >
+                                <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-l from-transparent via-[#2DD4BF] to-transparent opacity-85" />
+                                <div className="text-xs font-extrabold text-[#5EEAD4] mb-1">
                                   درخواست سرفصل و اطلاع از شروع دوره
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -156,7 +199,7 @@ export const AcademyPage: React.FC = () => {
                                     value={fullName}
                                     onChange={(e) => setFullName(e.target.value)}
                                     placeholder="نام و نام خانوادگی *"
-                                    className="min-h-[44px] rounded-xl border border-[#2D2824]/14 bg-white px-3.5 py-2 text-sm text-[#2D2824] placeholder:text-[#766D64] focus:outline-none focus:border-[#B57D00]"
+                                    className="min-h-[44px] rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#2DD4BF]"
                                   />
                                   <input
                                     type="email"
@@ -165,7 +208,7 @@ export const AcademyPage: React.FC = () => {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="email@example.com"
-                                    className="min-h-[44px] rounded-xl border border-[#2D2824]/14 bg-white px-3.5 py-2 text-sm text-[#2D2824] placeholder:text-[#766D64] focus:outline-none focus:border-[#B57D00]"
+                                    className="min-h-[44px] rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#2DD4BF]"
                                   />
                                 </div>
                                 <input
@@ -174,20 +217,20 @@ export const AcademyPage: React.FC = () => {
                                   value={phone}
                                   onChange={(e) => setPhone(e.target.value)}
                                   placeholder="شماره تماس / تلگرام (اختیاری)"
-                                  className="w-full min-h-[44px] rounded-xl border border-[#2D2824]/14 bg-white px-3.5 py-2 text-sm text-[#2D2824] placeholder:text-[#766D64] focus:outline-none focus:border-[#B57D00]"
+                                  className="w-full min-h-[44px] rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#2DD4BF]"
                                 />
                                 <textarea
                                   rows={2}
                                   value={message}
                                   onChange={(e) => setMessage(e.target.value)}
                                   placeholder="سؤال یا سطح فعلی شما (اختیاری)"
-                                  className="w-full rounded-xl border border-[#2D2824]/14 bg-white px-3.5 py-2.5 text-sm text-[#2D2824] placeholder:text-[#766D64] focus:outline-none focus:border-[#B57D00]"
+                                  className="w-full rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#2DD4BF]"
                                 />
-                                {errorMsg && <p className="text-xs text-red-600">{errorMsg}</p>}
+                                {errorMsg && <p className="text-xs text-red-400">{errorMsg}</p>}
                                 <button
                                   type="submit"
                                   disabled={busy}
-                                  className="min-h-[44px] rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] hover:brightness-105 px-6 py-2.5 text-xs font-extrabold text-[#2D2824] shadow-xs disabled:opacity-60 cursor-pointer transition-all"
+                                  className="min-h-[44px] rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] hover:brightness-105 px-6 py-2.5 text-xs font-extrabold text-[#18212A] shadow-md disabled:opacity-60 cursor-pointer transition-all"
                                 >
                                   {busy ? pickText(UI_COPY.common.loading, 'fa') : pickText(UI_COPY.common.submit, 'fa')}
                                 </button>

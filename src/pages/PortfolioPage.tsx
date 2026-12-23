@@ -1,20 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, ExternalLink, Search, X } from 'lucide-react';
 import { DEMO_PORTFOLIO, type PortfolioDemoItem } from '../data/catalog';
 import { pickText, UI_COPY } from '../i18n/translations';
-import { EdxGlassButton, EdxPrimaryButton } from '../components/ui/EdxButtons';
+import { EdxPrimaryButton } from '../components/ui/EdxButtons';
 import { PageLandingHero } from '../components/ui/PageLandingHero';
+import { DemoInspectionDialog } from '../components/ui/EdxUiKit';
 import { EDX_ASSETS } from '../lib/assets';
 
 const TABS = [
-  { id: 'all', label: 'همه نمونه‌ها' },
-  { id: 'ecommerce', label: 'فروشگاه ایرانی' },
-  { id: 'medical', label: 'پزشکی و کلینیک' },
-  { id: 'realestate', label: 'املاک و ساختمان' },
-  { id: 'tourism', label: 'گردشگری و حقوقی' },
-  { id: 'crm', label: 'CRM و سامانه' },
-  { id: 'ai', label: 'هوش مصنوعی و n8n' },
+  { id: 'all', label: 'همه پروژه‌ها' },
+  { id: 'international', label: 'پروژه‌های بین‌المللی (هلند و یونان)' },
+  { id: 'ecommerce', label: 'فروشگاه‌های اختصاصی' },
+  { id: 'education', label: 'آموزش و پورتال‌ها' },
+  { id: 'medical', label: 'زیبایی و کلینیک' },
+  { id: 'ai', label: 'تکنولوژی و هوش مصنوعی' },
 ] as const;
 
 type PortfolioCat = (typeof TABS)[number]['id'];
@@ -24,49 +24,43 @@ export const PortfolioPage: React.FC = () => {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<PortfolioDemoItem | null>(null);
 
-  useEffect(() => {
-    if (!selected) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [selected]);
-
   const items = DEMO_PORTFOLIO.filter((item) => {
-    const matchCat = category === 'all' || item.category === category;
-    const text = `${pickText(item.title, 'fa')} ${pickText(item.summary, 'fa')} ${item.techStack.join(' ')}`.toLowerCase();
+    const isIntl =
+      item.originLabel?.includes('هلند') || item.originLabel?.includes('یونان') || false;
+    const matchCat =
+      category === 'all' ||
+      (category === 'international' ? isIntl : item.category === category);
+    const text = `${pickText(item.title, 'fa')} ${pickText(item.summary, 'fa')} ${item.originLabel || ''} ${item.clientCredit || ''}`.toLowerCase();
     const matchQ = !query.trim() || text.includes(query.trim().toLowerCase());
     return matchCat && matchQ;
   });
 
   return (
-    <div className="bg-[#FAF8F4] text-[#2D2824]">
+    <div className="bg-[#F6F8FA] text-[#18212A]">
       <PageLandingHero
-        kicker="نمونه‌های نمایشی واقعی ایرانی · Demo"
-        title="نمونه‌های طراحی و معماری مرجع کسب‌وکارهای ایرانی"
-        subtitle="به‌جای انتشار نمونه‌کار یا آمار غیرواقعی، الگوهای طراحی و پیاده‌سازی برای فروشگاه‌های ایرانی، کلینیک‌های پزشکی، پورتال‌های املاک و ساختمان، گردشگری، حقوقی، CRM و اتوماسیون با برچسب واضح «نمونه نمایشی» قرار گرفته‌اند تا کیفیت طراحی و تجربه کاربری را پیش از سفارش بررسی کنید."
-        image={EDX_ASSETS.heroLandingPortfolio}
-        imageAlt="گالری نمونه‌های طراحی وب EDX"
+        kicker="پروژه‌های اجراشده و نمونه‌کارهای واقعی تیم EDX"
+        title="از فروشگاه‌های ۰ تا ۱۰۰ ایرانی تا پلتفرم‌های اختصاصی در هلند و یونان"
+        subtitle="هر پروژه در EDX از صفر متناسب با هویت و هدف تجاری کارفرما طراحی و کدنویسی می‌شود. در این بخش می‌توانید نمونه‌کارهای واقعی استودیو در ایران و اروپا را همراه با نمای دسکتاپ، موبایل و پیش‌نمایش آنلاین بررسی کنید."
+        image={EDX_ASSETS.heroPortfolioTopic}
+        imageAlt="گالری نمونه‌کارهای طراحی و مهندسی وب EDX"
         scrollTargetId="portfolio-catalog"
-        scrollLabel="مشاهده گالری نمونه‌ها"
+        scrollLabel="مشاهده گالری پروژه‌ها"
         actions={
           <EdxPrimaryButton to="/pricing" size="lg" pill>
-            <span>محاسبه هزینه نمونه مشابه</span>
+            <span>محاسبه هزینه پروژه مشابه</span>
           </EdxPrimaryButton>
         }
         highlights={[
-          { label: 'فروشگاه و پرداخت ریالی', desc: 'چیدمان سریع موبایل، فیلتر پیشرفته و درگاه بانکی.' },
-          { label: 'کلینیک، املاک و مشاغل', desc: 'رزرو نوبت، جست‌وجوی فایل و فرم مشاوره اختصاصی.' },
-          { label: 'شفافیت کامل Demo', desc: 'نمایش دقیق ساختار واقعی بدون ادعای آمار ساختگی.' },
+          { label: 'پروژه‌های بین‌المللی', desc: 'WaveloT.tech و Klaproos در هلند و سالن زیبایی در یونان.' },
+          { label: 'فروشگاه‌های تمام‌اختصاصی', desc: 'BexStore با سرور Node.js، پوشاک شیکان، پتشاپ مهر و لوازم یدکی تهران.' },
+          { label: 'پورتال و آموزش آنلاین', desc: 'وب‌سایت آموزشگاه زبان پارسه با تعیین سطح هوشمند.' },
         ]}
       />
 
       <div id="portfolio-catalog" className="mx-auto max-w-[1320px] px-5 pt-14 pb-24 sm:px-8 lg:px-10 space-y-12">
-
         {/* Filter Bar + Search */}
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-b border-[#2D2824]/10 pb-4">
-          <div className="flex flex-wrap gap-6" role="tablist" aria-label="فیلتر نمونه‌ها">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between border-b border-[#18212A]/10 pb-4">
+          <div className="flex flex-wrap gap-5 sm:gap-6" role="tablist" aria-label="فیلتر پروژه‌ها">
             {TABS.map((t) => {
               const active = category === t.id;
               return (
@@ -77,14 +71,14 @@ export const PortfolioPage: React.FC = () => {
                   aria-selected={active}
                   onClick={() => setCategory(t.id)}
                   className={`relative pb-2 min-h-[40px] text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                    active ? 'text-[#2D2824]' : 'text-[#766D64] hover:text-[#2D2824]'
+                    active ? 'text-[#0F5E72]' : 'text-[#64717D] hover:text-[#18212A]'
                   }`}
                 >
                   {t.label}
                   {active && (
                     <motion.span
                       layoutId="edx-port-tab"
-                      className="absolute inset-x-0 -bottom-4 h-[2px] bg-[#B57D00]"
+                      className="absolute inset-x-0 -bottom-4 h-[2.5px] bg-[#0F5E72] rounded-full"
                     />
                   )}
                 </button>
@@ -92,34 +86,56 @@ export const PortfolioPage: React.FC = () => {
             })}
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search className="h-4 w-4 absolute top-1/2 -translate-y-1/2 start-3.5 text-[#766D64]" />
+          <div className="relative w-full lg:w-72 shrink-0">
+            <Search className="h-4 w-4 absolute top-1/2 -translate-y-1/2 start-3.5 text-[#64717D]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={pickText(UI_COPY.common.search, 'fa')}
-              className="w-full min-h-[44px] rounded-full border border-[#2D2824]/14 bg-white ps-10 pe-4 py-2 text-sm text-[#2D2824] placeholder:text-[#766D64] focus:outline-none focus:border-[#B57D00]"
+              className="w-full min-h-[44px] rounded-full border border-[#18212A]/14 bg-white ps-10 pe-10 py-2 text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="پاک کردن جست‌وجو"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#64717D] hover:bg-[#ECF1F5] hover:text-[#18212A] absolute top-1/2 -translate-y-1/2 end-2 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
         {/* Alternating Case Spreads */}
         {items.length === 0 ? (
-          <div className="rounded-2xl border border-[#2D2824]/10 bg-white p-12 text-center text-sm text-[#766D64]">
-            موردی با فیلتر انتخاب‌شده یافت نشد.
+          <div className="rounded-2xl border border-[#18212A]/10 bg-white p-12 text-center text-sm text-[#64717D]">
+            پروژه‌ای با فیلتر انتخاب‌شده یافت نشد.
           </div>
         ) : (
-          <div className="divide-y divide-[#2D2824]/10 border-b border-[#2D2824]/10">
+          <div className="space-y-6">
             {items.map((item, idx) => (
-              <button
+              <div
                 key={item.id}
-                type="button"
-                onClick={() => setSelected(item)}
-                className="group w-full text-start py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center cursor-pointer"
+                className="group relative overflow-hidden w-full text-start rounded-3xl border border-[#18212A]/12 bg-white p-5 sm:p-7 shadow-[0_18px_45px_-24px_rgba(15,35,50,0.12)] hover:border-[#0F5E72]/45 hover:shadow-[0_24px_56px_-22px_rgba(15,94,114,0.18)] transition-all grid grid-cols-1 lg:grid-cols-12 gap-7 items-center"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-10 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#0F5E72]/75 to-transparent opacity-50 group-hover:opacity-100 transition-opacity"
+                />
                 <div
-                  className={`lg:col-span-7 overflow-hidden rounded-2xl border border-[#2D2824]/10 bg-white aspect-[16/10] shadow-xs ${
+                  onClick={() => setSelected(item)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelected(item);
+                    }
+                  }}
+                  aria-label={`باز کردن گالری و جزئیات ${pickText(item.title, 'fa')}`}
+                  className={`lg:col-span-7 relative overflow-hidden rounded-2xl border border-[#18212A]/10 bg-[#121E28] aspect-[16/10] shadow-sm cursor-pointer ${
                     idx % 2 === 1 ? 'lg:order-2' : ''
                   }`}
                 >
@@ -129,100 +145,77 @@ export const PortfolioPage: React.FC = () => {
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1820]/45 via-transparent to-transparent" />
                 </div>
+
                 <div className="lg:col-span-5 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#766D64]">
-                    <span className="tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
-                    <span>/</span>
-                    <span>{pickText(item.industry, 'fa')}</span>
-                    <span>·</span>
-                    <span className="text-[#B57D00] font-semibold">
-                      {pickText(UI_COPY.common.demoLabel, 'fa')}
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#64717D]">
+                    <span className="font-mono font-extrabold text-[#0F5E72] tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{pickText(item.industry, 'fa')}</span>
+                    {item.gallery && item.gallery.length > 1 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#0F5E72] font-bold">
+                          {item.gallery.length} نمای دسکتاپ و موبایل
+                        </span>
+                      </>
+                    )}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2D2824] group-hover:text-[#B57D00] transition-colors">
+
+                  <h2 className="text-2xl sm:text-[1.65rem] font-extrabold text-[#18212A] leading-snug">
                     {pickText(item.title, 'fa')}
                   </h2>
-                  <p className="text-sm leading-8 text-[#534B44]">
+
+                  <p className="text-sm leading-8 text-[#43505C]">
                     {pickText(item.summary, 'fa')}
                   </p>
-                  <div className="text-xs font-bold text-[#B57D00] pt-3 border-t border-[#2D2824]/10 flex items-center justify-between gap-2">
-                    <span>بررسی ساختار و جزئیات این نمونه</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#B57D00] shrink-0" />
+
+                  {item.highlights && item.highlights.length > 0 && (
+                    <div className="text-xs leading-6 text-[#43505C] border-t border-[#18212A]/[0.07] pt-3">
+                      {item.highlights.join(' · ')}
+                    </div>
+                  )}
+
+                  <div className="pt-3.5 border-t border-[#18212A]/10 flex flex-wrap items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(item)}
+                      className="inline-flex items-center gap-2 text-xs font-extrabold text-[#0F5E72] hover:text-[#18212A] transition-colors cursor-pointer"
+                    >
+                      <span>بررسی گالری و جزئیات پروژه</span>
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#ECF5F8] text-[#0F5E72] group-hover:bg-[#0F5E72] group-hover:text-white transition-colors">
+                        <ArrowUpRight className="h-4 w-4 shrink-0" />
+                      </span>
+                    </button>
+
+                    {item.liveUrl && (
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F5E72] hover:underline whitespace-nowrap"
+                      >
+                        <span>باز کردن سایت زنده</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
-              </button>
+              </div>
             ))}
           </div>
         )}
 
-        {/* Case Inspection Modal */}
-        <AnimatePresence>
-          {selected && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelected(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D2824]/50 backdrop-blur-xs p-4"
-              role="dialog"
-              aria-modal="true"
-              aria-label={pickText(selected.title, 'fa')}
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 12, scale: 0.97 }}
-                transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                onClick={(e) => e.stopPropagation()}
-                className="bg-white border border-[#2D2824]/12 shadow-2xl max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-6 sm:p-8 space-y-6"
-              >
-                <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#2D2824]/10">
-                  <div>
-                    <div className="text-xs font-bold text-[#B57D00]">
-                      {pickText(selected.industry, 'fa')} · {pickText(UI_COPY.common.demoLabel, 'fa')}
-                    </div>
-                    <h2 className="mt-1 text-2xl font-extrabold text-[#2D2824]">
-                      {pickText(selected.title, 'fa')}
-                    </h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelected(null)}
-                    aria-label="بستن جزئیات نمونه"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2D2824]/14 text-[#2D2824] hover:bg-[#F4EFE6] cursor-pointer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-                <img
-                  src={selected.image}
-                  alt={pickText(selected.title, 'fa')}
-                  referrerPolicy="no-referrer"
-                  className="aspect-[16/9] w-full rounded-2xl object-cover border border-[#2D2824]/10"
-                />
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 text-sm border-t border-[#2D2824]/10 pt-5">
-                  <div>
-                    <h3 className="text-xs font-bold text-[#B57D00] mb-1.5">چالش</h3>
-                    <p className="leading-8 text-[#534B44]">{pickText(selected.challenge, 'fa')}</p>
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-bold text-[#B57D00] mb-1.5">راهکار مهندسی</h3>
-                    <p className="leading-8 text-[#534B44]">{pickText(selected.solution, 'fa')}</p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#2D2824]/10 pt-5">
-                  <EdxGlassButton to="/contact" size="sm" pill onClick={() => setSelected(null)}>
-                    <span>مشاوره طراحی مشابه</span>
-                  </EdxGlassButton>
-                  <EdxPrimaryButton to="/pricing" size="sm" pill onClick={() => setSelected(null)}>
-                    <span>برآورد هزینه تقریبی مشابه</span>
-                  </EdxPrimaryButton>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Case Inspection Modal (Radix Dialog) */}
+        <DemoInspectionDialog
+          demo={selected}
+          onClose={() => setSelected(null)}
+          galleryHref="/contact"
+          galleryLabel="مشاوره طراحی مشابه"
+        />
       </div>
     </div>
   );

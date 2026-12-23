@@ -50,15 +50,20 @@ import { NumberTicker } from '../components/ui/NumberTicker';
 import {
   IndustryAccordionDeck,
   InteractiveSpotlightTile,
-  type TileTint,
 } from '../components/ui/InteractiveShowcaseBlocks';
-import {
-  AnimatedCategoryDock,
-  type AnimatedDockTabOption,
-} from '../components/ui/AnimatedCategoryDock';
+import { AnimatedCategoryDock, type AnimatedDockTabOption } from '../components/ui/AnimatedCategoryDock';
+import { ServiceShowcaseBentoCard } from '../components/ui/ServiceShowcaseBentoCard';
 import { InteractiveProcessShowcase } from '../components/ui/InteractiveProcessShowcase';
 import { BrandPromiseShowcase } from '../components/ui/BrandPromiseShowcase';
 import { IranianPortfolioShowcase } from '../components/ui/IranianPortfolioShowcase';
+import { EdxTeamManifestoSection } from '../components/ui/EdxTeamManifestoSection';
+import { MobileStickyServices } from '../components/ui/MobileStickyServices';
+import {
+  EdxAccordion,
+  EdxDialog,
+  EdxSwitchCard,
+  DemoInspectionDialog,
+} from '../components/ui/EdxUiKit';
 import {
   RiArrowLeftLine,
   RiCalculatorLine,
@@ -136,13 +141,6 @@ const CATEGORY_NAME: Record<ServiceItem['category'], string> = {
   growth: 'رشد، سئو و برند',
 };
 
-const CATEGORY_TINT: Record<ServiceItem['category'], TileTint> = {
-  web: 'amber',
-  platform: 'sky',
-  ai: 'violet',
-  growth: 'emerald',
-};
-
 const PRICING_SERVICE_LINK: Record<string, string> = {
   'custom-websites': 'pt-custom',
   'corporate-websites': 'pt-corporate',
@@ -170,28 +168,34 @@ const PRICING_SERVICE_LINK: Record<string, string> = {
 
 const HERO_SHOWCASE_SLIDES = [
   {
-    id: 'editorial',
-    label: 'معماری دیجیتال EDX',
-    caption: 'طراحی اختصاصی و پنل‌های کسب‌وکار با تایپوگرافی دقیق فارسی و انگلیسی',
-    image: EDX_ASSETS.heroEditorial,
+    id: 'edx-brand',
+    label: 'کارت هویت رسمی EDX',
+    caption: 'ایده شما، تخصص ما، نتیجه حرفه‌ای — طراحی و توسعه ۰ تا ۱۰۰ اختصاصی',
+    image: EDX_ASSETS.edxBrandPostcard,
   },
   {
-    id: 'ecommerce',
-    label: 'فروشگاه اینترنتی ایرانی',
-    caption: 'نمونه نمایشی فروشگاه مدرن زارون با فیلترهای سریع موبایل و پرداخت ریالی',
-    image: EDX_ASSETS.irEcommerceWeb,
+    id: 'wavelo',
+    label: 'WaveloT.tech (هلند)',
+    caption: 'پلتفرم Edge-AI پایش توجه با معماری سه‌زبانه؛ سفارش اختصاصی از کشور هلند',
+    image: EDX_ASSETS.waveloTech,
   },
   {
-    id: 'medical',
-    label: 'پورتال کلینیک و نوبت‌دهی',
-    caption: 'نمونه نمایشی سیستم رزرو نوبت آنلاین پزشکان و معرفی خدمات درمانی',
-    image: EDX_ASSETS.irMedicalWeb,
+    id: 'klaproos',
+    label: 'Klaproos (هلند)',
+    caption: 'سایت معماری و طراحی داخلی منزل؛ ۰ تا ۱۰۰ اختصاصی و سه‌زبانه بدون قالب آماده',
+    image: EDX_ASSETS.klaproosInterieur,
   },
   {
-    id: 'realestate',
-    label: 'سامانه املاک و ساختمان',
-    caption: 'نمونه نمایشی جست‌وجوی پیشرفته املاک و پروژه‌های معماری تهران',
-    image: EDX_ASSETS.irRealestateWeb,
+    id: 'bexstore',
+    label: 'فروشگاه BexStore',
+    caption: 'مارکت‌پلیس جامع طراحی‌شده از صفر مشابه دیجی‌کالا با سرور اختصاصی Node.js',
+    image: EDX_ASSETS.bexstorePoster,
+  },
+  {
+    id: 'shikan',
+    label: 'بوتیک شیکان',
+    caption: 'فروشگاه مینیمال پوشاک شیکان طراحی و کدنویسی‌شده توسط تیم مهندسی EDX',
+    image: EDX_ASSETS.shikanDesktop,
   },
 ];
 
@@ -233,7 +237,6 @@ export const HomePage: React.FC = () => {
   const [activeQuickType, setActiveQuickType] = useState<string>('pt-corporate');
   const [addMultilingual, setAddMultilingual] = useState(false);
   const [addAutomation, setAddAutomation] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [selectedDemo, setSelectedDemo] = useState<PortfolioDemoItem | null>(null);
 
@@ -256,45 +259,40 @@ export const HomePage: React.FC = () => {
   const currentHeroSlide = HERO_SHOWCASE_SLIDES[heroSlideIdx] || HERO_SHOWCASE_SLIDES[0];
 
   return (
-    <div className="bg-[#FAF8F4] text-[#2D2824] overflow-x-clip">
-      {/* 1. Bright Luminous White & Yellow Architectural Hero Blending Under Transparent Header */}
-      <section className="relative pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 overflow-hidden bg-[#FFFDF7] text-[#2D2824] border-b border-[#2D2824]/10">
-        {/* Full-bleed bright white & golden-yellow architectural backdrop */}
+    <div className="bg-[#F6F8FA] text-[#18212A] overflow-x-clip">
+      {/* 1. Full-Viewport Hero Showcasing Real EDX Studio Wall Logo Under Frosted Top Bar */}
+      <section className="relative min-h-[94svh] lg:min-h-[100svh] flex flex-col justify-center pt-28 pb-14 sm:pt-32 sm:pb-16 overflow-hidden bg-[#ECEFF3] text-[#18212A] border-b border-[#18212A]/10">
+        {/* Real EDX Concrete Wall & 3D Illuminated Logo Backdrop */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
-            src={EDX_ASSETS.heroLightWhiteYellow}
-            alt=""
+            src={EDX_ASSETS.edxOfficeWallHero}
+            alt="استودیو و لوگوی دیواری تیم طراحی سایت EDX"
             className="h-full w-full object-cover object-center scale-[1.01]"
           />
-          {/* Airy directional white-ivory to warm-yellow readability scrim */}
-          <div className="absolute inset-0 bg-gradient-to-l from-[#FFFFFF]/88 via-[#FFFDF7]/70 to-[#FFF6D4]/45" />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 60% 55% at 78% 18%, rgba(255, 255, 255, 0.55), transparent 72%), radial-gradient(ellipse 48% 50% at 15% 75%, rgba(255, 212, 60, 0.18), transparent 72%)',
-            }}
-          />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FAF8F4]/75 to-transparent" />
+          {/* Top frosted daylight band ensures unscrolled SiteHeader links keep sharp contrast */}
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FFFFFF]/92 via-[#F7FAFC]/62 to-transparent" />
+          {/* Right-side luminous scrim keeps Persian headline high contrast while EDX concrete wall stays clear on the left */}
+          <div className="absolute inset-0 bg-gradient-to-l from-[#FFFFFF]/95 via-[#F7FAFC]/82 to-[#18212A]/18" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F6F8FA] via-[#F6F8FA]/70 to-transparent" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             {/* Copy Column */}
             <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <h1 className="text-[1.75rem] sm:text-5xl lg:text-[3.05rem] font-extrabold leading-[1.32] sm:leading-[1.28] text-[#2D2824]">
-                وب‌سایت، فروشگاه و سامانه‌هایی که مشتری را از نخستین نگاه همراه می‌کنند...
+              <h1 className="text-[1.75rem] sm:text-5xl lg:text-[3.05rem] font-extrabold leading-[1.32] sm:leading-[1.28] text-[#18212A]">
+                وب‌سایت، فروشگاه و سامانه‌هایی که از نخستین نگاه اعتماد می‌سازند
               </h1>
 
-              <p className="text-sm sm:text-[17px] leading-7 sm:leading-8 text-[#4A423B] max-w-xl">
-                در EDX به‌جای تحویل قالب‌های تکراری و وعده‌های کلی، پلتفرمی سریع، خوش‌ساخت و دقیقاً
-                هماهنگ با مدل فروش شما می‌سازیم؛ از سایت شرکتی، فروشگاهی، پزشکی، املاک و وکالت تا
-                سئو، گوگل ادز، CRM اختصاصی و اتوماسیون هوشمند.
+              <p className="text-sm sm:text-[17px] leading-7 sm:leading-8 text-[#43505C] max-w-xl">
+                در EDX به‌جای قالب‌های آماده و تکراری، وب‌سایتی سریع، خوش‌ساخت و دقیقاً هماهنگ با مدل
+                فروش کسب‌وکار شما طراحی می‌کنیم؛ از وب‌سایت شرکتی، فروشگاهی، پزشکی، املاک و وکالت تا
+                سئو، گوگل ادز، مدیریت مشتریان و اتوماسیون هوشمند.
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <EdxPrimaryButton to="/pricing" size="lg" pill className="w-full sm:w-auto">
-                  <RiCalculatorLine className="h-4.5 w-4.5 text-[#2D2824]" />
+                  <RiCalculatorLine className="h-4.5 w-4.5 text-[#18212A]" />
                   <span>محاسبه هزینه تقریبی پروژه</span>
                   <RiArrowLeftLine className="h-4.5 w-4.5" />
                 </EdxPrimaryButton>
@@ -303,28 +301,28 @@ export const HomePage: React.FC = () => {
                 </EdxGlassButton>
               </div>
 
-              <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs text-[#61584F]">
+              <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs text-[#64717D]">
                 <button
                   type="button"
                   onClick={() => setVideoModalOpen(true)}
-                  className="inline-flex items-center gap-2.5 font-bold text-[#2D2824] hover:text-[#B57D00] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2.5 font-bold text-[#18212A] hover:text-[#0F5E72] transition-colors cursor-pointer"
                 >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD633] to-[#F5B000] text-[#2D2824] shadow-xs">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0F5E72] text-white shadow-xs">
                     <RiPlayFill className="h-4 w-4" />
                   </span>
                   <span>مشاهده معرفی ویدئویی استودیو</span>
                 </button>
-                <span className="text-[#2D2824]/25 hidden sm:inline" aria-hidden="true">|</span>
-                <span className="text-[11.5px] sm:text-xs text-[#61584F]">
-                  برآورد شفاف به تومان · بدون آمار و نظر ساختگی
+                <span className="text-[#18212A]/25 hidden sm:inline" aria-hidden="true">|</span>
+                <span className="text-[11.5px] sm:text-xs text-[#64717D]">
+                  برآورد آنلاین شفاف به تومان · گفت‌وگوی مستقیم با تیم فنی
                 </span>
               </div>
             </div>
 
             {/* Interactive Iranian Showcase Visual Carrier */}
             <div className="lg:col-span-6 space-y-3">
-              <div className="rounded-3xl border border-[#2D2824]/12 bg-white/88 backdrop-blur-xl p-2.5 sm:p-3 shadow-[0_26px_64px_-22px_rgba(45,40,36,0.20)]">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#F4EFE6]">
+              <div className="rounded-3xl border border-[#18212A]/12 bg-white/92 backdrop-blur-xl p-2.5 sm:p-3 shadow-[0_26px_64px_-22px_rgba(15,35,50,0.16)]">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#ECF1F5]">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={currentHeroSlide.id}
@@ -340,9 +338,9 @@ export const HomePage: React.FC = () => {
                   </AnimatePresence>
                 </div>
 
-                {/* Slide caption + warm daylight selector strip */}
+                {/* Slide caption + crisp mineral slate selector strip */}
                 <div className="mt-2.5 px-1.5 sm:px-2 pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div className="text-xs text-[#534B44] font-medium line-clamp-1">
+                  <div className="text-xs text-[#43505C] font-medium line-clamp-1">
                     {currentHeroSlide.caption}
                   </div>
                   <div className="flex items-center flex-wrap gap-1.5 shrink-0">
@@ -353,8 +351,8 @@ export const HomePage: React.FC = () => {
                         onClick={() => setHeroSlideIdx(idx)}
                         className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
                           heroSlideIdx === idx
-                            ? 'bg-[#36302B] text-[#FAF8F4]'
-                            : 'bg-[#F4EFE6] text-[#534B44] hover:bg-[#EAE3D5]'
+                            ? 'bg-[#0F5E72] text-white'
+                            : 'bg-[#ECF1F5] text-[#43505C] hover:bg-[#DFE7EE]'
                         }`}
                       >
                         {s.label}
@@ -366,38 +364,53 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Honest 4-column Architectural Commitment Strip */}
-          <div className="mt-10 sm:mt-14 pt-7 sm:pt-8 border-t border-[#2D2824]/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {/* Honest 4-column Architectural Commitment Strip (Park UI / HeroUI card rhythm) */}
+          <div className="mt-10 sm:mt-14 pt-7 sm:pt-8 border-t border-[#18212A]/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {[
               {
                 title: 'ساختار اختصاصی و ماژولار',
                 desc: 'کدنویسی تمیز بدون وابستگی به افزونه‌های کند و پرخطا با قابلیت توسعه تدریجی.',
+                Icon: Layers,
               },
               {
                 title: 'برآورد هزینه شفاف به تومان',
                 desc: 'قبل از شروع، صفحات، زبان‌ها و ماژول‌ها دقیق قیمت‌گذاری و زمان‌بندی می‌شوند.',
+                Icon: Calculator,
               },
               {
                 title: 'مالکیت کامل دامنه و کد',
                 desc: 'دسترسی‌های کلود، دامنه، مخزن کد و مستندات به‌طور کامل به کارفرما تحویل می‌شود.',
+                Icon: ShieldCheck,
               },
               {
                 title: 'مرز شفاف CRM و CMS',
                 desc: 'ابزار مناسب برای مدیریت محتوا یا پیگیری مشتریان را دقیق متناسب با نیاز می‌سازیم.',
+                Icon: Cpu,
               },
-            ].map((item, idx) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-[#2D2824]/10 bg-white/82 backdrop-blur-md p-4 space-y-1.5 shadow-xs"
-              >
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#B57D00] tabular-nums">
-                  <span>{String(idx + 1).padStart(2, '0')}</span>
-                  <span className="h-px flex-1 bg-[#2D2824]/10" aria-hidden="true" />
+            ].map((item, idx) => {
+              const CardIcon = item.Icon;
+              return (
+                <div
+                  key={item.title}
+                  className="group relative overflow-hidden rounded-2xl border border-[#18212A]/10 bg-white/90 hover:border-[#0F5E72]/45 hover:shadow-[0_14px_30px_-18px_rgba(15,94,114,0.22)] backdrop-blur-md p-4 sm:p-5 space-y-2.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-5 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#0F5E72] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+                  />
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#ECF5F8] border border-[#0F5E72]/20 text-[#0F5E72] group-hover:bg-[#0F5E72] group-hover:text-white transition-colors">
+                      <CardIcon className="h-4 w-4" />
+                    </span>
+                    <span className="text-xs font-mono font-bold text-[#0F5E72] tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h2 className="text-sm font-bold text-[#18212A]">{item.title}</h2>
+                  <p className="text-xs leading-6 text-[#43505C]">{item.desc}</p>
                 </div>
-                <h2 className="text-sm font-bold text-[#2D2824]">{item.title}</h2>
-                <p className="text-xs leading-6 text-[#534B44]">{item.desc}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -416,8 +429,8 @@ export const HomePage: React.FC = () => {
         ]}
       />
 
-      {/* 2. Algorithmic Expanding Industry Accordion + Curated Services Explorer */}
-      <section className="relative py-20 sm:py-24 bg-white border-b border-[#2D2824]/[0.08] overflow-hidden">
+      {/* 2. Algorithmic Expanding Industry Accordion (md+) + Mobile Sticky Scroll Reveal (<768px) */}
+      <section className="relative py-20 sm:py-24 bg-white border-b border-[#18212A]/[0.08] overflow-x-clip">
         <SectionBackdrop
           src={EDX_ASSETS.sectionBackdropLight}
           tone="white"
@@ -425,19 +438,19 @@ export const HomePage: React.FC = () => {
         />
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10 space-y-20">
-          {/* Part A: Algorithmic Horizontal Expanding Accordion Deck */}
+          {/* Part A: Algorithmic Horizontal Expanding Accordion Deck (md+) / Mobile Sticky Scroll Reveal (<768px) */}
           <div className="space-y-9">
             <ScrollReveal>
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div className="max-w-2xl space-y-2.5">
-                  <div className="text-xs font-bold text-[#B57D00]">طراحی سایت تخصصی مشاغل</div>
-                  <h2 className="text-2xl sm:text-4xl font-extrabold text-[#2D2824]">
-                    انتخاب صنعت خود را لمس کنید؛ ساختار اختصاصی‌اش باز می‌شود
+                  <div className="text-xs font-bold text-[#0F5E72]">طراحی سایت تخصصی مشاغل</div>
+                  <h2 className="text-2xl sm:text-4xl font-extrabold text-[#18212A]">
+                    طراحی اختصاصی متناسب با نیاز هر کسب‌وکار
                   </h2>
-                  <p className="text-sm sm:text-base leading-7 text-[#534B44]">
-                    به‌جای شلوغ‌کردن صفحه با ده‌ها کارت تکراری، کل حوزه‌های تخصصی را در یک نوار
-                    تعاملی آکاردئونی چیده‌ایم تا با یک کلیک تصویر واقعی و امکانات همان صنعت را
-                    ببینید.
+                  <p className="text-sm sm:text-base leading-7 text-[#43505C]">
+                    مسیر مشتری در یک کلینیک پزشکی، دفتر وکالت، آژانس املاک یا فروشگاه اینترنتی یکسان
+                    نیست. حوزه فعالیت خود را انتخاب کنید تا ساختار پیشنهادی، امکانات کلیدی و مسیر
+                    شروع همان صنعت را ببینید.
                   </p>
                 </div>
                 <EdxTextLink to="/services">
@@ -447,20 +460,28 @@ export const HomePage: React.FC = () => {
               </div>
             </ScrollReveal>
 
-            <IndustryAccordionDeck
-              items={SPECIALIZED_WEB_CARDS}
-              icons={ICONS}
-              pricingLinkMap={PRICING_SERVICE_LINK}
-              fallbackIcon={Code2}
-            />
+            {/* Desktop & Tablet Services Showcase (Unchanged) */}
+            <div className="hidden md:block">
+              <IndustryAccordionDeck
+                items={SPECIALIZED_WEB_CARDS}
+                icons={ICONS}
+                pricingLinkMap={PRICING_SERVICE_LINK}
+                fallbackIcon={Code2}
+              />
+            </div>
+
+            {/* Mobile View (< 768px): Sticky Scroll Reveal */}
+            <div className="block md:hidden">
+              <MobileStickyServices />
+            </div>
           </div>
 
           {/* Part B: Curated Services Explorer (6 Highlights by Default + Expand Option) */}
-          <div className="pt-14 border-t border-[#2D2824]/[0.09] space-y-8">
+          <div className="pt-14 border-t border-[#18212A]/[0.09] space-y-8">
             <div className="flex flex-col gap-6">
               <div className="space-y-1.5">
-                <div className="text-xs font-bold text-[#B57D00]">فهرست یکپارچه خدمات فنی</div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#2D2824]">
+                <div className="text-xs font-bold text-[#0F5E72]">فهرست یکپارچه خدمات فنی</div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#18212A]">
                   مرور هوشمند خدمات مهندسی، CRM، پشتیبانی و اتوماسیون
                 </h3>
               </div>
@@ -476,88 +497,20 @@ export const HomePage: React.FC = () => {
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {visibleServices.map((svc, idx) => {
                 const Icon = ICONS[svc.iconName] || Code2;
                 const pricingType = PRICING_SERVICE_LINK[svc.slug];
                 return (
-                  <InteractiveSpotlightTile
+                  <ServiceShowcaseBentoCard
                     key={svc.slug}
-                    backdropSrc={svc.image}
-                    tint={CATEGORY_TINT[svc.category]}
-                    className={`flex flex-col justify-between p-6 ${
-                      idx === 0 && serviceCat === 'all' ? 'lg:col-span-2' : ''
-                    }`}
-                  >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="inline-flex items-center gap-2.5">
-                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/90 text-[#2D2824] border border-[#2D2824]/[0.09] shadow-2xs">
-                            <Icon className="h-5 w-5 text-[#B57D00]" />
-                          </span>
-                          <span className="text-xs font-semibold text-[#766D64]">
-                            {CATEGORY_NAME[svc.category]}
-                          </span>
-                        </div>
-                        <span className="text-xs font-mono font-bold text-[#B57D00] tabular-nums">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                      </div>
-
-                      {idx === 0 && serviceCat === 'all' && svc.image ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center pt-1">
-                          <div className="sm:col-span-6 space-y-2.5">
-                            <h4 className="text-xl font-extrabold text-[#2D2824]">{svc.title.fa}</h4>
-                            <p className="text-sm leading-7 text-[#534B44]">{svc.shortDesc.fa}</p>
-                            <p className="text-xs leading-6 text-[#766D64]">
-                              <strong className="text-[#2D2824]">مناسب چه کسانی: </strong>
-                              {svc.whoNeedsIt.fa}
-                            </p>
-                          </div>
-                          <div className="sm:col-span-6 aspect-[16/10] overflow-hidden rounded-xl border border-[#2D2824]/10 bg-[#F4EFE6]">
-                            <img
-                              src={svc.image}
-                              alt={svc.title.fa}
-                              referrerPolicy="no-referrer"
-                              className="h-full w-full object-cover"
-                            />
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          <h4 className="text-lg font-bold text-[#2D2824]">{svc.title.fa}</h4>
-                          <p className="text-sm leading-7 text-[#534B44] line-clamp-3">
-                            {svc.shortDesc.fa}
-                          </p>
-                        </>
-                      )}
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-[#2D2824]/[0.09] flex items-center justify-between gap-3 text-xs">
-                      <Link
-                        to={`/services/${svc.slug}`}
-                        className="inline-flex items-center gap-1.5 font-bold text-[#2D2824] hover:text-[#B57D00] transition-colors"
-                      >
-                        <span>بررسی جزئیات و سفارش</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                      {pricingType ? (
-                        <Link
-                          to={`/pricing?type=${pricingType}`}
-                          className="font-semibold text-[#766D64] hover:text-[#B57D00] transition-colors"
-                        >
-                          هزینه تقریبی
-                        </Link>
-                      ) : (
-                        <Link
-                          to="/contact"
-                          className="font-semibold text-[#766D64] hover:text-[#B57D00] transition-colors"
-                        >
-                          درخواست مشاوره
-                        </Link>
-                      )}
-                    </div>
-                  </InteractiveSpotlightTile>
+                    service={svc}
+                    index={idx}
+                    categoryLabel={CATEGORY_NAME[svc.category]}
+                    Icon={Icon}
+                    pricingType={pricingType}
+                    isFeatured={idx === 0 && serviceCat === 'all'}
+                  />
                 );
               })}
             </div>
@@ -567,7 +520,7 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowAllServices((prev) => !prev)}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#2D2824]/15 bg-[#FAF8F4] hover:border-[#B57D00]/50 px-6 py-2.5 text-xs font-bold text-[#2D2824] shadow-2xs transition-colors cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#18212A]/15 bg-[#F6F8FA] hover:border-[#0F5E72]/45 px-6 py-2.5 text-xs font-bold text-[#18212A] shadow-2xs transition-colors cursor-pointer"
                 >
                   <span>
                     {showAllServices
@@ -575,7 +528,7 @@ export const HomePage: React.FC = () => {
                       : `مشاهده همه ${filteredServices.length.toLocaleString('fa-IR')} خدمت تخصصی در این صفحه`}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 text-[#B57D00] transition-transform duration-200 ${
+                    className={`h-4 w-4 text-[#0F5E72] transition-transform duration-200 ${
                       showAllServices ? 'rotate-180' : ''
                     }`}
                   />
@@ -587,11 +540,11 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. Dual Digital Marketing Showcase (SEO + Google Ads) & Alternating Visual Spreads */}
-      <section className="relative py-20 sm:py-24 bg-[#FDF8EC] border-b border-[#2D2824]/[0.08] overflow-hidden">
+      <section className="relative py-20 sm:py-24 bg-[#EFF5F8] border-b border-[#18212A]/[0.08] overflow-hidden">
         <SectionBackdrop
           src={EDX_ASSETS.heroLightStudio}
-          tone="amber"
-          imageOpacityClass="opacity-[0.17]"
+          tone="sky"
+          imageOpacityClass="opacity-[0.16]"
         />
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10 space-y-24">
@@ -599,15 +552,15 @@ export const HomePage: React.FC = () => {
           <div className="space-y-10">
             <ScrollReveal>
               <div className="max-w-3xl space-y-2.5">
-                <div className="text-xs font-bold text-[#B57D00]">
+                <div className="text-xs font-bold text-[#0F5E72]">
                   دیجیتال مارکتینگ و دیده‌شدن واقعی در گوگل
                 </div>
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#2D2824]">
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#18212A]">
                   هم‌افزایی سئوی اصولی و گوگل ادز هدفمند برای جذب مشتری
                 </h2>
-                <p className="text-sm sm:text-base leading-7 text-[#534B44]">
-                  بدون وعده‌های غیرواقعی رتبه یک؛ با زیرساخت فنی درست در سئو و کنترل دقیق کلمات
-                  منفی در گوگل ادز، بودجه بازاریابی خود را به مشتری واقعی تبدیل کنید.
+                <p className="text-sm sm:text-base leading-7 text-[#43505C]">
+                  با ترکیب زیرساخت فنی استاندارد در سئو و مدیریت دقیق کمپین‌های گوگل ادز، جست‌وجوی
+                  هدفمند کاربران را مستقیم به تماس و فروش واقعی تبدیل می‌کنیم.
                 </p>
               </div>
             </ScrollReveal>
@@ -620,13 +573,13 @@ export const HomePage: React.FC = () => {
                 return (
                   <InteractiveSpotlightTile
                     key={block.slug}
-                    backdropSrc={isEmerald ? EDX_ASSETS.heroEditorial : EDX_ASSETS.ecommerceUx}
+                    backdropSrc={isEmerald ? EDX_ASSETS.growthSeo : EDX_ASSETS.mobilePwa}
                     tint={isEmerald ? 'emerald' : 'sky'}
                     className="p-6 sm:p-8 flex flex-col justify-between gap-6"
                   >
                     <div className="space-y-6">
                       {/* Card Top Row */}
-                      <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#B57D00]/30">
+                      <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#0F5E72]/20">
                         <div className="flex items-center gap-3.5">
                           <span
                             className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border ${
@@ -646,45 +599,44 @@ export const HomePage: React.FC = () => {
                             >
                               {block.tag}
                             </div>
-                            <h3 className="text-xl sm:text-2xl font-extrabold text-[#2D2824]">
+                            <h3 className="text-xl sm:text-2xl font-extrabold text-[#18212A]">
                               {block.title}
                             </h3>
                           </div>
                         </div>
                       </div>
 
-                      {/* 5 Nested Feature Tiles */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         {block.features.map((feat, idx) => (
                           <div
                             key={feat.title}
-                            className={`rounded-2xl border border-[#2D2824]/[0.08] bg-white/90 p-4 space-y-1.5 ${
+                            className={`rounded-2xl border border-[#18212A]/[0.08] bg-white/92 p-4 space-y-1.5 ${
                               idx === 4 ? 'sm:col-span-2' : ''
                             }`}
                           >
-                            <div className="flex items-center gap-2 text-xs font-extrabold text-[#2D2824]">
+                            <div className="flex items-center gap-2 text-xs font-extrabold text-[#18212A]">
                               <span
                                 className={`h-2 w-2 rounded-full shrink-0 ${
-                                  isEmerald ? 'bg-emerald-600' : 'bg-blue-600'
+                                  isEmerald ? 'bg-emerald-600' : 'bg-[#0F5E72]'
                                 }`}
                               />
                               <span>{feat.title}</span>
                             </div>
-                            <p className="text-xs leading-6 text-[#534B44]">{feat.desc}</p>
+                            <p className="text-xs leading-6 text-[#43505C]">{feat.desc}</p>
                           </div>
                         ))}
                       </div>
                     </div>
 
                     <div className="pt-2 space-y-3 text-center">
-                      <p className="text-xs text-[#766D64]">{block.ctaHint}</p>
+                      <p className="text-xs text-[#64717D]">{block.ctaHint}</p>
                       <div className="flex flex-wrap items-center gap-2.5">
                         <Link
                           to={`/services/${block.slug}`}
                           className={`inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-2xl text-sm font-bold text-white transition-colors shadow-xs ${
                             isEmerald
                               ? 'bg-emerald-700 hover:bg-emerald-800'
-                              : 'bg-blue-700 hover:bg-blue-800'
+                              : 'bg-[#0F5E72] hover:bg-[#147E96]'
                           }`}
                         >
                           <span>{block.ctaLabel}</span>
@@ -692,9 +644,9 @@ export const HomePage: React.FC = () => {
                         </Link>
                         <Link
                           to={`/pricing?type=${pricingType}`}
-                          className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl border border-[#2D2824]/15 bg-white px-4 text-xs font-bold text-[#2D2824] hover:border-[#B57D00]/50 transition-colors"
+                          className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl border border-[#18212A]/15 bg-white px-4 text-xs font-bold text-[#18212A] hover:border-[#0F5E72]/50 transition-colors"
                         >
-                          <Calculator className="h-4 w-4 text-[#B57D00]" />
+                          <Calculator className="h-4 w-4 text-[#0F5E72]" />
                           <span>هزینه تقریبی</span>
                         </Link>
                       </div>
@@ -709,26 +661,26 @@ export const HomePage: React.FC = () => {
           <ScrollReveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6 space-y-5">
-                <div className="text-xs font-bold text-[#B57D00]">
+                <div className="text-xs font-bold text-[#0F5E72]">
                   طراحی سایت شرکتی و فروشگاه اینترنتی
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2D2824] leading-snug">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18212A] leading-snug">
                   تجربه خرید و معرفی شفاف خدمات، بدون پیچیدگی برای مشتری
                 </h2>
-                <p className="text-sm sm:text-base leading-8 text-[#534B44]">
+                <p className="text-sm sm:text-base leading-8 text-[#43505C]">
                   مشتری وقتی وارد سایت می‌شود باید در چند ثانیه بفهمد چه خدمتی می‌دهید، چطور اعتماد
                   کند و با کمترین مرحله تماس بگیرد یا سفارش را ثبت کند. در فروشگاه‌های اختصاصی،
                   فیلترهای سریع موبایل، مدیریت موجودی و اتصال درگاه پرداخت با پنل مدیریت ساده
                   در کنار هم پیاده‌سازی می‌شوند.
                 </p>
-                <ul className="space-y-2.5 text-sm text-[#2D2824]">
+                <ul className="space-y-2.5 text-sm text-[#18212A]">
                   {[
                     'طراحی واکنش‌گرا با اولویت سرعت و راحتی استفاده در موبایل',
                     'امکان تعریف محصولات ساده، متغیر (رنگ/سایز) و دیجیتال',
                     'ساختار سئو فنی تمیز، متادیتا، نقشه سایت و داده‌های ساختاریافته',
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">
-                      <Check className="h-4 w-4 text-[#B57D00] shrink-0 mt-1" />
+                      <Check className="h-4 w-4 text-[#0F5E72] shrink-0 mt-1" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -744,29 +696,47 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-                <div className="col-span-2 aspect-[16/10] overflow-hidden rounded-2xl border border-[#2D2824]/10 bg-white shadow-sm">
-                  <img
-                    src={EDX_ASSETS.irEcommerceWeb}
-                    alt="رابط کاربری فروشگاه آنلاین ایرانی در دسکتاپ و موبایل"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
-                  />
+                <div className="col-span-2 group overflow-hidden rounded-2xl border border-[#18212A]/12 bg-white shadow-[0_18px_45px_-24px_rgba(16,32,46,0.18)]">
+                  <div className="flex items-center justify-between px-4 py-2 bg-[#F2F6F9] border-b border-[#18212A]/[0.08]">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="h-2 w-2 rounded-full bg-[#18212A]/20" />
+                      <span className="h-2 w-2 rounded-full bg-[#0F5E72]/70" />
+                      <span className="h-2 w-2 rounded-full bg-[#F2B200]/80" />
+                    </div>
+                    <span className="text-[11px] font-bold text-[#64717D]">
+                      تجربه خرید موبایل و دسکتاپ
+                    </span>
+                  </div>
+                  <div className="aspect-[16/10] overflow-hidden bg-[#141A20]">
+                    <img
+                      src={EDX_ASSETS.irEcommerceWeb}
+                      alt="فروشگاه اختصاصی BexStore طراحی‌شده از صفر توسط تیم EDX"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
                 </div>
-                <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#2D2824]/10 bg-white shadow-sm">
+                <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#18212A]/12 bg-white shadow-sm">
                   <img
                     src={EDX_ASSETS.corporateWeb}
-                    alt="طراحی سایت شرکتی مدرن در محیط روشن"
+                    alt="استودیو مهندسی طراحی وب EDX"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101C26]/85 via-[#101C26]/35 to-transparent p-3.5">
+                    <span className="text-[11px] font-extrabold text-white">مهندسی اختصاصی ۰ تا ۱۰۰</span>
+                  </div>
                 </div>
-                <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#2D2824]/10 bg-white shadow-sm">
+                <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#18212A]/12 bg-white shadow-sm">
                   <img
                     src={EDX_ASSETS.ecommerceUx}
-                    alt="طراحی رابط کاربری واکنش‌گرا در تبلت و موبایل"
+                    alt="فروشگاه پوشاک مینیمال شیکان در دسکتاپ"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101C26]/85 via-[#101C26]/35 to-transparent p-3.5">
+                    <span className="text-[11px] font-extrabold text-white">بوتیک مینیمال شیکان</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -776,45 +746,61 @@ export const HomePage: React.FC = () => {
           <ScrollReveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6 order-2 lg:order-1 space-y-4">
-                <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[#2D2824]/10 bg-white shadow-sm">
-                  <img
-                    src={EDX_ASSETS.webappCrm}
-                    alt="داشبورد مدیریت مشتریان و قیف فروش CRM"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
-                  />
+                <div className="group overflow-hidden rounded-2xl border border-[#18212A]/12 bg-white shadow-[0_18px_45px_-24px_rgba(16,32,46,0.18)]">
+                  <div className="flex items-center justify-between px-4 py-2 bg-[#14222C] text-[#CBD5E1] border-b border-white/10">
+                    <span className="text-[11px] font-bold text-[#5EEAD4]">
+                      میزکار CRM و قیف فروش
+                    </span>
+                    <span dir="ltr" className="font-mono text-[10px] text-white/70">
+                      RBAC · Leads · Invoices
+                    </span>
+                  </div>
+                  <div className="aspect-[16/10] overflow-hidden bg-[#121E28]">
+                    <img
+                      src={EDX_ASSETS.webappCrm}
+                      alt="داشبورد مدیریت مشتریان و قیف فروش CRM"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
                 </div>
-                <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-[#2D2824]/10 bg-white shadow-sm">
+                <div className="group relative aspect-[16/9] overflow-hidden rounded-2xl border border-[#18212A]/12 bg-[#121E28] shadow-sm">
                   <img
                     src={EDX_ASSETS.aiWorkflow}
                     alt="معماری جریان خودکار و اتصال امن API و ربات‌ها"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101C26]/90 via-[#101C26]/40 to-transparent p-4 flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-white">
+                      اتصال امن ربات‌ها، n8n و هوش مصنوعی سمت سرور
+                    </span>
+                    <span className="text-[11px] font-bold text-[#5EEAD4]">Server-Side API</span>
+                  </div>
                 </div>
               </div>
 
               <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
-                <div className="text-xs font-bold text-[#B57D00]">
+                <div className="text-xs font-bold text-[#0F5E72]">
                   سامانه اختصاصی، CRM و اتوماسیون هوشمند
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2D2824] leading-snug">
-                  تفاوت روشن میان CMS و CRM و خودکارسازی کارهای تکراری
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18212A] leading-snug">
+                  مدیریت یکپارچه محتوا، پیگیری فروش و کارهای روزمره تیم
                 </h2>
-                <p className="text-sm sm:text-base leading-8 text-[#534B44]">
-                  <strong>CMS</strong> برای ویرایش متن، خدمات، قیمت‌ها و مقالات سایت است؛ اما
-                  <strong> CRM</strong> فرآیند فروش، پیگیری سرنخ‌ها، پیش‌فاکتور و وضعیت مشتریان را
-                  منظم می‌کند. ما هر دو را متناسب با ساختار تیم شما می‌سازیم و با ربات تلگرام،
-                  اینستاگرام، n8n و هوش مصنوعی سمت سرور به هم متصل می‌کنیم.
+                <p className="text-sm sm:text-base leading-8 text-[#43505C]">
+                  بخش مدیریت محتوا (CMS) به شما امکان می‌دهد متن‌ها، خدمات و قیمت‌ها را به‌سادگی
+                  به‌روز کنید؛ در حالی که سامانه مشتریان (CRM) مسیر آشنایی تا خرید را برای تیم فروش
+                  منظم نگه می‌دارد. هر دو بخش را مطابق جریان کار شما می‌سازیم و با پیام‌رسان‌ها و
+                  اتوماسیون هوشمند همگام می‌کنیم.
                 </p>
-                <ul className="space-y-2.5 text-sm text-[#2D2824]">
+                <ul className="space-y-2.5 text-sm text-[#18212A]">
                   {[
                     'ثبت خودکار درخواست‌های سایت و شبکه‌های اجتماعی در قیف فروش CRM',
-                    'تفکیک واقعی نقش‌های کاربری (مدیر، فروش، پشتیبانی، مشتری) با RBAC',
-                    'اتصال امن هوش مصنوعی در سرور با کنترل مصرف و ارجاع انسانی موارد حساس',
+                    'تفکیک دقیق سطح دسترسی برای مدیران، کارشناسان فروش، پشتیبانی و مشتریان',
+                    'اتصال امن هوش مصنوعی سمت سرور با کنترل مصرف و ارجاع هوشمند به کارشناس',
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">
-                      <Check className="h-4 w-4 text-[#B57D00] shrink-0 mt-1" />
+                      <Check className="h-4 w-4 text-[#0F5E72] shrink-0 mt-1" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -833,32 +819,30 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Realistic Iranian Showcase Portfolio (Honest Demo Transparency) */}
-      <section className="relative py-20 sm:py-24 bg-white border-b border-[#2D2824]/[0.08] overflow-hidden">
+      {/* 4. Real EDX Client Portfolio Showcase (Iran, Netherlands & Greece) */}
+      <section className="relative py-20 sm:py-24 bg-white border-b border-[#18212A]/[0.08] overflow-hidden">
         <SectionBackdrop
           src={EDX_ASSETS.sectionBackdropLight}
           tone="white"
-          imageOpacityClass="opacity-[0.14]"
+          imageOpacityClass="opacity-[0.10]"
         />
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
           <ScrollReveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div className="max-w-2xl space-y-2">
-                <div className="text-xs font-bold text-[#B57D00]">
-                  نمونه‌های نمایشی وب‌سایت‌های ایرانی (Demo)
+                <div className="text-xs font-bold text-[#0F5E72]">
+                  نمونه‌کارهای واقعی و پروژه‌های اجراشده EDX
                 </div>
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#2D2824]">
-                  پیش‌نمایش طراحی برای کسب‌وکارهای ایرانی با شفافیت کامل
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#18212A]">
+                  کیفیت طراحی و کدنویسی ۰ تا ۱۰۰ را در پروژه‌های واقعی ما ببینید
                 </h2>
-                <p className="text-sm leading-7 text-[#766D64]">
-                  به‌جای نسبت‌دادن پروژه‌های ساختگی، نمونه‌های واقعی معماری و طراحی خود برای
-                  فروشگاه ایرانی، کلینیک پزشکی، پورتال املاک و ساختمان، گردشگری و حقوقی را با
-                  برچسب واضح Demo ببینید و جزئیات مهندسی هر یک را بررسی کنید.
+                <p className="text-sm leading-7 text-[#64717D]">
+                  از پروژه‌های بین‌المللی در هلند و یونان تا فروشگاه‌های اختصاصی و آموزشگاه‌های ایران؛ روی هر پروژه کلیک کنید تا نمای دسکتاپ، موبایل و جزئیات فنی آن را ببینید.
                 </p>
               </div>
               <EdxTextLink to="/portfolio">
-                <span>گالری کامل و فیلتر دسته‌بندی‌ها</span>
+                <span>گالری کامل و فیلتر پروژه‌ها</span>
                 <ArrowLeft className="h-4 w-4" />
               </EdxTextLink>
             </div>
@@ -868,22 +852,25 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* 4.5. Official EDX Team Differentiator Manifesto & Studio Identity Spread */}
+      <EdxTeamManifestoSection />
+
       {/* 5. Interactive Quick Cost Estimator Teaser («هزینه تقریبی پروژه») */}
-      <section className="relative py-20 sm:py-24 bg-[#F4EFE6] border-b border-[#2D2824]/[0.08] overflow-hidden">
+      <section className="relative py-20 sm:py-24 bg-[#ECF1F5] border-b border-[#18212A]/[0.08] overflow-hidden">
         <SectionBackdrop
           src={EDX_ASSETS.teamStudio}
           tone="stone"
-          imageOpacityClass="opacity-[0.17]"
+          imageOpacityClass="opacity-[0.16]"
         />
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="text-xs font-bold text-[#B57D00]">شفافیت هزینه تقریبی به تومان</div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#2D2824]">
+              <div className="text-xs font-bold text-[#0F5E72]">شفافیت هزینه تقریبی به تومان</div>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#18212A]">
                 برآورد زنده هزینه تقریبی پروژه قبل از تماس
               </h2>
-              <p className="text-sm sm:text-base leading-8 text-[#534B44]">
+              <p className="text-sm sm:text-base leading-8 text-[#43505C]">
                 بازه هزینه تقریبی به نوع پروژه، تعداد صفحات، چندزبانه‌سازی و ماژول‌هایی مثل پنل
                 مدیریت، CRM و اتوماسیون بستگی دارد. نوع پروژه و امکانات زیر را انتخاب کنید تا تخمین
                 پایه به‌صورت لحظه‌ای محاسبه شود.
@@ -897,84 +884,125 @@ export const HomePage: React.FC = () => {
                       key={item.id}
                       type="button"
                       onClick={() => setActiveQuickType(item.id)}
-                      className={`text-start p-4 rounded-2xl border transition-all cursor-pointer ${
+                      aria-pressed={selected}
+                      className={`text-start p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
                         selected
-                          ? 'bg-white border-[#B57D00] shadow-sm'
-                          : 'bg-white/80 border-[#2D2824]/10 hover:bg-white'
+                          ? 'bg-white border-[#0F5E72] shadow-[0_10px_26px_-14px_rgba(15,94,114,0.28)]'
+                          : 'bg-white/88 border-[#18212A]/12 hover:bg-white hover:border-[#0F5E72]/40'
                       }`}
                     >
-                      <div className="text-sm font-bold text-[#2D2824]">{item.title}</div>
-                      <div className="text-xs text-[#766D64] mt-1 line-clamp-1">{item.note}</div>
+                      <span
+                        className={`mt-1 h-4 w-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                          selected
+                            ? 'border-[#0F5E72] bg-[#0F5E72] text-white'
+                            : 'border-[#18212A]/25 bg-white'
+                        }`}
+                      >
+                        {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-[#18212A]">{item.title}</div>
+                        <div className="text-xs text-[#64717D] mt-1 line-clamp-1">{item.note}</div>
+                      </div>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Optional Instant Scope Modifiers */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setAddMultilingual((v) => !v)}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
-                    addMultilingual
-                      ? 'bg-[#36302B] border-[#36302B] text-[#FAF8F4]'
-                      : 'bg-white/85 border-[#2D2824]/14 text-[#2D2824] hover:bg-white'
-                  }`}
-                >
-                  <Check className={`h-3.5 w-3.5 ${addMultilingual ? 'text-[#FFD633]' : 'opacity-30'}`} />
-                  <span>+ چندزبانه (انگلیسی / آلمانی)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAddAutomation((v) => !v)}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
-                    addAutomation
-                      ? 'bg-[#36302B] border-[#36302B] text-[#FAF8F4]'
-                      : 'bg-white/85 border-[#2D2824]/14 text-[#2D2824] hover:bg-white'
-                  }`}
-                >
-                  <Check className={`h-3.5 w-3.5 ${addAutomation ? 'text-[#FFD633]' : 'opacity-30'}`} />
-                  <span>+ ربات تلگرام / اتوماسیون n8n</span>
-                </button>
+              {/* Optional Instant Scope Modifiers (Radix UI Switch Cards) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <EdxSwitchCard
+                  checked={addMultilingual}
+                  onCheckedChange={setAddMultilingual}
+                  title="پشتیبانی چندزبانه"
+                  description="انگلیسی یا آلمانی با چیدمان استاندارد LTR"
+                  priceTag="+۶.۵ تا ۱۰ میلیون"
+                />
+                <EdxSwitchCard
+                  checked={addAutomation}
+                  onCheckedChange={setAddAutomation}
+                  title="ربات تلگرام و اتوماسیون n8n"
+                  description="ارسال خودکار فرم‌ها و پیام‌رسان به CRM"
+                  priceTag="+۸.۵ تا ۱۴ میلیون"
+                />
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-[#2D2824]/12 bg-white/95 backdrop-blur-md p-7 sm:p-8 shadow-md space-y-6">
-                <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#2D2824]/[0.08]">
+              <div className="overflow-hidden rounded-3xl border border-[#18212A]/12 bg-white shadow-[0_24px_60px_-24px_rgba(16,32,46,0.18)]">
+                {/* Dark Slate-Teal Header Bar (HeroUI / Mantine Ledger Look) */}
+                <div className="px-6 sm:px-8 py-5 bg-gradient-to-l from-[#12202B] via-[#152836] to-[#193242] text-white flex items-center justify-between gap-4 border-b border-[#2DD4BF]/25">
                   <div>
-                    <div className="text-xs text-[#766D64]">بازه هزینه تقریبی برای</div>
-                    <h3 className="text-lg font-extrabold text-[#2D2824] mt-0.5">
+                    <div className="text-[11px] font-bold text-[#5EEAD4]">
+                      بازه هزینه تقریبی برای
+                    </div>
+                    <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5">
                       {selectedQuick.title}
                     </h3>
                   </div>
-                  <span className="text-xs font-bold text-[#B57D00]">واحد: تومان</span>
+                  <span className="rounded-xl border border-[#2DD4BF]/35 bg-[#0F5E72]/45 px-3 py-1.5 text-xs font-extrabold text-[#5EEAD4] shrink-0">
+                    واحد: تومان
+                  </span>
                 </div>
 
-                <div className="space-y-2">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#2D2824] tabular-nums flex flex-wrap items-baseline gap-2">
-                    <NumberTicker value={totalMinToman} />
-                    <span className="text-base font-semibold text-[#766D64]">تا</span>
-                    <NumberTicker value={totalMaxToman} />
-                    <span className="text-sm font-bold text-[#B57D00]">تومان</span>
+                <div className="p-6 sm:p-8 space-y-6">
+                  <div className="space-y-2">
+                    <div className="text-2xl sm:text-3xl font-extrabold text-[#18212A] tabular-nums flex flex-wrap items-baseline gap-2">
+                      <NumberTicker value={totalMinToman} />
+                      <span className="text-base font-semibold text-[#64717D]">تا</span>
+                      <NumberTicker value={totalMaxToman} />
+                      <span className="text-sm font-bold text-[#0F5E72]">تومان</span>
+                    </div>
+                    <p className="text-xs leading-6 text-[#64717D]">{selectedQuick.note}</p>
                   </div>
-                  <p className="text-xs leading-6 text-[#766D64]">{selectedQuick.note}</p>
-                </div>
 
-                <div className="rounded-2xl bg-[#FAF8F4] border border-[#2D2824]/[0.08] p-4 text-xs leading-6 text-[#534B44]">
-                  عدد نهایی بر اساس تعداد صفحات اضافی، زبان‌های دیگر، پنل CMS/CRM، درگاه پرداخت و
-                  اتوماسیون در صفحه «هزینه تقریبی پروژه» محاسبه می‌شود. این عدد برآورد اولیه است و پس
-                  از بررسی انسانی نهایی می‌شود.
-                </div>
+                  {/* Base vs Addon Visual Ratio Bar */}
+                  <div className="space-y-2">
+                    <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#ECF1F5] border border-[#18212A]/[0.08]">
+                      <div
+                        className="h-full bg-[#0F5E72] transition-all duration-300"
+                        style={{
+                          width: `${Math.round((selectedQuick.minToman / Math.max(totalMinToman, 1)) * 100)}%`,
+                        }}
+                      />
+                      {addonMin > 0 && (
+                        <div
+                          className="h-full bg-[#F2B200] transition-all duration-300"
+                          style={{
+                            width: `${Math.round((addonMin / Math.max(totalMinToman, 1)) * 100)}%`,
+                          }}
+                        />
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#43505C] tabular-nums">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-[#0F5E72]" />
+                        <span>پایه پروژه: {selectedQuick.minToman.toLocaleString('fa-IR')} تومان</span>
+                      </span>
+                      {addonMin > 0 && (
+                        <span className="inline-flex items-center gap-1.5 text-[#A66E00]">
+                          <span className="h-2 w-2 rounded-full bg-[#F2B200]" />
+                          <span>ماژول‌های افزوده: +{addonMin.toLocaleString('fa-IR')} تومان</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <EdxPrimaryButton to={`/pricing?type=${selectedQuick.id}`} size="md" pill>
-                    <span>تنظیم جزئیات هزینه تقریبی</span>
-                    <ArrowLeft className="h-4 w-4" />
-                  </EdxPrimaryButton>
-                  <EdxTextLink to="/contact">
-                    <span>درخواست بررسی تخصصی</span>
-                  </EdxTextLink>
+                  <div className="rounded-2xl bg-[#F6F8FA] border border-[#18212A]/[0.08] p-4 text-xs leading-6 text-[#43505C]">
+                    مبلغ دقیق بر اساس تعداد صفحات، چندزبانه‌سازی، امکانات مدیریتی و اتصال‌های اختصاصی
+                    در صفحه برآورد هزینه محاسبه می‌شود. این عدد تخمین اولیه است و پس از جلسه مشاوره
+                    قطعی خواهد شد.
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <EdxPrimaryButton to={`/pricing?type=${selectedQuick.id}`} size="md" pill>
+                      <span>تنظیم جزئیات هزینه تقریبی</span>
+                      <ArrowLeft className="h-4 w-4" />
+                    </EdxPrimaryButton>
+                    <EdxTextLink to="/contact">
+                      <span>درخواست بررسی تخصصی</span>
+                    </EdxTextLink>
+                  </div>
                 </div>
               </div>
             </div>
@@ -983,7 +1011,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. 7-Step Interactive Animated Delivery Pipeline & 8 Principles */}
-      <section className="relative py-20 sm:py-24 bg-[#F3F7F4] border-b border-[#2D2824]/[0.08] overflow-hidden">
+      <section className="relative py-20 sm:py-24 bg-[#F2F7FA] border-b border-[#18212A]/[0.08] overflow-hidden">
         <SectionBackdrop
           src={EDX_ASSETS.heroBgStudio}
           tone="sage"
@@ -994,13 +1022,13 @@ export const HomePage: React.FC = () => {
           <ScrollReveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3">
-                <div className="text-xs font-bold text-[#B57D00]">
+                <div className="text-xs font-bold text-[#0F5E72]">
                   روند اجرا و تحویل مهندسی (گام ۱ تا ۷)
                 </div>
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#2D2824]">
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#18212A]">
                   از گفت‌وگوی اولیه تا استقرار و رشد چه می‌گذرد؟
                 </h2>
-                <p className="text-sm sm:text-base leading-8 text-[#534B44]">
+                <p className="text-sm sm:text-base leading-8 text-[#43505C]">
                   هیچ پروژه‌ای بدون نقشه روشن وارد کدنویسی نمی‌شود. تمام ۷ مرحله اجرا با خروجی
                   شفاف و تأیید شما پیش می‌رود؛ هر مرحله را لمس کنید تا خروجی و جریان آن را
                   ببینید.
@@ -1016,41 +1044,43 @@ export const HomePage: React.FC = () => {
           <InteractiveProcessShowcase />
 
           {/* Why EDX 8-item Matrix */}
-          <div className="pt-8 border-t border-[#2D2824]/[0.08]">
-            <h3 className="text-lg font-extrabold text-[#2D2824] mb-6">
+          <div className="pt-8 border-t border-[#18212A]/[0.08]">
+            <h3 className="text-lg font-extrabold text-[#18212A] mb-6">
               اصول کاری EDX در طراحی و توسعه پروژه‌ها
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {WHY_EDX_ITEMS.map((item, idx) => (
-                <div
+                <motion.div
                   key={idx}
-                  className="p-4 rounded-2xl border border-[#2D2824]/[0.09] bg-white/92 backdrop-blur-xs flex items-start gap-3 shadow-2xs"
+                  whileHover={{ y: -3 }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                  className="group relative overflow-hidden p-4 rounded-2xl border border-[#18212A]/[0.11] bg-white/95 hover:border-[#0F5E72]/45 hover:shadow-[0_14px_32px_-16px_rgba(15,94,114,0.18)] backdrop-blur-xs flex items-start gap-3 shadow-2xs transition-all"
                 >
-                  <span className="font-mono text-xs font-bold text-[#B57D00] pt-0.5 tabular-nums shrink-0">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#172530] text-[#5EEAD4] font-mono text-[11px] font-bold tabular-nums shrink-0 group-hover:bg-[#0F5E72] group-hover:text-white transition-colors">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-xs leading-6 text-[#534B44]">{item.fa}</span>
-                </div>
+                  <span className="text-xs leading-6 font-medium text-[#43505C]">{item.fa}</span>
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 7. Outcome-Driven Brand Promise Spotlight Bento Showcase */}
-      <section className="relative py-20 sm:py-24 bg-[#1D1712] text-[#FAF8F4] border-b border-[#2D2824]/20 overflow-hidden">
+      {/* 7. Outcome-Driven Brand Promise Spotlight Bento Showcase (Deep Slate-Teal Complementary Surface) */}
+      <section className="relative py-20 sm:py-24 bg-[#101A22] text-[#F6F8FA] border-b border-[#18212A]/25 overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src={EDX_ASSETS.heroColoredStudio}
             alt=""
-            className="h-full w-full object-cover opacity-[0.22] scale-[1.03]"
+            className="h-full w-full object-cover opacity-[0.20] scale-[1.03]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1410]/90 via-[#1D1712]/82 to-[#1A1410]/95" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0E1820]/92 via-[#111E28]/86 to-[#0E1820]/96" />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 65% 55% at 80% 15%, rgba(255, 196, 0, 0.14), transparent 72%), radial-gradient(ellipse 50% 50% at 15% 85%, rgba(255, 196, 0, 0.10), transparent 72%)',
+                'radial-gradient(ellipse 65% 55% at 80% 15%, rgba(15, 138, 168, 0.18), transparent 72%), radial-gradient(ellipse 50% 50% at 15% 85%, rgba(242, 178, 0, 0.09), transparent 72%)',
             }}
           />
         </div>
@@ -1061,7 +1091,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 8. Honesty Policy + Interactive FAQ Accordion with Light Texture Backdrop */}
-      <section className="relative py-20 sm:py-24 bg-white border-b border-[#2D2824]/[0.08] overflow-hidden">
+      <section className="relative py-20 sm:py-24 bg-white border-b border-[#18212A]/[0.08] overflow-hidden">
         <SectionBackdrop
           src={EDX_ASSETS.heroLightStudio}
           tone="white"
@@ -1071,24 +1101,29 @@ export const HomePage: React.FC = () => {
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
-              <div className="rounded-3xl border border-[#2D2824]/12 bg-[#F4EFE6]/92 backdrop-blur-xs p-6 sm:p-7 space-y-4">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-[#2D2824]/10 text-[#2D2824]">
-                  <ShieldCheck className="h-5 w-5 text-[#B57D00]" />
+              <div className="relative overflow-hidden rounded-3xl border border-[#0F5E72]/25 bg-[#12202B] text-[#F6F8FA] p-6 sm:p-7 space-y-4 shadow-[0_24px_60px_-28px_rgba(12,28,40,0.45)]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-8 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#2DD4BF] to-transparent"
+                />
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F5E72]/45 border border-[#2DD4BF]/40 text-[#5EEAD4]">
+                  <ShieldCheck className="h-5 w-5" />
                 </div>
-                <h2 className="text-xl font-extrabold text-[#2D2824]">
-                  تعهد صداقت و شفافیت در EDX
+                <h2 className="text-xl font-extrabold text-white">
+                  اصول حرفه‌ای و شفافیت در EDX
                 </h2>
-                <p className="text-xs sm:text-sm leading-7 text-[#534B44]">
-                  در وب‌سایت EDX هیچ‌گونه آمار ساختگی مشتریان، لوگوی برندهای متفرقه، ستاره رضایت جعلی
-                  یا وعده رتبه یک گوگل وجود ندارد. نمونه‌های نمایشی با برچسب Demo و محصولات در دست
-                  ساخت با برچسب «به‌زودی» مشخص شده‌اند.
+                <p className="text-xs sm:text-sm leading-7 text-[#CBD5E1]">
+                  در EDX کیفیت کار را با پروژه‌های واقعی اجراشده در ایران و اروپا، استاندارد کدنویسی ۰ تا ۱۰۰ و شفافیت قیمت نشان می‌دهیم؛ نه با اعداد اغراق‌آمیز. محصولات در دست انتشار تیم نیز به‌طور شفاف با نشان «به‌زودی» معرفی شده‌اند.
                 </p>
-                <div className="flex flex-wrap items-center gap-4 pt-2 text-xs">
-                  <EdxTextLink to="/about">
+                <div className="flex flex-wrap items-center gap-4 pt-2 text-xs border-t border-white/10">
+                  <Link
+                    to="/about"
+                    className="inline-flex items-center gap-1.5 font-bold text-[#5EEAD4] hover:text-white transition-colors"
+                  >
                     <span>آشنایی با روش کار ما</span>
                     <ArrowLeft className="h-4 w-4" />
-                  </EdxTextLink>
-                  <Link to="/terms" className="font-semibold text-[#766D64] hover:text-[#2D2824]">
+                  </Link>
+                  <Link to="/terms" className="font-semibold text-[#94A3B8] hover:text-white transition-colors">
                     شرایط و ضوابط سرویس‌ها
                   </Link>
                 </div>
@@ -1097,211 +1132,112 @@ export const HomePage: React.FC = () => {
 
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-bold text-[#B57D00]">پرسش‌های متداول</div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2D2824]">
+                <div className="text-xs font-bold text-[#0F5E72]">پرسش‌های متداول</div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18212A]">
                   پاسخ روشن به سؤالات پرتکرار قبل از شروع پروژه
                 </h2>
               </div>
 
-              <div className="divide-y divide-[#2D2824]/10 border-y border-[#2D2824]/10 bg-white/85 backdrop-blur-xs rounded-2xl px-4 sm:px-6">
-                {EDX_FAQS.slice(0, 8).map((item, idx) => {
-                  const isOpen = openFaq === idx;
-                  return (
-                    <div key={idx} className="py-4">
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="w-full flex items-center justify-between gap-4 text-start cursor-pointer py-1"
-                      >
-                        <span className="text-sm sm:text-[15px] font-bold text-[#2D2824]">
-                          {item.q.fa}
-                        </span>
-                        <ChevronDown
-                          className={`h-4 w-4 text-[#766D64] shrink-0 transition-transform duration-200 ${
-                            isOpen ? 'rotate-180 text-[#B57D00]' : ''
-                          }`}
-                        />
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="overflow-hidden"
-                          >
-                            <p className="pt-3 text-xs sm:text-sm leading-7 text-[#534B44]">
-                              {item.a.fa}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
+              <EdxAccordion
+                defaultValue="faq-0"
+                items={EDX_FAQS.slice(0, 8).map((item, idx) => ({
+                  id: `faq-${idx}`,
+                  question: item.q.fa,
+                  answer: item.a.fa,
+                }))}
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 9. Final High-Conversion Consultation CTA Band */}
-      <section className="relative py-20 sm:py-24 bg-[#FDF8EC] overflow-hidden">
+      {/* 9. Final High-Conversion Consultation CTA Band (Single-Elevation Split Architecture) */}
+      <section className="relative py-20 sm:py-24 bg-[#EFF5F8] overflow-hidden">
         <SectionBackdrop
           src={EDX_ASSETS.heroBgStudio}
-          tone="amber"
-          imageOpacityClass="opacity-[0.22]"
+          tone="sky"
+          imageOpacityClass="opacity-[0.20]"
         />
 
-        <div className="relative z-10 mx-auto max-w-[1060px] px-5 sm:px-8">
-          <div className="rounded-3xl border border-[#B57D00]/25 bg-white/94 backdrop-blur-md p-8 sm:p-12 shadow-md text-center space-y-6">
-            <div className="inline-block rounded-2xl border border-[#B57D00]/25 bg-[#FDF8EC] px-6 py-4 space-y-1.5">
-              <div className="text-sm sm:text-lg font-extrabold text-[#2D2824]">
-                اگر آماده‌اید ایده یا کسب‌وکار خود را به‌درستی به سطح آنلاین ببرید،
+        <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-8">
+          <div className="relative overflow-hidden rounded-3xl border border-[#18212A]/12 bg-white shadow-[0_24px_60px_-24px_rgba(15,35,50,0.16)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 top-0 h-[2.5px] rounded-full bg-gradient-to-l from-transparent via-[#0F5E72] via-50% to-[#F2B200] z-20"
+            />
+            <div className="lg:col-span-7 p-8 sm:p-11 flex flex-col justify-center space-y-4">
+              <div className="text-xs font-extrabold text-[#0F5E72]">
+                شروع همکاری شفاف با استودیو EDX
               </div>
-              <h2 className="text-xl sm:text-3xl font-extrabold text-[#B57D00]">
-                قدم نخست را با یک برآورد روشن و بی‌حاشیه بردارید...
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18212A] leading-snug">
+                برای راه‌اندازی یا بازطراحی حرفه‌ای وب‌سایت خود آماده‌اید؟
               </h2>
+              <p className="text-sm sm:text-[15px] leading-7 text-[#43505C] max-w-xl">
+                در یک گفت‌وگوی صریح بررسی می‌کنیم چه ساختاری بیشترین بازدهی را برای کسب‌وکار شما دارد
+                و چطور از هزینه‌های غیرضروری جلوگیری کنیم. همین حالا برآورد اولیه را ببینید یا فرم
+                مشاوره را ثبت کنید.
+              </p>
             </div>
 
-            <p className="text-sm sm:text-base leading-8 text-[#534B44] max-w-xl mx-auto">
-              در یک گفت‌وگوی شفاف بررسی می‌کنیم چه ماژولی واقعاً برایتان سودآور است و کدام بخش‌ها
-              ضرورتی ندارد. همین حالا هزینه تقریبی را بسنجید یا فرم مشاوره را ثبت کنید.
-            </p>
-
-            {/* Primary Consultation & Estimator Actions */}
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 pt-2">
-              <EdxPrimaryButton to="/contact" size="lg" pill className="w-full sm:w-auto">
-                <span>درخواست مشاوره رایگان</span>
-                <RiArrowLeftLine className="h-4 w-4 text-[#2D2824]" />
-              </EdxPrimaryButton>
-              <EdxGlassButton to="/pricing" size="lg" pill className="w-full sm:w-auto">
-                <RiCalculatorLine className="h-4 w-4 text-[#B57D00]" />
-                <span>محاسبه هزینه تقریبی پروژه</span>
-              </EdxGlassButton>
+            <div className="lg:col-span-5 bg-[#12202B] text-white p-8 sm:p-11 flex flex-col justify-center gap-4 border-t lg:border-t-0 lg:border-s border-white/10">
+              <div className="space-y-1">
+                <div className="text-xs font-bold text-[#5EEAD4]">مسیر سریع تصمیم‌گیری</div>
+                <div className="text-sm font-semibold text-[#CBD5E1] leading-6">
+                  برآورد آنلاین حدود هزینه به تومان یا رزرو مستقیم جلسه مشاوره رایگان
+                </div>
+              </div>
+              <div className="flex flex-col gap-3 pt-1">
+                <EdxPrimaryButton to="/contact" size="lg" pill className="w-full">
+                  <span>درخواست مشاوره رایگان</span>
+                  <RiArrowLeftLine className="h-4 w-4 text-[#18212A]" />
+                </EdxPrimaryButton>
+                <EdxGlassButton to="/pricing" size="lg" pill className="w-full">
+                  <RiCalculatorLine className="h-4 w-4 text-[#0F5E72]" />
+                  <span>محاسبه هزینه تقریبی پروژه</span>
+                </EdxGlassButton>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Iranian Portfolio Demo Quick Inspection Modal */}
-      <AnimatePresence>
-        {selectedDemo && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedDemo(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D2824]/55 backdrop-blur-xs p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label={pickText(selectedDemo.title, 'fa')}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.97 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white border border-[#2D2824]/12 shadow-2xl max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-6 sm:p-8 space-y-6"
-            >
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#2D2824]/10">
-                <div>
-                  <div className="text-xs font-bold text-[#B57D00]">
-                    {pickText(selectedDemo.industry, 'fa')} · نمونه نمایشی (Demo)
-                  </div>
-                  <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#2D2824]">
-                    {pickText(selectedDemo.title, 'fa')}
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedDemo(null)}
-                  aria-label="بستن جزئیات"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2D2824]/14 text-[#2D2824] hover:bg-[#F4EFE6] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <img
-                src={selectedDemo.image}
-                alt={pickText(selectedDemo.title, 'fa')}
-                referrerPolicy="no-referrer"
-                className="aspect-[16/10] w-full rounded-2xl object-cover border border-[#2D2824]/10"
-              />
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 text-sm border-t border-[#2D2824]/10 pt-5">
-                <div>
-                  <h3 className="text-xs font-bold text-[#B57D00] mb-1.5">مسئله و نیاز کسب‌وکار</h3>
-                  <p className="leading-8 text-[#534B44]">{pickText(selectedDemo.challenge, 'fa')}</p>
-                </div>
-                <div>
-                  <h3 className="text-xs font-bold text-[#B57D00] mb-1.5">راهکار مهندسی EDX</h3>
-                  <p className="leading-8 text-[#534B44]">{pickText(selectedDemo.solution, 'fa')}</p>
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#2D2824]/10 pt-5">
-                <span className="text-xs font-semibold text-[#766D64]">
-                  ساختار نمایشی اختصاصی متناسب با نیاز کسب‌وکار
-                </span>
-                <div className="flex items-center gap-3">
-                  <EdxGlassButton to="/portfolio" size="sm" pill onClick={() => setSelectedDemo(null)}>
-                    <span>مشاهده گالری کامل</span>
-                  </EdxGlassButton>
-                  <EdxPrimaryButton to="/pricing" size="sm" pill onClick={() => setSelectedDemo(null)}>
-                    <span>برآورد پروژه مشابه</span>
-                  </EdxPrimaryButton>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Iranian Portfolio Demo Quick Inspection Modal (Radix Dialog) */}
+      <DemoInspectionDialog
+        demo={selectedDemo}
+        onClose={() => setSelectedDemo(null)}
+        galleryHref="/portfolio"
+        galleryLabel="مشاهده گالری کامل"
+      />
 
-      {/* Brand Video Modal */}
-      <AnimatePresence>
-        {videoModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setVideoModalOpen(false)}
-            className="fixed inset-0 z-50 bg-[#2D2824]/60 backdrop-blur-xs flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label="معرفی ویدئویی EDX"
-          >
-            <motion.div
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl rounded-3xl bg-white border border-[#2D2824]/15 p-4 sm:p-5 shadow-2xl space-y-3"
+      {/* Brand Video Modal (Radix Dialog) */}
+      <EdxDialog
+        open={videoModalOpen}
+        onOpenChange={setVideoModalOpen}
+        title="معرفی رسمی استودیو EDX"
+      >
+        <div className="p-4 sm:p-5 space-y-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-sm font-bold text-[#18212A]">معرفی رسمی استودیو EDX</span>
+            <button
+              type="button"
+              onClick={() => setVideoModalOpen(false)}
+              aria-label="بستن ویدئو"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#18212A]/15 text-[#18212A] hover:bg-[#ECF1F5] cursor-pointer"
             >
-              <div className="flex items-center justify-between px-1">
-                <span className="text-sm font-bold text-[#2D2824]">معرفی رسمی استودیو EDX</span>
-                <button
-                  type="button"
-                  onClick={() => setVideoModalOpen(false)}
-                  aria-label="بستن ویدئو"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2D2824]/15 text-[#2D2824] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <div className="aspect-video overflow-hidden rounded-2xl bg-[#2D2824]">
-                <video
-                  src={EDX_ASSETS.brandVideo}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="h-full w-full object-contain"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="aspect-video overflow-hidden rounded-2xl bg-[#111C24]">
+            <video
+              src={EDX_ASSETS.brandVideo}
+              controls
+              autoPlay
+              playsInline
+              className="h-full w-full object-contain"
+            />
+          </div>
+        </div>
+      </EdxDialog>
     </div>
   );
 };

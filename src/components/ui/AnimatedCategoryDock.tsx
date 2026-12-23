@@ -73,15 +73,15 @@ export function AnimatedCategoryDock<T extends string>({
       aria-label="فیلتر دسته‌بندی خدمات"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`relative w-full overflow-x-auto no-scrollbar rounded-2xl border border-[#2D2824]/12 bg-gradient-to-b from-[#FAF7F1] to-[#F3EDE2] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_12px_30px_-18px_rgba(45,40,36,0.22)] ${className}`}
+      className={`relative w-full overflow-x-auto no-scrollbar rounded-2xl border border-[#18212A]/12 bg-gradient-to-b from-[#F4F8FA] to-[#EBF1F5] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_12px_30px_-18px_rgba(24,33,42,0.18)] ${className}`}
     >
-      {/* Pointer-tracked gold spotlight aura across the dock */}
+      {/* Pointer-tracked mineral teal spotlight aura across the dock */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
         style={{
           opacity: spot.inside ? 1 : 0,
-          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, rgba(255, 196, 0, 0.22), transparent 72%)`,
+          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, rgba(15, 94, 114, 0.16), transparent 72%)`,
         }}
       />
 
@@ -101,10 +101,10 @@ export function AnimatedCategoryDock<T extends string>({
               onMouseEnter={() => setHoveredId(opt.id)}
               whileTap={{ scale: 0.975 }}
               transition={{ duration: 0.14 }}
-              className={`group relative flex-1 min-h-[54px] rounded-xl px-4 py-2.5 flex items-center justify-center gap-3 text-start cursor-pointer transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B57D00] ${
+              className={`group relative flex-1 min-h-[54px] rounded-xl px-4 py-2.5 flex items-center justify-center gap-3 text-start cursor-pointer transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5E72] ${
                 active
-                  ? 'text-[#FAF8F4]'
-                  : 'text-[#4A423B] hover:text-[#2D2824]'
+                  ? 'text-[#F8FAFC]'
+                  : 'text-[#43505C] hover:text-[#18212A]'
               }`}
             >
               {/* Gliding Magnetic Hover Highlight */}
@@ -112,20 +112,20 @@ export function AnimatedCategoryDock<T extends string>({
                 <motion.span
                   layoutId={`${layoutId}-hover`}
                   transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                  className="pointer-events-none absolute inset-0 rounded-xl bg-white/85 border border-[#B57D00]/22 shadow-2xs"
+                  className="pointer-events-none absolute inset-0 rounded-xl bg-white/90 border border-[#0F5E72]/25 shadow-2xs"
                 />
               )}
 
-              {/* Active Spring Capsule with Gold Top Accent Line */}
+              {/* Active Spring Capsule with Teal-to-Gold Top Accent Line */}
               {active && (
                 <motion.span
                   layoutId={layoutId}
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-b from-[#332C26] to-[#231D18] shadow-[0_10px_24px_-8px_rgba(35,29,24,0.55)] overflow-hidden"
+                  className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-b from-[#1A2A36] to-[#121D26] shadow-[0_10px_24px_-8px_rgba(18,29,38,0.5)] overflow-hidden"
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-4 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#FFC400] to-transparent"
+                    className="absolute inset-x-4 top-0 h-[2px] rounded-full bg-gradient-to-l from-[#2DD4BF] via-[#F2B200] to-transparent"
                   />
                 </motion.span>
               )}
@@ -142,8 +142,8 @@ export function AnimatedCategoryDock<T extends string>({
                 transition={{ duration: 0.18 }}
                 className={`relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-lg shrink-0 transition-colors duration-200 ${
                   active
-                    ? 'bg-gradient-to-br from-[#FFD633] to-[#F5A600] text-[#2D2824] shadow-xs'
-                    : 'bg-white/90 border border-[#2D2824]/10 text-[#B57D00] group-hover:border-[#B57D00]/35'
+                    ? 'bg-[#0F5E72] text-white shadow-xs'
+                    : 'bg-white border border-[#18212A]/10 text-[#0F5E72] group-hover:border-[#0F5E72]/40'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -156,7 +156,7 @@ export function AnimatedCategoryDock<T extends string>({
                   {typeof opt.count === 'number' && (
                     <span
                       className={`font-mono text-[11px] font-bold tabular-nums transition-colors ${
-                        active ? 'text-[#FFD633]' : 'text-[#8C6505]/80 group-hover:text-[#B57D00]'
+                        active ? 'text-[#5EEAD4]' : 'text-[#0F5E72]/80 group-hover:text-[#0F5E72]'
                       }`}
                     >
                       {opt.count.toLocaleString('fa-IR')}
@@ -166,7 +166,7 @@ export function AnimatedCategoryDock<T extends string>({
                 {opt.subtitle && (
                   <span
                     className={`text-[10.5px] mt-0.5 font-medium transition-colors ${
-                      active ? 'text-[#DFD5C5]' : 'text-[#766D64]'
+                      active ? 'text-[#CBD5E1]' : 'text-[#64717D]'
                     }`}
                   >
                     {opt.subtitle}

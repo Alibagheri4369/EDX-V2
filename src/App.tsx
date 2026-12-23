@@ -42,16 +42,16 @@ class ErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[#FAF8F4] text-[#2D2824] px-4 text-center">
+        <div className="min-h-screen flex items-center justify-center bg-[#F6F8FA] text-[#18212A] px-4 text-center">
           <div className="max-w-md space-y-4">
             <h1 className="text-2xl font-bold">خطایی در نمایش صفحه رخ داد</h1>
-            <p className="text-sm text-[#766D64] leading-7">
+            <p className="text-sm text-[#64717D] leading-7">
               در بارگذاری این بخش مشکلی پیش آمد. بارگذاری مجدد صفحه معمولاً مشکل را برطرف می‌کند.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-3 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] text-[#2D2824] text-sm font-extrabold cursor-pointer"
+              className="px-6 py-3 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] text-[#18212A] text-sm font-extrabold cursor-pointer"
             >
               بارگذاری مجدد صفحه
             </button>
@@ -73,7 +73,7 @@ function ScrollToTop() {
 
 function PageFallback() {
   return (
-    <div className="min-h-[65vh] flex items-center justify-center bg-[#FAF8F4] text-[#766D64] text-sm">
+    <div className="min-h-[65vh] flex items-center justify-center bg-[#F6F8FA] text-[#64717D] text-sm">
       در حال بارگذاری...
     </div>
   );
@@ -81,7 +81,7 @@ function PageFallback() {
 
 function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#2D2824]">
+    <div className="min-h-screen flex flex-col bg-[#F6F8FA] text-[#18212A]">
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />
@@ -93,23 +93,23 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
 function NotFoundPage() {
   return (
     <div className="min-h-[72vh] pt-32 pb-20 flex flex-col items-center justify-center text-center px-5 space-y-5">
-      <div className="font-latin-display text-6xl font-extrabold text-[#B57D00]" dir="ltr">
+      <div className="font-latin-display text-6xl font-extrabold text-[#0F5E72]" dir="ltr">
         404
       </div>
-      <h1 className="text-2xl sm:text-3xl font-bold text-[#2D2824]">صفحه مورد نظر پیدا نشد</h1>
-      <p className="text-sm text-[#766D64] max-w-md leading-8">
+      <h1 className="text-2xl sm:text-3xl font-bold text-[#18212A]">صفحه مورد نظر پیدا نشد</h1>
+      <p className="text-sm text-[#64717D] max-w-md leading-8">
         آدرسی که وارد کرده‌اید جابه‌جا شده یا در وب‌سایت EDX وجود ندارد. می‌توانید به صفحه اصلی برگردید یا خدمات ما را ببینید.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
         <Link
           to="/"
-          className="px-6 py-3 rounded-full bg-gradient-to-l from-[#FFD633] to-[#F5B000] hover:brightness-105 text-[#2D2824] text-sm font-extrabold transition-all shadow-xs"
+          className="px-6 py-3 rounded-full bg-gradient-to-l from-[#FFD43B] to-[#E6A200] hover:brightness-105 text-[#18212A] text-sm font-extrabold transition-all shadow-xs"
         >
           بازگشت به صفحه اصلی
         </Link>
         <Link
           to="/services"
-          className="px-6 py-3 rounded-full border border-[#2D2824]/15 bg-white text-[#2D2824] text-sm font-semibold hover:border-[#B57D00]/45 transition-colors"
+          className="px-6 py-3 rounded-full border border-[#18212A]/15 bg-white text-[#18212A] text-sm font-semibold hover:border-[#0F5E72]/45 transition-colors"
         >
           مشاهده خدمات
         </Link>

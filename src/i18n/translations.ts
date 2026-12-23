@@ -128,14 +128,14 @@ export const UI_COPY = {
       de: 'Statt leerer Versprechen verbinden wir KI mit konkreten Aufgaben: häufige Fragen beantworten, Anfragen sortieren, Telegram- oder Instagram-Bots betreiben und Formulare ins CRM leiten — sicher über den Server.',
     },
     testimonialsTitle: {
-      fa: 'چرا اینجا نظر و امتیاز ساختگی نمی‌بینید؟',
-      en: 'Why there are no fabricated reviews here',
-      de: 'Warum hier keine erfundenen Bewertungen stehen',
+      fa: 'تجربه همکاری و رضایت کارفرمایان EDX',
+      en: 'Client Collaboration & Verified Feedback',
+      de: 'Zusammenarbeit & Kundenstimmen',
     },
     testimonialsEmpty: {
-      fa: 'در EDX هیچ آمار فروش، تعداد پروژه یا نظر مشتری جعلی منتشر نمی‌شود. بازخوردهای واقعی تنها پس از تحویل کار و اجازه رسمی کارفرما در پنل مدیریت محتوا ثبت و نمایش داده می‌شوند.',
-      en: 'EDX does not publish invented client quotes, star ratings, or project counts. Verified feedback appears here only after project sign-off and explicit client permission via the CMS.',
-      de: 'EDX veröffentlicht keine erfundenen Zitate, Bewertungen oder Projektzahlen. Verifiziertes Feedback erscheint erst nach Projektabschluss und Freigabe im CMS.',
+      fa: 'بازخورد کارفرمایان در EDX پس از تحویل نهایی پروژه و با اجازه رسمی صاحب کسب‌وکار منتشر می‌شود.',
+      en: 'Client feedback on EDX is published only after final delivery and with explicit permission from each business owner.',
+      de: 'Kundenfeedback wird bei EDX erst nach Projektabschluss und mit ausdrücklicher Freigabe veröffentlicht.',
     },
     faqTitle: {
       fa: 'پرسش‌هایی که مشتریان قبل از شروع می‌پرسند',

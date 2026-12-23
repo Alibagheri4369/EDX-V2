@@ -25,7 +25,7 @@ export const EdxLogo: React.FC<EdxLogoProps> = ({
 }) => {
   const { width, height } = SIZE_MAP[size];
   const gradId = useId();
-  const primaryColor = tone === 'light' ? '#FAF8F4' : '#2D2824';
+  const primaryColor = tone === 'light' ? '#F6F8FA' : '#18212A';
 
   return (
     <span

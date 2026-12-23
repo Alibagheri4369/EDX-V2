@@ -185,14 +185,14 @@ export default function FinancePage() {
     <WorkspaceLayout title="مالی، فاکتورها و سودآوری" requireAdmin>
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs text-[#4B4B52]">
-            ثبت اسناد جدید و محاسبه شاخص‌های مالی صرفاً بر مبنای <strong className="text-[#9A7000]">تومان</strong> انجام می‌شود.
+          <div className="text-xs text-[#43505C]">
+            ثبت اسناد جدید و محاسبه شاخص‌های مالی صرفاً بر مبنای <strong className="text-[#0F5E72]">تومان</strong> انجام می‌شود.
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setShowAddInv((s) => !s)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 px-4 py-2 rounded-full bg-[#191919] text-white text-xs font-bold cursor-pointer hover:bg-[#2B2B30]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 px-4 py-2 rounded-full bg-[#18212A] text-white text-xs font-bold cursor-pointer hover:bg-[#0F5E72] transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>فاکتور جدید</span>
@@ -200,7 +200,7 @@ export default function FinancePage() {
             <button
               type="button"
               onClick={() => setShowAddExp((s) => !s)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 px-4 py-2 rounded-full border border-[#191919]/15 bg-white text-[#191919] text-xs font-semibold hover:border-[#191919] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 px-4 py-2 rounded-full border border-[#18212A]/15 bg-white text-[#18212A] text-xs font-semibold hover:border-[#0F5E72] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>هزینه جدید</span>
@@ -209,8 +209,8 @@ export default function FinancePage() {
         </div>
 
         {(metrics.legacyInvCount > 0 || metrics.legacyExpCount > 0) && (
-          <div className="p-4 rounded-2xl border border-[#C99400]/40 bg-[#FFC400]/[0.12] text-xs text-[#191919] flex items-start gap-2.5 leading-6">
-            <AlertCircle className="w-4 h-4 text-[#9A7000] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl border border-[#0F5E72]/30 bg-[#ECF5F8] text-xs text-[#18212A] flex items-start gap-2.5 leading-6">
+            <AlertCircle className="w-4 h-4 text-[#0F5E72] shrink-0 mt-0.5" />
             <span>
               {metrics.legacyInvCount + metrics.legacyExpCount} رکورد تاریخی با ارز غیرتومانی (USD/EUR) در دیتابیس وجود دارد. این اسناد بدون تبدیل خودکار و با برچسب واضح ارزی در جداول پایین نمایش داده می‌شوند و در جمع کل تومانی بالا لحاظ نشده‌اند.
             </span>
@@ -219,27 +219,27 @@ export default function FinancePage() {
 
         {/* Strict Toman KPIs */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl border border-[#191919]/10 bg-white">
-            <div className="text-xs text-[#6B6B73]">جمع فاکتورهای تومانی</div>
-            <div className="text-lg sm:text-xl font-bold tabular-nums mt-1 text-[#191919]">
+          <div className="p-5 rounded-2xl border border-[#18212A]/10 bg-white">
+            <div className="text-xs text-[#64717D]">جمع فاکتورهای تومانی</div>
+            <div className="text-lg sm:text-xl font-bold tabular-nums mt-1 text-[#18212A]">
               {formatToman(metrics.totalBilled)}
             </div>
           </div>
-          <div className="p-5 rounded-2xl border border-[#191919]/10 bg-white">
-            <div className="text-xs text-[#6B6B73]">وصول‌شده (تومان)</div>
+          <div className="p-5 rounded-2xl border border-[#18212A]/10 bg-white">
+            <div className="text-xs text-[#64717D]">وصول‌شده (تومان)</div>
             <div className="text-lg sm:text-xl font-bold tabular-nums mt-1 text-emerald-700">
               {formatToman(metrics.totalCollected)}
             </div>
           </div>
-          <div className="p-5 rounded-2xl border border-[#191919]/10 bg-white">
-            <div className="text-xs text-[#6B6B73]">هزینه‌های داخلی (تومان)</div>
-            <div className="text-lg sm:text-xl font-bold tabular-nums mt-1 text-[#191919]">
+          <div className="p-5 rounded-2xl border border-[#18212A]/10 bg-white">
+            <div className="text-xs text-[#64717D]">هزینه‌های داخلی (تومان)</div>
+            <div className="text-lg sm:text-xl font-bold tabular-nums mt-1 text-[#18212A]">
               {formatToman(metrics.totalExpenses)}
             </div>
           </div>
-          <div className="p-5 rounded-2xl border border-[#191919]/10 bg-white">
-            <div className="text-xs text-[#6B6B73]">سود ناخالص ({metrics.marginPercent}٪)</div>
-            <div className="text-lg sm:text-xl font-bold tabular-nums mt-1 text-[#9A7000]">
+          <div className="p-5 rounded-2xl border border-[#18212A]/10 bg-white">
+            <div className="text-xs text-[#64717D]">سود ناخالص ({metrics.marginPercent}٪)</div>
+            <div className="text-lg sm:text-xl font-bold tabular-nums mt-1 text-[#0F5E72]">
               {formatToman(metrics.grossProfit)}
             </div>
           </div>
@@ -305,7 +305,7 @@ export default function FinancePage() {
                           {formatCurrency(inv.paidAmount, inv.currency)} از{' '}
                           {formatCurrency(inv.amount, inv.currency)}
                         </td>
-                        <td className="py-3 px-4 font-medium text-[#9A7000]">
+                        <td className="py-3 px-4 font-medium text-[#0F5E72]">
                           {INV_STATUS_FA[inv.status] || inv.status}
                         </td>
                         <td className="py-3 px-4 text-end">
@@ -313,7 +313,7 @@ export default function FinancePage() {
                             <button
                               type="button"
                               onClick={() => void handleMarkPaid(inv)}
-                              className="text-[11px] font-semibold underline text-[#191919] hover:text-[#9A7000] cursor-pointer"
+                              className="text-[11px] font-semibold underline text-[#18212A] hover:text-[#0F5E72] cursor-pointer"
                             >
                               ثبت تسویه
                             </button>

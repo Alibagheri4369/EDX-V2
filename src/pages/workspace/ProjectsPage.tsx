@@ -241,7 +241,7 @@ export default function ProjectsPage() {
             <input dir="ltr" placeholder="UID مشتری (برای پورتال)" value={clientUid} onChange={(e) => setClientUid(e.target.value)} className={INPUT_CLASS} />
             <input required type="number" min={0} placeholder="بودجه به تومان" value={budget} onChange={(e) => setBudget(e.target.value)} className={INPUT_CLASS} />
             <input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} className={INPUT_CLASS} />
-            <div className="flex items-center px-2 text-xs text-[#9A7000] font-semibold">
+            <div className="flex items-center px-2 text-xs text-[#0F5E72] font-semibold">
               واحد بودجه: تومان
             </div>
             <button type="submit" className="min-h-[40px] px-6 py-2 rounded-full bg-[#191919] text-white text-xs font-bold cursor-pointer sm:w-fit hover:bg-[#2B2B30]">
@@ -302,7 +302,7 @@ export default function ProjectsPage() {
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-[#191919]/10 overflow-hidden">
                       <div
-                        className="h-full bg-[#C99400] transition-all"
+                        className="h-full bg-[#0F5E72] transition-all"
                         style={{ width: `${Math.min(100, Math.max(0, p.progress))}%` }}
                       />
                     </div>
