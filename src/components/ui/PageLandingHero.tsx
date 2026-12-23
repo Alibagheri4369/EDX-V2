@@ -123,11 +123,13 @@ export const PageLandingHero: React.FC<PageLandingHeroProps> = ({
             {highlights.map((item, idx) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-[#18212A]/10 bg-white/86 backdrop-blur-md px-5 py-4 shadow-2xs space-y-1"
+                className={`rounded-none ${
+                  idx === 0 ? 'rounded-se-[22px]' : idx === 2 ? 'rounded-es-[22px]' : ''
+                } border border-[#18212A]/12 border-t-2 border-t-[#0F5E72] bg-white/88 backdrop-blur-md px-5 py-4 shadow-2xs space-y-1`}
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#0F5E72] tabular-nums">
                   <span>{String(idx + 1).padStart(2, '0')}</span>
-                  <span className="h-px flex-1 bg-[#0F5E72]/18" aria-hidden="true" />
+                  <span className="h-px flex-1 bg-[#0F5E72]/22" aria-hidden="true" />
                 </div>
                 <div className="text-sm font-extrabold text-[#18212A]">{item.label}</div>
                 <p className="text-xs leading-6 text-[#43505C]">{item.desc}</p>

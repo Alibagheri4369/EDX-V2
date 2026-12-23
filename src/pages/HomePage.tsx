@@ -279,15 +279,23 @@ export const HomePage: React.FC = () => {
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             {/* Copy Column */}
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <h1 className="text-[1.75rem] sm:text-5xl lg:text-[3.05rem] font-extrabold leading-[1.32] sm:leading-[1.28] text-[#18212A]">
-                وب‌سایت، فروشگاه و سامانه‌هایی که از نخستین نگاه اعتماد می‌سازند
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
+              <h1 className="text-[1.7rem] sm:text-[2.45rem] lg:text-[2.85rem] font-extrabold leading-[1.34] sm:leading-[1.28] text-[#18212A]">
+                از ایده‌پردازی تا توسعه کسب‌وکار در دنیای دیجیتال...
               </h1>
 
-              <p className="text-sm sm:text-[17px] leading-7 sm:leading-8 text-[#43505C] max-w-xl">
-                در EDX به‌جای قالب‌های آماده و تکراری، وب‌سایتی سریع، خوش‌ساخت و دقیقاً هماهنگ با مدل
-                فروش کسب‌وکار شما طراحی می‌کنیم؛ از وب‌سایت شرکتی، فروشگاهی، پزشکی، املاک و وکالت تا
-                سئو، گوگل ادز، مدیریت مشتریان و اتوماسیون هوشمند.
+              <h2 className="text-base sm:text-xl font-extrabold text-[#0F5E72] leading-8">
+                EDX، همراه شما در مسیر ساخت و توسعه حضور آنلاین؛
+              </h2>
+
+              <p className="text-sm sm:text-[16.5px] leading-7 sm:leading-8 text-[#43505C] max-w-xl">
+                ما در EDX با ارائه خدمات طراحی و توسعه وب‌سایت، فروشگاه اینترنتی و سامانه‌های
+                اختصاصی، در کنار راهکارهای دیجیتال مارکتینگ و بهینه‌سازی، به کسب‌وکارها کمک می‌کنیم
+                حضوری حرفه‌ای‌تر و مؤثرتر در فضای آنلاین داشته باشند.
+              </p>
+
+              <p className="text-sm sm:text-[15.5px] font-extrabold leading-7 text-[#18212A] max-w-xl">
+                برای شروع مسیر دیجیتال کسب‌وکارتان، از مشاوره تخصصی تیم EDX استفاده کنید.
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
@@ -319,52 +327,58 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Interactive Iranian Showcase Visual Carrier */}
+            {/* Interactive Iranian Showcase Visual Carrier — Ref-3 Offset Architectural Frame */}
             <div className="lg:col-span-6 space-y-3">
-              <div className="rounded-3xl border border-[#18212A]/12 bg-white/92 backdrop-blur-xl p-2.5 sm:p-3 shadow-[0_26px_64px_-22px_rgba(15,35,50,0.16)]">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#ECF1F5]">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={currentHeroSlide.id}
-                      src={currentHeroSlide.image}
-                      alt={currentHeroSlide.caption}
-                      initial={{ opacity: 0.35, scale: 1.02 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0.35 }}
-                      transition={{ duration: 0.35 }}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
-                    />
-                  </AnimatePresence>
-                </div>
-
-                {/* Slide caption + crisp mineral slate selector strip */}
-                <div className="mt-2.5 px-1.5 sm:px-2 pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div className="text-xs text-[#43505C] font-medium line-clamp-1">
-                    {currentHeroSlide.caption}
+              <div className="relative pt-3 ps-3 sm:pt-4 sm:ps-4">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 start-0 h-[calc(100%-16px)] w-[calc(100%-16px)] bg-gradient-to-br from-[#FFD43B] via-[#F2B200] to-[#0F5E72]/45 border border-[#18212A]/15"
+                />
+                <div className="relative rounded-none rounded-se-[44px] border border-[#18212A]/15 bg-white/96 backdrop-blur-xl p-2.5 sm:p-3 shadow-[0_26px_64px_-22px_rgba(15,35,50,0.20)]">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-none rounded-se-[36px] bg-[#ECF1F5]">
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={currentHeroSlide.id}
+                        src={currentHeroSlide.image}
+                        alt={currentHeroSlide.caption}
+                        initial={{ opacity: 0.35, scale: 1.02 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0.35 }}
+                        transition={{ duration: 0.35 }}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover"
+                      />
+                    </AnimatePresence>
                   </div>
-                  <div className="flex items-center flex-wrap gap-1.5 shrink-0">
-                    {HERO_SHOWCASE_SLIDES.map((s, idx) => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        onClick={() => setHeroSlideIdx(idx)}
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
-                          heroSlideIdx === idx
-                            ? 'bg-[#0F5E72] text-white'
-                            : 'bg-[#ECF1F5] text-[#43505C] hover:bg-[#DFE7EE]'
-                        }`}
-                      >
-                        {s.label}
-                      </button>
-                    ))}
+
+                  {/* Slide caption + crisp architectural selector strip */}
+                  <div className="mt-2.5 px-1.5 sm:px-2 pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div className="text-xs text-[#43505C] font-medium line-clamp-1">
+                      {currentHeroSlide.caption}
+                    </div>
+                    <div className="flex items-center flex-wrap gap-1.5 shrink-0">
+                      {HERO_SHOWCASE_SLIDES.map((s, idx) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setHeroSlideIdx(idx)}
+                          className={`px-2.5 py-1 rounded-none text-[11px] font-bold transition-colors cursor-pointer ${
+                            heroSlideIdx === idx
+                              ? 'bg-[#0F5E72] text-white'
+                              : 'bg-[#ECF1F5] text-[#43505C] hover:bg-[#FFF8DC] hover:text-[#18212A]'
+                          }`}
+                        >
+                          {s.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Honest 4-column Architectural Commitment Strip (Park UI / HeroUI card rhythm) */}
+          {/* Honest 4-column Architectural Commitment Strip */}
           <div className="mt-10 sm:mt-14 pt-7 sm:pt-8 border-t border-[#18212A]/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {[
               {
@@ -392,14 +406,12 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={item.title}
-                  className="group relative overflow-hidden rounded-2xl border border-[#18212A]/10 bg-white/90 hover:border-[#0F5E72]/45 hover:shadow-[0_14px_30px_-18px_rgba(15,94,114,0.22)] backdrop-blur-md p-4 sm:p-5 space-y-2.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5"
+                  className={`group relative overflow-hidden rounded-none ${
+                    idx === 0 ? 'rounded-se-[26px]' : idx === 3 ? 'rounded-es-[26px]' : ''
+                  } border border-[#18212A]/12 border-t-2 border-t-[#18212A]/18 bg-white/92 hover:border-t-[#F2B200] hover:border-[#0F5E72]/45 hover:shadow-[0_14px_30px_-18px_rgba(15,94,114,0.22)] backdrop-blur-md p-4 sm:p-5 space-y-2.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-5 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#0F5E72] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
-                  />
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#ECF5F8] border border-[#0F5E72]/20 text-[#0F5E72] group-hover:bg-[#0F5E72] group-hover:text-white transition-colors">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-[#ECF5F8] border border-[#0F5E72]/20 text-[#0F5E72] group-hover:bg-[#0F5E72] group-hover:text-white transition-colors">
                       <CardIcon className="h-4 w-4" />
                     </span>
                     <span className="text-xs font-mono font-bold text-[#0F5E72] tabular-nums">
@@ -460,7 +472,7 @@ export const HomePage: React.FC = () => {
               </div>
             </ScrollReveal>
 
-            {/* Desktop & Tablet Services Showcase (Unchanged) */}
+            {/* Desktop & Tablet Services Showcase (Original Full 8-Column Expanding Accordion) */}
             <div className="hidden md:block">
               <IndustryAccordionDeck
                 items={SPECIALIZED_WEB_CARDS}
@@ -566,7 +578,7 @@ export const HomePage: React.FC = () => {
             </ScrollReveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {DIGITAL_MARKETING_DUAL.map((block) => {
+              {DIGITAL_MARKETING_DUAL.map((block, blockIdx) => {
                 const Icon = ICONS[block.iconName] || TrendingUp;
                 const isEmerald = block.accentTone === 'emerald';
                 const pricingType = PRICING_SERVICE_LINK[block.slug] || 'pt-seo';
@@ -575,6 +587,11 @@ export const HomePage: React.FC = () => {
                     key={block.slug}
                     backdropSrc={isEmerald ? EDX_ASSETS.growthSeo : EDX_ASSETS.mobilePwa}
                     tint={isEmerald ? 'emerald' : 'sky'}
+                    shapeClassName={
+                      blockIdx === 0
+                        ? 'rounded-none rounded-ss-[38px] rounded-ee-[38px]'
+                        : 'rounded-none rounded-se-[38px] rounded-es-[38px]'
+                    }
                     className="p-6 sm:p-8 flex flex-col justify-between gap-6"
                   >
                     <div className="space-y-6">
@@ -582,7 +599,7 @@ export const HomePage: React.FC = () => {
                       <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#0F5E72]/20">
                         <div className="flex items-center gap-3.5">
                           <span
-                            className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border ${
+                            className={`inline-flex h-12 w-12 items-center justify-center rounded-none border ${
                               isEmerald
                                 ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
                                 : 'bg-blue-50 border-blue-200 text-blue-700'
@@ -610,13 +627,13 @@ export const HomePage: React.FC = () => {
                         {block.features.map((feat, idx) => (
                           <div
                             key={feat.title}
-                            className={`rounded-2xl border border-[#18212A]/[0.08] bg-white/92 p-4 space-y-1.5 ${
+                            className={`rounded-none border border-[#18212A]/[0.09] bg-white/92 p-4 space-y-1.5 ${
                               idx === 4 ? 'sm:col-span-2' : ''
                             }`}
                           >
                             <div className="flex items-center gap-2 text-xs font-extrabold text-[#18212A]">
                               <span
-                                className={`h-2 w-2 rounded-full shrink-0 ${
+                                className={`h-1.5 w-1.5 shrink-0 ${
                                   isEmerald ? 'bg-emerald-600' : 'bg-[#0F5E72]'
                                 }`}
                               />
@@ -633,7 +650,7 @@ export const HomePage: React.FC = () => {
                       <div className="flex flex-wrap items-center gap-2.5">
                         <Link
                           to={`/services/${block.slug}`}
-                          className={`inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-2xl text-sm font-bold text-white transition-colors shadow-xs ${
+                          className={`inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-none text-sm font-bold text-white transition-colors shadow-xs ${
                             isEmerald
                               ? 'bg-emerald-700 hover:bg-emerald-800'
                               : 'bg-[#0F5E72] hover:bg-[#147E96]'
@@ -644,7 +661,7 @@ export const HomePage: React.FC = () => {
                         </Link>
                         <Link
                           to={`/pricing?type=${pricingType}`}
-                          className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl border border-[#18212A]/15 bg-white px-4 text-xs font-bold text-[#18212A] hover:border-[#0F5E72]/50 transition-colors"
+                          className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-none border border-[#18212A]/15 bg-white px-4 text-xs font-bold text-[#18212A] hover:border-[#F2B200] hover:bg-[#FFF9DB] transition-colors"
                         >
                           <Calculator className="h-4 w-4 text-[#0F5E72]" />
                           <span>هزینه تقریبی</span>
@@ -695,76 +712,99 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-                <div className="col-span-2 group overflow-hidden rounded-2xl border border-[#18212A]/12 bg-white shadow-[0_18px_45px_-24px_rgba(16,32,46,0.18)]">
-                  <div className="flex items-center justify-between px-4 py-2 bg-[#F2F6F9] border-b border-[#18212A]/[0.08]">
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span className="h-2 w-2 rounded-full bg-[#18212A]/20" />
-                      <span className="h-2 w-2 rounded-full bg-[#0F5E72]/70" />
-                      <span className="h-2 w-2 rounded-full bg-[#F2B200]/80" />
-                    </div>
-                    <span className="text-[11px] font-bold text-[#64717D]">
-                      تجربه خرید موبایل و دسکتاپ
-                    </span>
-                  </div>
-                  <div className="aspect-[16/10] overflow-hidden bg-[#141A20]">
+              {/* Ref-1 Inspired Mirrored 2x2 Complementary Leaf Collage */}
+              <div className="lg:col-span-6 p-4 sm:p-6 bg-[#13202A] border border-[#18212A]/15 shadow-[0_24px_54px_-24px_rgba(16,32,46,0.28)]">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  {/* Top-Right (RTL Start): Leaf A */}
+                  <div className="group relative aspect-[4/3] overflow-hidden rounded-none rounded-ss-[34px] rounded-ee-[34px] border border-white/15 bg-[#1B2B36]">
                     <img
                       src={EDX_ASSETS.irEcommerceWeb}
                       alt="فروشگاه اختصاصی BexStore طراحی‌شده از صفر توسط تیم EDX"
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                     />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D161D]/88 via-transparent to-transparent p-3">
+                      <span className="text-[11px] font-extrabold text-white">مارکت‌پلیس BexStore</span>
+                    </div>
                   </div>
-                </div>
-                <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#18212A]/12 bg-white shadow-sm">
-                  <img
-                    src={EDX_ASSETS.corporateWeb}
-                    alt="استودیو مهندسی طراحی وب EDX"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101C26]/85 via-[#101C26]/35 to-transparent p-3.5">
-                    <span className="text-[11px] font-extrabold text-white">مهندسی اختصاصی ۰ تا ۱۰۰</span>
+
+                  {/* Top-Left (RTL End): Mirrored Leaf B */}
+                  <div className="group relative aspect-[4/3] overflow-hidden rounded-none rounded-se-[34px] rounded-es-[34px] border border-white/15 bg-[#1B2B36]">
+                    <img
+                      src={EDX_ASSETS.corporateWeb}
+                      alt="استودیو مهندسی طراحی وب EDX"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D161D]/88 via-transparent to-transparent p-3">
+                      <span className="text-[11px] font-extrabold text-white">مهندسی اختصاصی ۰ تا ۱۰۰</span>
+                    </div>
                   </div>
-                </div>
-                <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#18212A]/12 bg-white shadow-sm">
-                  <img
-                    src={EDX_ASSETS.ecommerceUx}
-                    alt="فروشگاه پوشاک مینیمال شیکان در دسکتاپ"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101C26]/85 via-[#101C26]/35 to-transparent p-3.5">
-                    <span className="text-[11px] font-extrabold text-white">بوتیک مینیمال شیکان</span>
+
+                  {/* Center Editorial Divider Caption */}
+                  <div className="col-span-2 py-1.5 text-center text-[11.5px] font-extrabold text-[#FFD43B]">
+                    هم‌نشینی زیبایی بصری، سرعت موبایل و تجربه خرید بدون پیچیدگی
+                  </div>
+
+                  {/* Bottom-Right (RTL Start): Mirrored Leaf B */}
+                  <div className="group relative aspect-[4/3] overflow-hidden rounded-none rounded-se-[34px] rounded-es-[34px] border border-white/15 bg-[#1B2B36]">
+                    <img
+                      src={EDX_ASSETS.ecommerceUx}
+                      alt="فروشگاه پوشاک مینیمال شیکان در دسکتاپ"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D161D]/88 via-transparent to-transparent p-3">
+                      <span className="text-[11px] font-extrabold text-white">بوتیک مینیمال شیکان</span>
+                    </div>
+                  </div>
+
+                  {/* Bottom-Left (RTL End): Leaf A */}
+                  <div className="group relative aspect-[4/3] overflow-hidden rounded-none rounded-ss-[34px] rounded-ee-[34px] border border-white/15 bg-[#1B2B36]">
+                    <img
+                      src={EDX_ASSETS.heroEditorial}
+                      alt="طراحی معماری صفحات و رابط کاربری مدرن EDX"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D161D]/88 via-transparent to-transparent p-3">
+                      <span className="text-[11px] font-extrabold text-white">معماری UI/UX استاندارد</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </ScrollReveal>
 
-          {/* Spread B: Custom Systems, CRM & Safe AI Automation */}
+          {/* Spread B: Custom Systems, CRM & Safe AI Automation — Ref-3 Offset Sharp Architectural Frame */}
           <ScrollReveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              <div className="lg:col-span-6 order-2 lg:order-1 space-y-4">
-                <div className="group overflow-hidden rounded-2xl border border-[#18212A]/12 bg-white shadow-[0_18px_45px_-24px_rgba(16,32,46,0.18)]">
-                  <div className="flex items-center justify-between px-4 py-2 bg-[#14222C] text-[#CBD5E1] border-b border-white/10">
-                    <span className="text-[11px] font-bold text-[#5EEAD4]">
-                      میزکار CRM و قیف فروش
-                    </span>
-                    <span dir="ltr" className="font-mono text-[10px] text-white/70">
-                      RBAC · Leads · Invoices
-                    </span>
-                  </div>
-                  <div className="aspect-[16/10] overflow-hidden bg-[#121E28]">
-                    <img
-                      src={EDX_ASSETS.webappCrm}
-                      alt="داشبورد مدیریت مشتریان و قیف فروش CRM"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
+              <div className="lg:col-span-6 order-2 lg:order-1 space-y-5">
+                <div className="relative pt-3 pe-3">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 end-0 h-[calc(100%-12px)] w-[calc(100%-12px)] bg-[#0F5E72] border border-[#18212A]/10"
+                  />
+                  <div className="group relative overflow-hidden rounded-none rounded-ss-[34px] border border-[#18212A]/16 bg-white shadow-[0_18px_45px_-24px_rgba(16,32,46,0.22)]">
+                    <div className="flex items-center justify-between px-4 py-2 bg-[#14222C] text-[#CBD5E1] border-b border-white/10">
+                      <span className="text-[11px] font-bold text-[#5EEAD4]">
+                        میزکار CRM و قیف فروش
+                      </span>
+                      <span dir="ltr" className="font-mono text-[10px] text-white/70">
+                        RBAC · Leads · Invoices
+                      </span>
+                    </div>
+                    <div className="aspect-[16/10] overflow-hidden bg-[#121E28]">
+                      <img
+                        src={EDX_ASSETS.webappCrm}
+                        alt="داشبورد مدیریت مشتریان و قیف فروش CRM"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    </div>
                   </div>
                 </div>
-                <div className="group relative aspect-[16/9] overflow-hidden rounded-2xl border border-[#18212A]/12 bg-[#121E28] shadow-sm">
+                <div className="group relative aspect-[16/9] overflow-hidden edx-chamfer-corner border border-[#18212A]/14 bg-[#121E28] shadow-sm">
                   <img
                     src={EDX_ASSETS.aiWorkflow}
                     alt="معماری جریان خودکار و اتصال امن API و ربات‌ها"
@@ -877,7 +917,7 @@ export const HomePage: React.FC = () => {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                {QUICK_ESTIMATE_ITEMS.map((item) => {
+                {QUICK_ESTIMATE_ITEMS.map((item, qIdx) => {
                   const selected = item.id === activeQuickType;
                   return (
                     <button
@@ -885,20 +925,22 @@ export const HomePage: React.FC = () => {
                       type="button"
                       onClick={() => setActiveQuickType(item.id)}
                       aria-pressed={selected}
-                      className={`text-start p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
+                      className={`text-start p-4 rounded-none ${
+                        qIdx === 0 ? 'rounded-se-[18px]' : qIdx === 3 ? 'rounded-es-[18px]' : ''
+                      } border transition-all cursor-pointer flex items-start gap-3 ${
                         selected
                           ? 'bg-white border-[#0F5E72] shadow-[0_10px_26px_-14px_rgba(15,94,114,0.28)]'
-                          : 'bg-white/88 border-[#18212A]/12 hover:bg-white hover:border-[#0F5E72]/40'
+                          : 'bg-white/90 border-[#18212A]/12 hover:bg-white hover:border-[#F2B200]'
                       }`}
                     >
                       <span
-                        className={`mt-1 h-4 w-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        className={`mt-1 h-4 w-4 rounded-none border flex items-center justify-center shrink-0 transition-colors ${
                           selected
                             ? 'border-[#0F5E72] bg-[#0F5E72] text-white'
                             : 'border-[#18212A]/25 bg-white'
                         }`}
                       >
-                        {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                        {selected && <span className="h-1.5 w-1.5 bg-white" />}
                       </span>
                       <div className="min-w-0">
                         <div className="text-sm font-bold text-[#18212A]">{item.title}</div>
@@ -929,24 +971,44 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-[#18212A]/12 bg-white shadow-[0_24px_60px_-24px_rgba(16,32,46,0.18)]">
-                {/* Dark Slate-Teal Header Bar (HeroUI / Mantine Ledger Look) */}
-                <div className="px-6 sm:px-8 py-5 bg-gradient-to-l from-[#12202B] via-[#152836] to-[#193242] text-white flex items-center justify-between gap-4 border-b border-[#2DD4BF]/25">
-                  <div>
-                    <div className="text-[11px] font-bold text-[#5EEAD4]">
+              <div className="relative overflow-hidden rounded-none rounded-ss-[38px] border border-[#18212A]/14 bg-white shadow-[0_24px_60px_-24px_rgba(16,32,46,0.18)]">
+                {/* Dark Slate-Teal Header Bar with Studio Photography Backdrop */}
+                <div className="relative overflow-hidden px-6 sm:px-8 py-5 bg-[#0B151F] text-white flex items-center justify-between gap-4 border-b border-[#FDCF35]/45">
+                  <img
+                    src={EDX_ASSETS.heroPricingEdxConsultation}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0B151F]/92 via-[#10212E]/82 to-[#0F5E72]/74"
+                  />
+                  <div className="relative z-10">
+                    <div className="text-[11px] font-bold text-[#FDCF35]">
                       بازه هزینه تقریبی برای
                     </div>
                     <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5">
                       {selectedQuick.title}
                     </h3>
                   </div>
-                  <span className="rounded-xl border border-[#2DD4BF]/35 bg-[#0F5E72]/45 px-3 py-1.5 text-xs font-extrabold text-[#5EEAD4] shrink-0">
+                  <span className="relative z-10 rounded-none border border-[#FDCF35]/45 bg-[#0B151F]/75 backdrop-blur-xs px-3 py-1.5 text-xs font-extrabold text-[#FDCF35] shrink-0">
                     واحد: تومان
                   </span>
                 </div>
 
-                <div className="p-6 sm:p-8 space-y-6">
-                  <div className="space-y-2">
+                <div className="relative p-6 sm:p-8 space-y-6 overflow-hidden">
+                  <img
+                    src={EDX_ASSETS.edxOfficeWallHero}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.11]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/94 via-white/90 to-[#F6F8FA]/88"
+                  />
+                  <div className="relative z-10 space-y-2">
                     <div className="text-2xl sm:text-3xl font-extrabold text-[#18212A] tabular-nums flex flex-wrap items-baseline gap-2">
                       <NumberTicker value={totalMinToman} />
                       <span className="text-base font-semibold text-[#64717D]">تا</span>
@@ -957,8 +1019,8 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   {/* Base vs Addon Visual Ratio Bar */}
-                  <div className="space-y-2">
-                    <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#ECF1F5] border border-[#18212A]/[0.08]">
+                  <div className="relative z-10 space-y-2">
+                    <div className="flex h-2 w-full overflow-hidden bg-[#ECF1F5] border border-[#18212A]/[0.08]">
                       <div
                         className="h-full bg-[#0F5E72] transition-all duration-300"
                         style={{
@@ -967,7 +1029,7 @@ export const HomePage: React.FC = () => {
                       />
                       {addonMin > 0 && (
                         <div
-                          className="h-full bg-[#F2B200] transition-all duration-300"
+                          className="h-full bg-[#FDCF35] transition-all duration-300"
                           style={{
                             width: `${Math.round((addonMin / Math.max(totalMinToman, 1)) * 100)}%`,
                           }}
@@ -976,25 +1038,25 @@ export const HomePage: React.FC = () => {
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#43505C] tabular-nums">
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#0F5E72]" />
+                        <span className="h-2 w-2 bg-[#0F5E72]" />
                         <span>پایه پروژه: {selectedQuick.minToman.toLocaleString('fa-IR')} تومان</span>
                       </span>
                       {addonMin > 0 && (
                         <span className="inline-flex items-center gap-1.5 text-[#A66E00]">
-                          <span className="h-2 w-2 rounded-full bg-[#F2B200]" />
+                          <span className="h-2 w-2 bg-[#FDCF35]" />
                           <span>ماژول‌های افزوده: +{addonMin.toLocaleString('fa-IR')} تومان</span>
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="rounded-2xl bg-[#F6F8FA] border border-[#18212A]/[0.08] p-4 text-xs leading-6 text-[#43505C]">
+                  <div className="relative z-10 rounded-none bg-[#F6F8FA]/95 border border-[#18212A]/[0.09] p-4 text-xs leading-6 text-[#43505C]">
                     مبلغ دقیق بر اساس تعداد صفحات، چندزبانه‌سازی، امکانات مدیریتی و اتصال‌های اختصاصی
                     در صفحه برآورد هزینه محاسبه می‌شود. این عدد تخمین اولیه است و پس از جلسه مشاوره
                     قطعی خواهد شد.
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="relative z-10 flex flex-wrap items-center gap-3">
                     <EdxPrimaryButton to={`/pricing?type=${selectedQuick.id}`} size="md" pill>
                       <span>تنظیم جزئیات هزینه تقریبی</span>
                       <ArrowLeft className="h-4 w-4" />
@@ -1049,19 +1111,45 @@ export const HomePage: React.FC = () => {
               اصول کاری EDX در طراحی و توسعه پروژه‌ها
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {WHY_EDX_ITEMS.map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  whileHover={{ y: -3 }}
-                  transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                  className="group relative overflow-hidden p-4 rounded-2xl border border-[#18212A]/[0.11] bg-white/95 hover:border-[#0F5E72]/45 hover:shadow-[0_14px_32px_-16px_rgba(15,94,114,0.18)] backdrop-blur-xs flex items-start gap-3 shadow-2xs transition-all"
-                >
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#172530] text-[#5EEAD4] font-mono text-[11px] font-bold tabular-nums shrink-0 group-hover:bg-[#0F5E72] group-hover:text-white transition-colors">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-xs leading-6 font-medium text-[#43505C]">{item.fa}</span>
-                </motion.div>
-              ))}
+              {WHY_EDX_ITEMS.map((item, idx) => {
+                const bgPool = [
+                  EDX_ASSETS.edxOfficeWallHero,
+                  EDX_ASSETS.edxLoungeStudio,
+                  EDX_ASSETS.heroServicesEdxStudio,
+                  EDX_ASSETS.heroPortfolioEdxGallery,
+                  EDX_ASSETS.heroProductsEdxSystem,
+                  EDX_ASSETS.heroPricingEdxConsultation,
+                  EDX_ASSETS.heroAcademyEdxMentorship,
+                  EDX_ASSETS.edxBrandPostcard,
+                ];
+                const bgSrc = bgPool[idx % bgPool.length];
+                const cutShape = idx % 2 === 0 ? 'rounded-ss-[14px]' : 'rounded-ee-[14px]';
+                return (
+                  <motion.div
+                    key={idx}
+                    whileHover={{ y: -3 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                    className={`group relative overflow-hidden p-4 rounded-none ${cutShape} border border-[#18212A]/[0.14] border-t-2 border-t-[#0F5E72]/45 bg-white hover:border-t-[#FDCF35] hover:border-[#0F5E72]/60 hover:shadow-[0_14px_32px_-16px_rgba(15,94,114,0.22)] flex items-start gap-3 shadow-2xs transition-all`}
+                  >
+                    <img
+                      src={bgSrc}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.17] group-hover:opacity-[0.23] group-hover:scale-105 transition-all duration-500"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-l from-white/93 via-white/88 to-[#F4F8FA]/82"
+                    />
+                    <span className="relative z-10 inline-flex h-7 w-7 items-center justify-center rounded-none bg-[#12202B] text-[#FDCF35] font-mono text-[11px] font-bold tabular-nums shrink-0 group-hover:bg-[#FDCF35] group-hover:text-[#12202B] transition-colors">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="relative z-10 text-xs leading-6 font-semibold text-[#18212A]">
+                      {item.fa}
+                    </span>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -1101,12 +1189,12 @@ export const HomePage: React.FC = () => {
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
-              <div className="relative overflow-hidden rounded-3xl border border-[#0F5E72]/25 bg-[#12202B] text-[#F6F8FA] p-6 sm:p-7 space-y-4 shadow-[0_24px_60px_-28px_rgba(12,28,40,0.45)]">
+              <div className="relative overflow-hidden edx-chamfer-corner border border-[#0F5E72]/35 bg-[#12202B] text-[#F6F8FA] p-6 sm:p-7 space-y-4 shadow-[0_24px_60px_-28px_rgba(12,28,40,0.45)]">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-8 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#2DD4BF] to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-l from-[#FFD43B] via-[#2DD4BF] to-transparent"
                 />
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F5E72]/45 border border-[#2DD4BF]/40 text-[#5EEAD4]">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-none bg-[#0F5E72]/45 border border-[#2DD4BF]/40 text-[#5EEAD4]">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <h2 className="text-xl font-extrabold text-white">
@@ -1151,7 +1239,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 9. Final High-Conversion Consultation CTA Band (Single-Elevation Split Architecture) */}
+      {/* 9. Final High-Conversion Consultation CTA Band (Asymmetric Swept Architecture) */}
       <section className="relative py-20 sm:py-24 bg-[#EFF5F8] overflow-hidden">
         <SectionBackdrop
           src={EDX_ASSETS.heroBgStudio}
@@ -1160,33 +1248,53 @@ export const HomePage: React.FC = () => {
         />
 
         <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-[#18212A]/12 bg-white shadow-[0_24px_60px_-24px_rgba(15,35,50,0.16)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="relative overflow-hidden rounded-none rounded-se-[44px] rounded-es-[44px] border border-[#18212A]/14 bg-white shadow-[0_24px_60px_-24px_rgba(15,35,50,0.16)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-10 top-0 h-[2.5px] rounded-full bg-gradient-to-l from-transparent via-[#0F5E72] via-50% to-[#F2B200] z-20"
+              className="pointer-events-none absolute inset-x-10 top-0 h-[2.5px] bg-gradient-to-l from-transparent via-[#0F5E72] via-50% to-[#F2B200] z-20"
             />
-            <div className="lg:col-span-7 p-8 sm:p-11 flex flex-col justify-center space-y-4">
-              <div className="text-xs font-extrabold text-[#0F5E72]">
+            <div className="relative overflow-hidden lg:col-span-7 p-8 sm:p-11 flex flex-col justify-center space-y-4 bg-white">
+              <img
+                src={EDX_ASSETS.edxOfficeWallHero}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.20]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-l from-white/93 via-white/88 to-[#F4F8FA]/82"
+              />
+              <div className="relative z-10 text-xs font-extrabold text-[#0F5E72]">
                 شروع همکاری شفاف با استودیو EDX
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18212A] leading-snug">
+              <h2 className="relative z-10 text-2xl sm:text-3xl font-extrabold text-[#18212A] leading-snug">
                 برای راه‌اندازی یا بازطراحی حرفه‌ای وب‌سایت خود آماده‌اید؟
               </h2>
-              <p className="text-sm sm:text-[15px] leading-7 text-[#43505C] max-w-xl">
+              <p className="relative z-10 text-sm sm:text-[15px] leading-7 text-[#43505C] max-w-xl">
                 در یک گفت‌وگوی صریح بررسی می‌کنیم چه ساختاری بیشترین بازدهی را برای کسب‌وکار شما دارد
                 و چطور از هزینه‌های غیرضروری جلوگیری کنیم. همین حالا برآورد اولیه را ببینید یا فرم
                 مشاوره را ثبت کنید.
               </p>
             </div>
 
-            <div className="lg:col-span-5 bg-[#12202B] text-white p-8 sm:p-11 flex flex-col justify-center gap-4 border-t lg:border-t-0 lg:border-s border-white/10">
-              <div className="space-y-1">
-                <div className="text-xs font-bold text-[#5EEAD4]">مسیر سریع تصمیم‌گیری</div>
-                <div className="text-sm font-semibold text-[#CBD5E1] leading-6">
+            <div className="relative overflow-hidden lg:col-span-5 bg-[#0B151F] text-white p-8 sm:p-11 flex flex-col justify-center gap-4 border-t lg:border-t-0 lg:border-s border-[#FDCF35]/25">
+              <img
+                src={EDX_ASSETS.edxLoungeStudio}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45 scale-[1.03]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0B151F]/92 via-[#10212E]/84 to-[#0F5E72]/76"
+              />
+              <div className="relative z-10 space-y-1">
+                <div className="text-xs font-bold text-[#FDCF35]">مسیر سریع تصمیم‌گیری</div>
+                <div className="text-sm font-semibold text-[#E2E8F0] leading-6">
                   برآورد آنلاین حدود هزینه به تومان یا رزرو مستقیم جلسه مشاوره رایگان
                 </div>
               </div>
-              <div className="flex flex-col gap-3 pt-1">
+              <div className="relative z-10 flex flex-col gap-3 pt-1">
                 <EdxPrimaryButton to="/contact" size="lg" pill className="w-full">
                   <span>درخواست مشاوره رایگان</span>
                   <RiArrowLeftLine className="h-4 w-4 text-[#18212A]" />

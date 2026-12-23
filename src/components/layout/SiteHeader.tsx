@@ -87,7 +87,6 @@ export const SiteHeader: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
 
   const closeServicesTimerRef = useRef<number | null>(null);
-  const startHoverTimerRef = useRef<number | null>(null);
 
   const cancelServicesClose = () => {
     if (closeServicesTimerRef.current !== null) {
@@ -108,24 +107,7 @@ export const SiteHeader: React.FC = () => {
     }, 180);
   };
 
-  const cancelStartHover = () => {
-    if (startHoverTimerRef.current !== null) {
-      window.clearTimeout(startHoverTimerRef.current);
-      startHoverTimerRef.current = null;
-    }
-  };
-
-  const handleStartMouseEnter = () => {
-    cancelServicesClose();
-    setServicesOpen(false);
-    cancelStartHover();
-    startHoverTimerRef.current = window.setTimeout(() => {
-      setStartModalOpen(true);
-    }, 260);
-  };
-
   const handleStartClick = () => {
-    cancelStartHover();
     setServicesOpen(false);
     setStartModalOpen(true);
   };
@@ -146,7 +128,6 @@ export const SiteHeader: React.FC = () => {
   useEffect(() => {
     return () => {
       cancelServicesClose();
-      cancelStartHover();
     };
   }, []);
 
@@ -229,12 +210,12 @@ export const SiteHeader: React.FC = () => {
                         onFocus={() => {
                           if (isServices) openServices();
                         }}
-                        className={`group relative inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-2 text-[12.5px] xl:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                        className={`group relative inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-2 text-[12.5px] xl:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
                           active || (isServices && servicesOpen)
                             ? 'text-[#18212A] font-extrabold'
                             : isHeroTop
-                              ? 'text-[#18212A]/88 hover:text-[#0F5E72]'
-                              : 'text-[#43505C] hover:text-[#0F5E72]'
+                              ? 'text-[#18212A]/90 hover:text-[#FDCF35] hover:drop-shadow-[0_1px_1px_rgba(18,32,43,0.45)]'
+                              : 'text-[#43505C] hover:text-[#FDCF35] hover:drop-shadow-[0_1px_1px_rgba(18,32,43,0.45)]'
                         }`}
                       >
                         <span>{item.label}</span>
@@ -242,8 +223,8 @@ export const SiteHeader: React.FC = () => {
                           <RiArrowDownSLine
                             className={`h-4 w-4 transition-transform duration-200 ${
                               servicesOpen
-                                ? 'rotate-180 opacity-100 text-[#0F5E72]'
-                                : 'opacity-75'
+                                ? 'rotate-180 opacity-100 text-[#FDCF35]'
+                                : 'opacity-75 group-hover:text-[#FDCF35]'
                             }`}
                           />
                         )}
@@ -259,12 +240,12 @@ export const SiteHeader: React.FC = () => {
                             }}
                             style={{ originX: 0.5 }}
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-x-2.5 bottom-0.5 h-[2.5px] rounded-full bg-gradient-to-l from-[#FFD43B] via-[#F2B200] to-[#FFD43B] shadow-[0_2px_10px_rgba(242,178,0,0.45)]"
+                            className="pointer-events-none absolute inset-x-2.5 bottom-0.5 h-[2.5px] bg-[#FDCF35] shadow-[0_2px_10px_rgba(253,207,53,0.55)]"
                           />
                         ) : (
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-x-3 bottom-0.5 h-[1.5px] rounded-full bg-[#0F5E72]/55 scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100 transition-all duration-200 origin-center"
+                            className="pointer-events-none absolute inset-x-3 bottom-0.5 h-[2px] bg-[#FDCF35] scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100 transition-all duration-200 origin-center"
                           />
                         )}
                       </Link>
@@ -273,13 +254,21 @@ export const SiteHeader: React.FC = () => {
                 })}
               </nav>
 
-              {/* Zone 3 (Far Left / End in RTL): «شروع کنید» Interactive Trigger + Far-Left «ورود» */}
-              <div className="flex items-center gap-2 shrink-0">
-                <div
-                  className="hidden sm:inline-flex"
-                  onMouseEnter={handleStartMouseEnter}
-                  onMouseLeave={cancelStartHover}
+              {/* Zone 3 (Far Left / End in RTL): Compact Icon-Only Controls on Mobile + Full Buttons on sm+ */}
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                {/* Mobile Icon-Only «شروع کنید» */}
+                <button
+                  type="button"
+                  onClick={handleStartClick}
+                  aria-label="شروع کنید — ثبت‌نام و مشاوره"
+                  title="شروع کنید"
+                  className="sm:hidden inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-l from-[#FFD43B] via-[#F5B800] to-[#E6A200] text-[#18212A] border border-[#D49500]/45 shadow-2xs active:scale-95 transition-transform cursor-pointer shrink-0"
                 >
+                  <RiRocket2Line className="h-3.5 w-3.5 text-[#18212A]" />
+                </button>
+
+                {/* Desktop/Tablet Full «شروع کنید» */}
+                <div className="hidden sm:inline-flex">
                   <EdxPrimaryButton
                     type="button"
                     onClick={handleStartClick}
@@ -292,20 +281,21 @@ export const SiteHeader: React.FC = () => {
                   </EdxPrimaryButton>
                 </div>
 
-                {/* «ورود» anchored at the far left (end) of the header */}
+                {/* «ورود / ثبت‌نام» — Compact Icon-Only on Mobile, Labeled Pill on sm+ */}
                 <Link
                   to={portalPath}
-                  aria-label={portalLabel}
-                  title={portalLabel}
-                  onMouseEnter={cancelStartHover}
-                  className={`hidden sm:inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors shrink-0 whitespace-nowrap border ${
+                  aria-label={user ? portalLabel : 'ورود و ثبت‌نام'}
+                  title={user ? portalLabel : 'ورود و ثبت‌نام'}
+                  className={`inline-flex h-8 w-8 sm:h-10 sm:w-auto items-center justify-center sm:gap-1.5 rounded-full sm:px-3.5 text-xs font-semibold transition-colors shrink-0 whitespace-nowrap border ${
                     isHeroTop
-                      ? 'border-[#18212A]/16 bg-white/80 text-[#18212A] hover:bg-white hover:border-[#0F5E72]/55 backdrop-blur-md shadow-2xs'
-                      : 'border-[#18212A]/14 bg-white/90 text-[#18212A] hover:border-[#0F5E72]/45 hover:bg-white'
+                      ? 'border-[#18212A]/16 bg-white/85 text-[#18212A] hover:bg-[#12202B] hover:border-[#FDCF35] hover:text-[#FDCF35] backdrop-blur-md shadow-2xs'
+                      : 'border-[#18212A]/14 bg-white/95 text-[#18212A] hover:border-[#FDCF35] hover:bg-[#12202B] hover:text-[#FDCF35]'
                   }`}
                 >
-                  <RiUser3Line className="h-3.5 w-3.5 text-[#64717D]" />
-                  <span>{user ? (isAdmin ? 'پنل' : 'پورتال') : 'ورود'}</span>
+                  <RiUser3Line className="h-3.5 w-3.5 text-current shrink-0" />
+                  <span className="hidden sm:inline">
+                    {user ? (isAdmin ? 'پنل' : 'پورتال') : 'ورود'}
+                  </span>
                 </Link>
 
                 <button
@@ -313,13 +303,13 @@ export const SiteHeader: React.FC = () => {
                   onClick={() => setMobileOpen((v) => !v)}
                   aria-expanded={mobileOpen}
                   aria-label={mobileOpen ? 'بستن منو' : 'باز کردن منو'}
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-full border lg:hidden shrink-0 cursor-pointer transition-all ${
+                  className={`inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border lg:hidden shrink-0 cursor-pointer transition-all ${
                     isHeroTop
-                      ? 'border-[#18212A]/16 bg-white/80 text-[#18212A] backdrop-blur-md hover:bg-white shadow-2xs'
-                      : 'border-[#18212A]/14 bg-white text-[#18212A] hover:border-[#0F5E72]/45'
+                      ? 'border-[#18212A]/16 bg-white/85 text-[#18212A] backdrop-blur-md hover:bg-[#12202B] hover:border-[#FDCF35] hover:text-[#FDCF35] shadow-2xs'
+                      : 'border-[#18212A]/14 bg-white text-[#18212A] hover:border-[#FDCF35] hover:bg-[#12202B] hover:text-[#FDCF35]'
                   }`}
                 >
-                  {mobileOpen ? <RiCloseLine className="h-5 w-5" /> : <RiMenu4Line className="h-5 w-5" />}
+                  {mobileOpen ? <RiCloseLine className="h-4 w-4 sm:h-5 sm:w-5" /> : <RiMenu4Line className="h-4 w-4 sm:h-5 sm:w-5" />}
                 </button>
               </div>
             </div>
@@ -358,19 +348,19 @@ export const SiteHeader: React.FC = () => {
                               <Link
                                 to={`/services/${svc.slug}`}
                                 onClick={() => setServicesOpen(false)}
-                                className="group flex items-start justify-between gap-1.5 rounded-xl p-2 hover:bg-[#ECF3F6] transition-colors"
+                                className="group flex items-start justify-between gap-1.5 rounded-none rounded-ss-lg p-2 hover:bg-[#12202B] transition-colors"
                               >
                                 <div className="min-w-0 flex-1">
-                                  <div className="text-[12.5px] font-bold leading-5 text-[#18212A] group-hover:text-[#0F5E72] transition-colors">
+                                  <div className="text-[12.5px] font-bold leading-5 text-[#18212A] group-hover:text-[#FDCF35] transition-colors">
                                     {svc.title.fa}
                                   </div>
                                   {group.key !== 'web' && (
-                                    <p className="text-[11px] leading-4.5 text-[#64717D] line-clamp-1 mt-0.5">
+                                    <p className="text-[11px] leading-4.5 text-[#64717D] group-hover:text-[#CBD5E1] line-clamp-1 mt-0.5 transition-colors">
                                       {svc.shortDesc.fa}
                                     </p>
                                   )}
                                 </div>
-                                <RiArrowLeftUpLine className="h-3.5 w-3.5 text-[#0F5E72] opacity-0 group-hover:opacity-100 shrink-0 mt-1 transition-opacity" />
+                                <RiArrowLeftUpLine className="h-3.5 w-3.5 text-[#FDCF35] opacity-0 group-hover:opacity-100 shrink-0 mt-1 transition-opacity" />
                               </Link>
                             </li>
                           ))}
@@ -379,9 +369,9 @@ export const SiteHeader: React.FC = () => {
                     ))}
 
                     {/* Right-hand Preview & Cost Calculator Shortcut */}
-                    <div className="rounded-2xl border border-[#18212A]/10 bg-[#F4F8FA] p-4 flex flex-col justify-between gap-4 h-full">
+                    <div className="rounded-none rounded-es-2xl border border-[#18212A]/10 bg-[#F4F8FA] p-4 flex flex-col justify-between gap-4 h-full">
                       <div className="space-y-3">
-                        <div className="aspect-[4/3] overflow-hidden rounded-xl border border-[#18212A]/10 bg-white">
+                        <div className="aspect-[4/3] overflow-hidden rounded-none border border-[#18212A]/10 bg-white">
                           <img
                             src={EDX_ASSETS.heroServicesTopic}
                             alt="خدمات طراحی و مهندسی وب EDX"
@@ -415,23 +405,23 @@ export const SiteHeader: React.FC = () => {
                     <Link
                       to="/services"
                       onClick={() => setServicesOpen(false)}
-                      className="inline-flex items-center gap-2 text-xs font-bold text-[#0F5E72] hover:text-[#18212A] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-[#18212A] hover:text-[#FDCF35] hover:bg-[#12202B] px-2.5 py-1 rounded-none transition-colors"
                     >
                       <span>مشاهده فهرست کامل {EDX_SERVICES.length.toLocaleString('fa-IR')} خدمت تخصصی EDX</span>
                       <RiArrowLeftLine className="h-4 w-4" />
                     </Link>
-                    <div className="flex items-center gap-5 text-xs text-[#64717D]">
+                    <div className="flex items-center gap-3 text-xs text-[#64717D]">
                       <Link
                         to="/contact"
                         onClick={() => setServicesOpen(false)}
-                        className="hover:text-[#0F5E72] transition-colors"
+                        className="hover:text-[#FDCF35] hover:bg-[#12202B] px-2.5 py-1 rounded-none transition-colors"
                       >
                         درخواست مشاوره رایگان
                       </Link>
                       <Link
                         to="/portfolio"
                         onClick={() => setServicesOpen(false)}
-                        className="hover:text-[#0F5E72] transition-colors"
+                        className="hover:text-[#FDCF35] hover:bg-[#12202B] px-2.5 py-1 rounded-none transition-colors"
                       >
                         نمونه‌های نمایشی
                       </Link>

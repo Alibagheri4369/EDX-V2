@@ -33,7 +33,7 @@ export const AboutPage: React.FC = () => {
 
       <div id="about-studio-details" className="mx-auto max-w-[1320px] px-5 pt-16 pb-24 sm:px-8 lg:px-10 space-y-16 sm:space-y-20">
         {/* Section 1: Who is EDX — Story & Three Pillars */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 rounded-3xl border border-[#18212A]/12 bg-white overflow-hidden shadow-[0_24px_60px_-28px_rgba(16,32,46,0.18)]">
+        <section className="grid grid-cols-1 lg:grid-cols-12 rounded-none rounded-se-[44px] rounded-es-[26px] border border-[#18212A]/12 bg-white overflow-hidden shadow-[0_24px_60px_-28px_rgba(16,32,46,0.18)]">
           <div className="lg:col-span-7 relative aspect-[16/9] lg:aspect-auto min-h-[320px] overflow-hidden bg-[#121E28] group">
             <img
               src={EDX_ASSETS.corporateBrand}
@@ -52,7 +52,7 @@ export const AboutPage: React.FC = () => {
                   هر پروژه‌ای که به ما سپرده می‌شود از این سه فیلتر عبور می‌کند تا هم زیبا باشد، هم سریع کار کند و هم سال‌ها بدون دردسر قابل توسعه بماند.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#5EEAD4] bg-[#0F1B24]/75 border border-[#2DD4BF]/30 backdrop-blur-md px-3.5 py-1.5 rounded-full shrink-0">
+              <span className="text-xs font-bold text-[#5EEAD4] bg-[#0F1B24]/85 border border-[#2DD4BF]/35 backdrop-blur-md px-3.5 py-1.5 rounded-none shrink-0">
                 ایران و پروژه‌های بین‌المللی
               </span>
             </div>
@@ -94,7 +94,7 @@ export const AboutPage: React.FC = () => {
                   key={p.k}
                   whileHover={{ x: -3 }}
                   transition={{ duration: 0.18 }}
-                  className="rounded-2xl border border-[#18212A]/10 bg-white p-4 shadow-2xs hover:border-[#0F5E72]/45 transition-colors flex items-start justify-between gap-4"
+                  className="rounded-none border border-[#18212A]/10 border-t-2 border-t-[#0F5E72]/35 bg-white p-4 shadow-2xs hover:border-t-[#F2B200] hover:border-[#0F5E72]/45 transition-colors flex items-start justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="text-xs sm:text-[13px] font-extrabold text-[#18212A]">{p.title}</div>
@@ -123,7 +123,7 @@ export const AboutPage: React.FC = () => {
         <AboutCapabilitiesShowcase />
 
         {/* Section 3: Human Studio Ethos & Direct Invitation */}
-        <section className="relative overflow-hidden rounded-3xl border border-[#1E3342] bg-[#12202B] text-[#F6F8FA] p-8 sm:p-10 shadow-[0_24px_60px_-28px_rgba(10,22,32,0.55)]">
+        <section className="edx-chamfer-corner relative overflow-hidden rounded-none border border-[#1E3342] bg-[#12202B] text-[#F6F8FA] p-8 sm:p-10 shadow-[0_24px_60px_-28px_rgba(10,22,32,0.55)]">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             <img
               src={EDX_ASSETS.academyCloud}
@@ -136,12 +136,12 @@ export const AboutPage: React.FC = () => {
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#2DD4BF] to-transparent"
+            className="pointer-events-none absolute inset-x-10 top-0 h-[2px] bg-gradient-to-l from-transparent via-[#FFD43B] to-transparent"
           />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-start gap-4 max-w-2xl">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2DD4BF]/14 border border-[#2DD4BF]/35 text-[#5EEAD4] shrink-0">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-none bg-[#2DD4BF]/14 border border-[#2DD4BF]/35 text-[#5EEAD4] shrink-0">
                 <ShieldCheck className="h-6 w-6" />
               </span>
               <div className="space-y-1.5">

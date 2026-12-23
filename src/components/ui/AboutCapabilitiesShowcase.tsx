@@ -278,7 +278,7 @@ export const AboutCapabilitiesShowcase: React.FC = () => {
   return (
     <section className="space-y-12 sm:space-y-16">
       {/* Div 1 (Selected Focus Mode Root): Interactive Editorial Discipline Stage */}
-      <div className="rounded-[28px] border border-[#18212A]/10 bg-white p-5 sm:p-8 lg:p-10 shadow-[0_24px_70px_-34px_rgba(24,33,42,0.14)] space-y-8">
+      <div className="rounded-none rounded-ss-[40px] rounded-ee-[40px] border border-[#18212A]/10 bg-white p-5 sm:p-8 lg:p-10 shadow-[0_24px_70px_-34px_rgba(24,33,42,0.14)] space-y-8">
         {/* Top Row: Editorial Heading + Segmented Discipline Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#18212A]/[0.08] pb-7">
           <div className="space-y-2 max-w-xl">
@@ -294,7 +294,7 @@ export const AboutCapabilitiesShowcase: React.FC = () => {
           <div
             role="tablist"
             aria-label="حوزه‌های تخصصی استودیو EDX"
-            className="flex flex-wrap gap-1.5 rounded-2xl bg-[#ECF1F5] p-1.5 border border-[#18212A]/[0.07]"
+            className="flex flex-wrap gap-1.5 rounded-none bg-[#ECF1F5] p-1.5 border border-[#18212A]/[0.07]"
           >
             {DISCIPLINES.map((group) => {
               const isSelected = group.id === currentGroup.id;
@@ -305,7 +305,7 @@ export const AboutCapabilitiesShowcase: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleGroupSelect(group)}
-                  className={`relative px-3.5 py-2.5 text-xs font-extrabold rounded-xl transition-colors cursor-pointer ${
+                  className={`relative px-3.5 py-2.5 text-xs font-extrabold rounded-none transition-colors cursor-pointer ${
                     isSelected
                       ? 'text-[#0F5E72]'
                       : 'text-[#43505C] hover:text-[#18212A]'
@@ -315,7 +315,7 @@ export const AboutCapabilitiesShowcase: React.FC = () => {
                     <motion.span
                       layoutId="about-discipline-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-white shadow-[0_2px_10px_-2px_rgba(15,94,114,0.16)] border border-[#0F5E72]/35"
+                      className="absolute inset-0 rounded-none bg-white shadow-[0_2px_10px_-2px_rgba(15,94,114,0.16)] border border-[#0F5E72]/35 border-t-2 border-t-[#FFD43B]"
                     />
                   )}
                   <span className="relative z-10 whitespace-nowrap">
@@ -339,7 +339,7 @@ export const AboutCapabilitiesShowcase: React.FC = () => {
                   type="button"
                   onClick={() => setActiveItemId(item.id)}
                   onMouseEnter={() => setActiveItemId(item.id)}
-                  className={`group relative flex-1 rounded-2xl border p-5 text-start transition-all duration-200 cursor-pointer flex flex-col justify-center ${
+                  className={`group relative flex-1 rounded-none border p-5 text-start transition-all duration-200 cursor-pointer flex flex-col justify-center ${
                     isItemActive
                       ? 'border-[#0F5E72]/45 bg-[#F2F7FA] shadow-[0_12px_30px_-20px_rgba(15,94,114,0.35)]'
                       : 'border-[#18212A]/[0.08] bg-white hover:bg-[#F7FAFC] hover:border-[#0F5E72]/25'
@@ -385,7 +385,7 @@ export const AboutCapabilitiesShowcase: React.FC = () => {
           </div>
 
           {/* Left/End (7 cols): Photographic Architectural Preview Canvas */}
-          <div className="lg:col-span-7 relative min-h-[380px] sm:min-h-[440px] rounded-[24px] overflow-hidden bg-[#131D26] border border-[#18212A]/12">
+          <div className="lg:col-span-7 relative min-h-[380px] sm:min-h-[440px] rounded-none rounded-se-[36px] overflow-hidden bg-[#131D26] border border-[#18212A]/12">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentItem.id}
@@ -414,7 +414,7 @@ export const AboutCapabilitiesShowcase: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.24 }}
-                  className="rounded-2xl border border-white/75 bg-white/94 backdrop-blur-xl p-5 sm:p-6 shadow-[0_24px_60px_-18px_rgba(15,24,32,0.45)] flex flex-col sm:flex-row sm:items-end justify-between gap-5"
+                  className="rounded-none rounded-es-[24px] border border-white/75 bg-white/94 backdrop-blur-xl p-5 sm:p-6 shadow-[0_24px_60px_-18px_rgba(15,24,32,0.45)] flex flex-col sm:flex-row sm:items-end justify-between gap-5"
                 >
                   <div className="space-y-3 min-w-0">
                     <div className="text-[11px] font-extrabold text-[#0F5E72]">
@@ -472,7 +472,7 @@ export const AboutCapabilitiesShowcase: React.FC = () => {
             return (
               <div
                 key={item.title}
-                className={`${colSpan} rounded-2xl border border-[#18212A]/10 bg-white p-6 sm:p-7 flex flex-col justify-between gap-6 hover:border-[#0F5E72]/45 transition-colors`}
+                className={`${colSpan} rounded-none border border-[#18212A]/10 border-t-2 border-t-[#0F5E72]/30 bg-white p-6 sm:p-7 flex flex-col justify-between gap-6 hover:border-t-[#F2B200] hover:border-[#0F5E72]/45 transition-colors`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="text-base sm:text-lg font-black text-[#18212A] leading-snug">

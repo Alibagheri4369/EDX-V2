@@ -1989,6 +1989,7 @@ export interface PortfolioDemoItem {
   highlights?: string[];
   techStack: string[];
   image: string;
+  videoUrl?: string;
   gallery?: PortfolioGalleryView[];
   isDemo: boolean;
 }
@@ -2266,36 +2267,37 @@ export const DEMO_PORTFOLIO: PortfolioDemoItem[] = [
   {
     id: 'project-greece-beauty-salon',
     title: {
-      fa: 'وب‌سایت سالن زیبایی و مراقبت پوست (یونان 🇬🇷)',
-      en: 'Athens Luxury Beauty Salon & Skincare Platform (Greece)',
-      de: 'Luxus-Kosmetikstudio & Hautpflege-Plattform (Griechenland)',
+      fa: 'سالن زیبایی و اسپا JB LUXE | آتن (یونان 🇬🇷)',
+      en: 'JB LUXE Beauty Salon & Nail Spa — Athens, Greece',
+      de: 'JB LUXE Beauty Salon & Nail Spa — Athen, Griechenland',
     },
     category: 'medical',
-    industry: { fa: 'زیبایی، اسپا و کلینیک · یونان', en: 'Beauty & Skincare · Greece', de: 'Beauty & Pflege · Griechenland' },
-    originLabel: 'یونان 🇬🇷',
+    industry: { fa: 'زیبایی، ناخن و اسپا · آتن، یونان', en: 'Beauty & Nail Spa · Athens, Greece', de: 'Beauty & Spa · Athen' },
+    originLabel: 'آتن، یونان 🇬🇷',
     clientCredit: 'طراحی و پیاده‌سازی ۰ تا ۱۰۰ کدنویسی بدون وردپرس',
     summary: {
-      fa: 'طراحی و کدنویسی ۰ تا ۱۰۰ اختصاصی از طراحی رابط کاربری تا پیاده‌سازی فنی برای سالن زیبایی و کلینیک مراقبت‌های پوستی در کشور یونان؛ بدون استفاده از وردپرس و با ساختار اختصاصی معرفی سرویس‌ها و رزرو.',
-      en: '100% custom-coded luxury beauty and skincare salon website delivered for a Greek salon without WordPress, featuring calm Mediterranean editorial design.',
-      de: 'Von Grund auf ohne WordPress entwickelte Website für ein Beauty- und Hautpflege-Studio in Griechenland.',
+      fa: 'طراحی و کدنویسی ۰ تا ۱۰۰ اختصاصی وب‌سایت سالن زیبایی و اسپا JB LUXE در قلب آتن (میدان سینتاگما، یونان)؛ بدون استفاده از وردپرس، دوزبانه (انگلیسی و یونانی) با منوی شفاف خدمات و رزرو اختصاصی.',
+      en: '100% custom-coded luxury beauty salon and nail spa website for JB LUXE in Syntagma, Athens without WordPress, featuring EN/EL switching, treatment pricing, and private concierge booking.',
+      de: 'Von Grund auf ohne WordPress entwickelte zweisprachige Website (EN/EL) für JB LUXE Beauty Salon in Athen.',
     },
     challenge: {
-      fa: 'خلق فضایی لوکس، آرامش‌بخش و مدیترانه‌ای در محیط وب که حس کیفیت خدمات پوستی و زیبایی کلینیک را بدون استفاده از قالب‌های تکراری وردپرسی منتقل کند.',
-      en: 'Translating serene Mediterranean spa luxury into a blazing-fast custom codebase free from heavy WordPress templates.',
-      de: 'Vermittlung mediterraner Studio-Ästhetik in einer schnellen, wartungsarmen Eigenentwicklung.',
+      fa: 'خلق فضایی لوکس، آرامش‌بخش و مدیترانه‌ای در محیط وب که حس کیفیت خدمات تخصصی ناخن، مژه و مراقبت زیبایی کلینیک را بدون استفاده از قالب‌های تکراری وردپرسی منتقل کند.',
+      en: 'Translating serene architectural luxury in central Athens into a fast custom codebase free from bloated WordPress templates.',
+      de: 'Vermittlung hochwertiger Studio-Ästhetik in Athen ohne schwere WordPress-Templates.',
     },
     solution: {
-      fa: 'کدنویسی کاملاً اختصاصی از صفر، انتخاب پالت رنگی صدفی، زیتونی و طلایی شامپاینی، صفحات معرفی سرویس‌های تخصصی و ساختار آماده برای نمایش ویدیوهای معرفی کلینیک.',
-      en: 'Pure custom front-end engineering with Aegean alabaster, olive sage, and champagne gold accents plus curated service showcases.',
-      de: 'Reine Eigenentwicklung mit abgestimmter Farbwelt und strukturierten Leistungsseiten.',
+      fa: 'کدنویسی کاملاً اختصاصی از صفر با پالت صدفی، کرم مرمر و طلایی شامپاینی، منوی شفاف قیمت به یورو، گالری کارهای واقعی مشتریان، معرفی متخصصان و فرم رزرو اختصاصی.',
+      en: 'Zero-template bespoke front-end with alabaster, travertine, and champagne gold styling, transparent Euro treatment menu, client nail artistry gallery, and instant concierge booking.',
+      de: 'Maßgeschneiderte Eigenentwicklung mit transparenter Preisliste, Kunden-Portfolio und Buchungsformular.',
     },
     highlights: [
       'کدنویسی کامل ۰ تا ۱۰۰ از طراحی تا پیاده‌سازی بدون وردپرس',
-      'ساخته‌شده برای بازار زیبایی و کلینیک مراقبت پوست در کشور یونان',
-      'طراحی لوکس واکنش‌گرا در دسکتاپ و موبایل',
+      'دوزبانه انگلیسی و یونانی (EN / ΕΛ) ویژه بازار آتن و مشتریان بین‌المللی',
+      'منوی خدمات، گالری کارهای واقعی و رزرو اختصاصی با ویدیوی کامل نمایشی',
     ],
-    techStack: ['Zero-WordPress Code', 'Editorial UI/UX', 'Mobile Responsive'],
+    techStack: ['Zero-WordPress Code', 'Bilingual EN/EL', 'Concierge Booking'],
     image: EDX_ASSETS.greeceBeautySalon,
+    videoUrl: EDX_ASSETS.greeceBeautySalonVideo,
     isDemo: false,
   },
 ];

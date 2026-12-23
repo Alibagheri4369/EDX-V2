@@ -23,8 +23,9 @@ export const EDX_ASSETS = {
   autoPartsMobile: '/assets/aistudio/image_07b27fcd.png',
   autoPartsFull: '/assets/aistudio/image_4d0e1c30.png',
 
-  // Studio-Matched Freshly Generated Artwork (Pattern-Matched to Uploaded Mockups & EDX Office)
+  // Studio-Matched Freshly Generated Artwork & Real Project Video
   greeceBeautySalon: '/src/assets/images/portfolio_greece_beauty_salon_1798030267258.jpg',
+  greeceBeautySalonVideo: '/assets/aistudio/96474b6c-bc85-45f0-8e45-d0c62731cb4c_109b7744.mp4',
   heroServicesEdxStudio: '/src/assets/images/hero_services_edx_studio_1798030266595.jpg',
   heroPortfolioEdxGallery: '/src/assets/images/hero_portfolio_edx_gallery_1798030266774.jpg',
   heroProductsEdxSystem: '/src/assets/images/hero_products_edx_system_1798030266672.jpg',

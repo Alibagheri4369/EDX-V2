@@ -106,13 +106,21 @@ export const ServiceShowcaseBentoCard: React.FC<ServiceShowcaseBentoCardProps> =
   const surfaceSpotlight = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, ${theme.spotlightRgba}, transparent 72%)`;
   const borderSpotlight = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, ${theme.borderGlowRgba}, transparent 75%)`;
 
+  const shapeClass = isFeatured
+    ? 'rounded-none rounded-ss-[42px] rounded-ee-[42px]'
+    : index % 3 === 0
+      ? 'rounded-none rounded-se-[34px]'
+      : index % 3 === 1
+        ? 'rounded-none rounded-es-[34px]'
+        : 'rounded-none edx-chamfer-corner';
+
   return (
     <motion.div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-      className={`group relative overflow-hidden rounded-3xl border border-[#1E3342]/70 bg-[#111A22] text-[#F6F8FA] shadow-[0_22px_48px_-24px_rgba(10,20,30,0.55)] flex flex-col justify-between ${
+      className={`group relative overflow-hidden ${shapeClass} border border-[#1E3342]/75 bg-[#111A22] text-[#F6F8FA] shadow-[0_22px_48px_-24px_rgba(10,20,30,0.55)] flex flex-col justify-between ${
         isFeatured
           ? 'md:col-span-2 lg:col-span-2 min-h-[340px] sm:min-h-[364px]'
           : 'min-h-[322px] sm:min-h-[348px]'
@@ -152,7 +160,7 @@ export const ServiceShowcaseBentoCard: React.FC<ServiceShowcaseBentoCardProps> =
       {/* 3. Luminous Top Hairline Accent */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-8 top-0 h-[2px] rounded-full bg-gradient-to-l ${theme.topHairline} z-20 opacity-85 group-hover:opacity-100 transition-opacity`}
+        className={`pointer-events-none absolute inset-x-8 top-0 h-[2px] bg-gradient-to-l ${theme.topHairline} z-20 opacity-85 group-hover:opacity-100 transition-opacity`}
       />
 
       {/* 4. Interactive Pointer-Tracked Spotlight Aura & Border Glow */}
@@ -163,7 +171,7 @@ export const ServiceShowcaseBentoCard: React.FC<ServiceShowcaseBentoCardProps> =
       />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 rounded-3xl p-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] p-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{
           background: borderSpotlight,
           mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
@@ -177,7 +185,7 @@ export const ServiceShowcaseBentoCard: React.FC<ServiceShowcaseBentoCardProps> =
       <div className="relative z-30 flex items-center justify-between gap-3 p-5 sm:p-6">
         <div className="inline-flex items-center gap-2.5 min-w-0">
           <span
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border backdrop-blur-md shadow-sm shrink-0 transition-transform duration-300 group-hover:scale-105 ${theme.iconBoxClass}`}
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-none border backdrop-blur-md shadow-sm shrink-0 transition-transform duration-300 group-hover:scale-105 ${theme.iconBoxClass}`}
           >
             <Icon className="h-5 w-5" />
           </span>
@@ -187,7 +195,7 @@ export const ServiceShowcaseBentoCard: React.FC<ServiceShowcaseBentoCardProps> =
         </div>
 
         <span
-          className={`inline-flex h-8 min-w-[2.1rem] items-center justify-center rounded-lg border border-white/18 bg-black/45 backdrop-blur-md px-2 font-mono text-xs font-extrabold tabular-nums ${theme.accentTextClass}`}
+          className={`inline-flex h-8 min-w-[2.1rem] items-center justify-center rounded-none border border-white/22 bg-black/45 backdrop-blur-md px-2 font-mono text-xs font-extrabold tabular-nums ${theme.accentTextClass}`}
         >
           {String(index + 1).padStart(2, '0')}
         </span>
@@ -214,7 +222,7 @@ export const ServiceShowcaseBentoCard: React.FC<ServiceShowcaseBentoCardProps> =
               </p>
             </div>
 
-            <div className="md:col-span-5 aspect-[16/10] overflow-hidden rounded-2xl border border-white/20 bg-black/30 shadow-lg backdrop-blur-xs">
+            <div className="md:col-span-5 aspect-[16/10] overflow-hidden rounded-none border border-white/25 bg-black/30 shadow-lg backdrop-blur-xs">
               <img
                 src={service.image}
                 alt={service.title.fa}

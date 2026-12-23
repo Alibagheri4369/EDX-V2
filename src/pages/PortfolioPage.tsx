@@ -93,7 +93,7 @@ export const PortfolioPage: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={pickText(UI_COPY.common.search, 'fa')}
-              className="w-full min-h-[44px] rounded-full border border-[#18212A]/14 bg-white ps-10 pe-10 py-2 text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
+              className="w-full min-h-[44px] rounded-none border border-[#18212A]/16 bg-white ps-10 pe-10 py-2 text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
             />
             {query && (
               <button
@@ -110,19 +110,23 @@ export const PortfolioPage: React.FC = () => {
 
         {/* Alternating Case Spreads */}
         {items.length === 0 ? (
-          <div className="rounded-2xl border border-[#18212A]/10 bg-white p-12 text-center text-sm text-[#64717D]">
+          <div className="rounded-none border border-[#18212A]/10 bg-white p-12 text-center text-sm text-[#64717D]">
             پروژه‌ای با فیلتر انتخاب‌شده یافت نشد.
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-7">
             {items.map((item, idx) => (
               <div
                 key={item.id}
-                className="group relative overflow-hidden w-full text-start rounded-3xl border border-[#18212A]/12 bg-white p-5 sm:p-7 shadow-[0_18px_45px_-24px_rgba(15,35,50,0.12)] hover:border-[#0F5E72]/45 hover:shadow-[0_24px_56px_-22px_rgba(15,94,114,0.18)] transition-all grid grid-cols-1 lg:grid-cols-12 gap-7 items-center"
+                className={`group relative overflow-hidden w-full text-start border border-[#18212A]/12 bg-white p-5 sm:p-7 shadow-[0_18px_45px_-24px_rgba(15,35,50,0.12)] hover:border-[#0F5E72]/45 hover:shadow-[0_24px_56px_-22px_rgba(15,94,114,0.18)] transition-all grid grid-cols-1 lg:grid-cols-12 gap-7 items-center ${
+                  idx % 2 === 0
+                    ? 'rounded-none rounded-se-[40px]'
+                    : 'rounded-none rounded-es-[40px]'
+                }`}
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-10 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#0F5E72]/75 to-transparent opacity-50 group-hover:opacity-100 transition-opacity"
+                  className="pointer-events-none absolute inset-x-10 top-0 h-[2px] bg-gradient-to-l from-transparent via-[#0F5E72]/75 to-transparent opacity-50 group-hover:opacity-100 transition-opacity"
                 />
                 <div
                   onClick={() => setSelected(item)}
@@ -135,17 +139,36 @@ export const PortfolioPage: React.FC = () => {
                     }
                   }}
                   aria-label={`باز کردن گالری و جزئیات ${pickText(item.title, 'fa')}`}
-                  className={`lg:col-span-7 relative overflow-hidden rounded-2xl border border-[#18212A]/10 bg-[#121E28] aspect-[16/10] shadow-sm cursor-pointer ${
-                    idx % 2 === 1 ? 'lg:order-2' : ''
+                  className={`lg:col-span-7 relative overflow-hidden rounded-none border border-[#18212A]/12 bg-[#121E28] aspect-[16/10] cursor-pointer ${
+                    idx % 2 === 1
+                      ? 'lg:order-2 shadow-[-8px_8px_0_0_rgba(255,212,59,0.65)]'
+                      : 'shadow-[8px_8px_0_0_rgba(15,94,114,0.18)]'
                   }`}
                 >
-                  <img
-                    src={item.image}
-                    alt={pickText(item.title, 'fa')}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1820]/45 via-transparent to-transparent" />
+                  {item.videoUrl ? (
+                    <video
+                      src={item.videoUrl}
+                      poster={item.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      controls
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`ویدیوی معرفی ${pickText(item.title, 'fa')}`}
+                      className="h-full w-full object-cover bg-[#121E28]"
+                    />
+                  ) : (
+                    <>
+                      <img
+                        src={item.image}
+                        alt={pickText(item.title, 'fa')}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1820]/45 via-transparent to-transparent" />
+                    </>
+                  )}
                 </div>
 
                 <div className="lg:col-span-5 space-y-4">
@@ -155,13 +178,21 @@ export const PortfolioPage: React.FC = () => {
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>{pickText(item.industry, 'fa')}</span>
-                    {item.gallery && item.gallery.length > 1 && (
+                    {item.videoUrl ? (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#0F5E72] font-bold">
-                          {item.gallery.length} نمای دسکتاپ و موبایل
-                        </span>
+                        <span className="text-[#0F5E72] font-bold">ویدیوی معرفی زنده سایت</span>
                       </>
+                    ) : (
+                      item.gallery &&
+                      item.gallery.length > 1 && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-[#0F5E72] font-bold">
+                            {item.gallery.length} نمای دسکتاپ و موبایل
+                          </span>
+                        </>
+                      )
                     )}
                   </div>
 
@@ -186,7 +217,7 @@ export const PortfolioPage: React.FC = () => {
                       className="inline-flex items-center gap-2 text-xs font-extrabold text-[#0F5E72] hover:text-[#18212A] transition-colors cursor-pointer"
                     >
                       <span>بررسی گالری و جزئیات پروژه</span>
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#ECF5F8] text-[#0F5E72] group-hover:bg-[#0F5E72] group-hover:text-white transition-colors">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-[#ECF5F8] text-[#0F5E72] group-hover:bg-[#0F5E72] group-hover:text-white transition-colors">
                         <ArrowUpRight className="h-4 w-4 shrink-0" />
                       </span>
                     </button>

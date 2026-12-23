@@ -17,6 +17,7 @@ const TINT_GRADIENT: Record<TileTint, string> = {
 interface InteractiveSpotlightTileProps {
   children: React.ReactNode;
   className?: string;
+  shapeClassName?: string;
   backdropSrc?: string;
   accentColor?: string;
   tint?: TileTint;
@@ -25,11 +26,12 @@ interface InteractiveSpotlightTileProps {
 /**
  * Tactile 21st.dev / Magic UI inspired light studio card:
  * pointer-tracked mineral teal sheen, subtle contextual background image,
- * soft category color scrim, and crisp slate hairline border.
+ * soft category color scrim, and crisp slate hairline border with configurable architectural geometry.
  */
 export const InteractiveSpotlightTile: React.FC<InteractiveSpotlightTileProps> = ({
   children,
   className = '',
+  shapeClassName = 'rounded-none rounded-se-[34px]',
   backdropSrc,
   accentColor = 'rgba(15, 94, 114, 0.13)',
   tint = 'stone',
@@ -52,12 +54,12 @@ export const InteractiveSpotlightTile: React.FC<InteractiveSpotlightTileProps> =
       onMouseLeave={() => setHovered(false)}
       whileHover={{ y: -3 }}
       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-      className={`group relative overflow-hidden rounded-3xl border border-[#18212A]/[0.12] bg-white shadow-[0_14px_38px_-18px_rgba(24,33,42,0.12)] hover:border-[#0F5E72]/50 hover:shadow-[0_22px_50px_-20px_rgba(15,94,114,0.20)] transition-all duration-300 ${className}`}
+      className={`group relative overflow-hidden ${shapeClassName} border border-[#18212A]/[0.14] bg-white shadow-[0_14px_38px_-18px_rgba(24,33,42,0.12)] hover:border-[#0F5E72]/50 hover:shadow-[0_22px_50px_-20px_rgba(15,94,114,0.20)] transition-all duration-300 ${className}`}
     >
       {/* Top Luminous Teal-to-Gold Hairline Accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-8 top-0 z-20 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#0F5E72]/70 to-transparent opacity-55 group-hover:opacity-100 transition-opacity"
+        className="pointer-events-none absolute inset-x-8 top-0 z-20 h-[2px] bg-gradient-to-l from-transparent via-[#0F5E72]/75 to-transparent opacity-60 group-hover:opacity-100 transition-opacity"
       />
 
       {backdropSrc ? (
@@ -119,7 +121,7 @@ interface SegmentedTabsProps<T extends string> {
 }
 
 /**
- * Animated pill segmented tabs with Motion layoutId spring indicator.
+ * Crisp architectural segmented tabs with Motion layoutId spring indicator.
  */
 export function SegmentedTabs<T extends string>({
   options,
@@ -133,7 +135,7 @@ export function SegmentedTabs<T extends string>({
     <div
       dir={dir}
       role="tablist"
-      className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl sm:rounded-full border border-[#18212A]/[0.10] bg-[#ECF1F5]/95 p-1.5 ${className}`}
+      className={`inline-flex max-w-full flex-wrap items-center gap-1 rounded-none border border-[#18212A]/[0.14] bg-[#ECF1F5]/95 p-1.5 ${className}`}
     >
       {options.map((opt) => {
         const active = opt.id === value;
@@ -144,7 +146,7 @@ export function SegmentedTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(opt.id)}
-            className={`relative z-10 min-h-[38px] rounded-xl sm:rounded-full px-3.5 sm:px-4 py-1.5 text-[11.5px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+            className={`relative z-10 min-h-[38px] rounded-none px-3.5 sm:px-4 py-1.5 text-[11.5px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
               active ? 'text-[#F8FAFC]' : 'text-[#43505C] hover:text-[#0F5E72]'
             }`}
           >
@@ -152,7 +154,7 @@ export function SegmentedTabs<T extends string>({
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                className="absolute inset-0 -z-10 rounded-xl sm:rounded-full bg-[#0F5E72] shadow-xs"
+                className="absolute inset-0 -z-10 rounded-none bg-[#0F5E72] shadow-xs"
               />
             )}
             <span>{opt.label}</span>
@@ -184,7 +186,7 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
   return (
     <div className="space-y-4">
       {/* Desktop Interactive Expanding Accordion Strip (lg+) */}
-      <div className="hidden lg:flex min-h-[500px] items-stretch gap-2.5 select-none">
+      <div className="hidden lg:flex min-h-[500px] items-stretch gap-2 select-none">
         {items.map((card, idx) => {
           const isActive = idx === activeIndex;
           const Icon = icons[card.iconName] || fallbackIcon;
@@ -205,10 +207,10 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                   setActiveIndex(idx);
                 }
               }}
-              className={`relative overflow-hidden rounded-3xl border transition-shadow duration-300 cursor-pointer flex ${
+              className={`relative overflow-hidden border transition-shadow duration-300 cursor-pointer flex ${
                 isActive
-                  ? 'flex-[6.4] border-[#0F5E72]/45 bg-white shadow-[0_22px_50px_-22px_rgba(15,94,114,0.22)]'
-                  : 'flex-[1] min-w-[78px] xl:min-w-[90px] border-[#18212A]/12 bg-[#F2F6F9] hover:border-[#0F5E72]/45'
+                  ? 'flex-[6.4] rounded-none rounded-se-[38px] rounded-es-[24px] border-[#0F5E72]/50 bg-white shadow-[0_22px_50px_-22px_rgba(15,94,114,0.22)]'
+                  : 'flex-[1] min-w-[78px] xl:min-w-[90px] rounded-none border-[#18212A]/14 bg-[#F2F6F9] hover:border-[#0F5E72]/55'
               }`}
             >
               {/* Subtle Ambient Background Image on Collapsed & Active Blade */}
@@ -240,7 +242,7 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                   <div className="col-span-7 flex flex-col justify-between gap-3 py-1">
                     <div className="space-y-2.5">
                       <div className="flex items-center gap-3">
-                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0F5E72]/10 border border-[#0F5E72]/25 text-[#0F5E72] shrink-0">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-none rounded-ss-[14px] bg-[#0F5E72]/10 border border-[#0F5E72]/25 text-[#0F5E72] shrink-0">
                           <Icon className="h-5 w-5" />
                         </span>
                         <div className="min-w-0">
@@ -258,7 +260,7 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                       <ul className="space-y-1.5 pt-0.5 text-[12.5px] xl:text-[13px] text-[#43505C]">
                         {card.bullets.map((b) => (
                           <li key={b} className="flex items-start gap-2.5 leading-5.5">
-                            <span className="h-2 w-2 rounded-full bg-[#0F5E72] shrink-0 mt-1.5" />
+                            <span className="h-1.5 w-1.5 bg-[#0F5E72] shrink-0 mt-2" />
                             <span>{b}</span>
                           </li>
                         ))}
@@ -285,7 +287,7 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                     </div>
                   </div>
 
-                  <div className="col-span-5 h-full min-h-[340px] max-h-[430px] overflow-hidden rounded-2xl border border-[#18212A]/12 bg-[#ECF1F5] shadow-md">
+                  <div className="col-span-5 h-full min-h-[340px] max-h-[430px] overflow-hidden rounded-none rounded-es-[28px] border border-[#18212A]/14 bg-[#ECF1F5] shadow-md">
                     <img
                       src={card.image}
                       alt={card.title}
@@ -296,12 +298,12 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
                 </motion.div>
               ) : (
                 <div className="relative z-10 w-full h-full flex flex-col items-center justify-between py-5 px-2 text-center">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 text-[#0F5E72] border border-[#18212A]/10 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-none bg-white/95 text-[#0F5E72] border border-[#18212A]/12 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
                     <Icon className="h-4 w-4" />
                   </span>
 
                   <div className="w-full px-1 flex flex-col items-center gap-2">
-                    <span className="h-0.5 w-5 rounded-full bg-[#38BDF8]/80" aria-hidden="true" />
+                    <span className="h-0.5 w-5 bg-[#FFD43B]" aria-hidden="true" />
                     <div className="text-[11.5px] xl:text-[12px] font-extrabold text-white drop-shadow-[0_1px_5px_rgba(0,0,0,0.75)] leading-5 text-center">
                       {card.title}
                     </div>
@@ -327,10 +329,10 @@ export const IndustryAccordionDeck: React.FC<IndustryAccordionDeckProps> = ({
           return (
             <div
               key={card.slug}
-              className={`rounded-2xl border overflow-hidden transition-colors ${
+              className={`rounded-none border overflow-hidden transition-colors ${
                 isOpen
-                  ? 'border-[#0F5E72]/45 bg-white shadow-sm'
-                  : 'border-[#18212A]/10 bg-white/90'
+                  ? 'rounded-se-[22px] border-[#0F5E72]/50 bg-white shadow-sm'
+                  : 'border-[#18212A]/12 bg-white/90'
               }`}
             >
               <button

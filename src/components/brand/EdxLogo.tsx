@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 
 interface EdxLogoProps {
   className?: string;
@@ -15,8 +15,8 @@ const SIZE_MAP = {
 /**
  * Pure typographic/SVG wordmark for EDX:
  * - E crafted strictly from three stacked horizontal architectural bars
- * - D crafted in dark warm ink (#2D2824) or crisp cream (#FAF8F4) when placed over Hero image
- * - X rendered in bright luminous yellow (#FFE14D -> #FFC800 -> #F5A600)
+ * - D crafted in dark warm ink (#18212A) or crisp frost white (#F6F8FA)
+ * - X rendered in exact brand yellow #FDCF35
  */
 export const EdxLogo: React.FC<EdxLogoProps> = ({
   className = '',
@@ -24,7 +24,6 @@ export const EdxLogo: React.FC<EdxLogoProps> = ({
   tone = 'dark',
 }) => {
   const { width, height } = SIZE_MAP[size];
-  const gradId = useId();
   const primaryColor = tone === 'light' ? '#F6F8FA' : '#18212A';
 
   return (
@@ -42,28 +41,13 @@ export const EdxLogo: React.FC<EdxLogoProps> = ({
         aria-label="EDX"
         className="overflow-visible transition-colors duration-300"
       >
-        <defs>
-          <linearGradient
-            id={gradId}
-            x1="74"
-            y1="4"
-            x2="108"
-            y2="34"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0" stopColor="#FFE14D" />
-            <stop offset="0.52" stopColor="#FFC800" />
-            <stop offset="1" stopColor="#F5A600" />
-          </linearGradient>
-        </defs>
-
         {/* E: Strictly three horizontal stacked bars */}
         <rect
           x="2"
           y="5"
           width="27"
           height="6"
-          rx="2.2"
+          rx="1.6"
           fill={primaryColor}
           className="transition-colors duration-300"
         />
@@ -72,7 +56,7 @@ export const EdxLogo: React.FC<EdxLogoProps> = ({
           y="16"
           width="22"
           height="6"
-          rx="2.2"
+          rx="1.6"
           fill={primaryColor}
           className="transition-colors duration-300"
         />
@@ -81,7 +65,7 @@ export const EdxLogo: React.FC<EdxLogoProps> = ({
           y="27"
           width="27"
           height="6"
-          rx="2.2"
+          rx="1.6"
           fill={primaryColor}
           className="transition-colors duration-300"
         />
@@ -95,10 +79,10 @@ export const EdxLogo: React.FC<EdxLogoProps> = ({
           className="transition-colors duration-300"
         />
 
-        {/* X: Bright luminous yellow with crisp geometry */}
+        {/* X: Exact brand yellow #FDCF35 */}
         <path
           d="M74.2 5H82.2L90.2 15.6L98.2 5H106.2L94.3 19L106.8 33H98.7L90.2 22.3L81.7 33H73.6L86.1 19L74.2 5Z"
-          fill={`url(#${gradId})`}
+          fill="#FDCF35"
         />
       </svg>
     </span>

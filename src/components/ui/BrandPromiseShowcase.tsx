@@ -152,7 +152,7 @@ export const BrandPromiseShowcase: React.FC = () => {
       <div
         ref={stageRef}
         onMouseMove={handleMouseMove}
-        className="relative rounded-3xl border border-white/14 bg-[#142029]/90 backdrop-blur-xl p-4 sm:p-6 lg:p-8 shadow-[0_30px_80px_-25px_rgba(4,12,18,0.65)] overflow-hidden"
+        className="relative rounded-none rounded-ss-[44px] rounded-ee-[44px] border border-white/14 bg-[#142029]/90 backdrop-blur-xl p-4 sm:p-6 lg:p-8 shadow-[0_30px_80px_-25px_rgba(4,12,18,0.65)] overflow-hidden"
       >
         {/* Dynamic Mouse Spotlight Aura (Cool Teal Complementary Glow) */}
         <div
@@ -177,7 +177,7 @@ export const BrandPromiseShowcase: React.FC = () => {
                   whileTap={{ scale: 0.99 }}
                   onClick={() => setActiveId(pillar.id)}
                   aria-pressed={isSelected}
-                  className={`relative text-start rounded-2xl border p-4 transition-all cursor-pointer flex items-start gap-3.5 overflow-hidden ${
+                  className={`relative text-start rounded-none border p-4 transition-all cursor-pointer flex items-start gap-3.5 overflow-hidden ${
                     isSelected
                       ? 'border-[#2DD4BF]/55 bg-[#1B2C38]/95 shadow-[0_14px_34px_-14px_rgba(15,94,114,0.45)]'
                       : 'border-white/10 bg-white/[0.04] hover:border-[#5EEAD4]/30 hover:bg-white/[0.07]'
@@ -187,12 +187,12 @@ export const BrandPromiseShowcase: React.FC = () => {
                     <motion.span
                       layoutId="edx-promise-active-pill"
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="pointer-events-none absolute inset-y-2 start-0 w-1 rounded-full bg-gradient-to-b from-[#2DD4BF] to-[#F2B200]"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-l from-[#2DD4BF] to-[#F2B200]"
                     />
                   )}
 
                   <span
-                    className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border shrink-0 transition-all ${
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-none border shrink-0 transition-all ${
                       isSelected
                         ? 'bg-[#0F5E72] border-[#2DD4BF]/50 text-[#F6F8FA] shadow-sm'
                         : 'bg-white/10 border-white/12 text-[#5EEAD4]'
@@ -231,7 +231,7 @@ export const BrandPromiseShowcase: React.FC = () => {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full rounded-2xl border border-white/15 bg-[#0F1820]/95 overflow-hidden flex flex-col justify-between"
+                className="relative w-full rounded-none rounded-se-[36px] border border-white/15 bg-[#0F1820]/95 overflow-hidden flex flex-col justify-between"
               >
                 {/* Contextual Background Studio Photo + Pillar Glow */}
                 <div className="relative h-44 sm:h-52 overflow-hidden">
@@ -251,11 +251,11 @@ export const BrandPromiseShowcase: React.FC = () => {
                   />
 
                   <div className="absolute top-4 start-4 end-4 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/35 bg-[#0F1820]/82 backdrop-blur-md px-3.5 py-1.5 text-xs font-extrabold text-[#5EEAD4]">
+                    <span className="inline-flex items-center gap-2 rounded-none border border-[#5EEAD4]/35 bg-[#0F1820]/85 backdrop-blur-md px-3.5 py-1.5 text-xs font-extrabold text-[#5EEAD4]">
                       <ActiveIcon className="h-4 w-4" />
                       <span>{activePillar.title}</span>
                     </span>
-                    <span className="rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-[#F6F8FA]">
+                    <span className="text-[11px] font-bold text-[#CBD5E1]">
                       تضمین نتیجه EDX
                     </span>
                   </div>
@@ -279,7 +279,7 @@ export const BrandPromiseShowcase: React.FC = () => {
                         initial={{ opacity: 0, x: 12 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.08 + oIdx * 0.07 }}
-                        className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs text-[#E2E8F0]"
+                        className="flex items-start gap-2.5 rounded-none border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs text-[#E2E8F0]"
                       >
                         <RiCheckDoubleLine className="h-4 w-4 text-[#2DD4BF] shrink-0 mt-0.5" />
                         <span className="leading-6">{out}</span>
@@ -288,7 +288,7 @@ export const BrandPromiseShowcase: React.FC = () => {
                   </div>
 
                   {/* Editorial Quality Motto Quote */}
-                  <div className="rounded-2xl border border-[#F2B200]/30 bg-gradient-to-l from-[#F2B200]/12 via-[#0F5E72]/15 to-transparent px-4 py-3 text-xs sm:text-[13px] font-extrabold text-[#FFD43B]">
+                  <div className="edx-chamfer-corner border border-[#F2B200]/30 bg-gradient-to-l from-[#F2B200]/14 via-[#0F5E72]/16 to-transparent px-4 py-3 text-xs sm:text-[13px] font-extrabold text-[#FFD43B]">
                     {activePillar.motto}
                   </div>
                 </div>
@@ -297,19 +297,17 @@ export const BrandPromiseShowcase: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Interactive Quality Motto Ribbon */}
-        <div className="relative z-10 mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-center gap-2.5">
+        {/* Bottom Interactive Quality Motto Ribbon (Unboxed Typographic Architectural Bar) */}
+        <div className="relative z-10 mt-6 pt-5 border-t border-white/12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11.5px] font-bold text-[#CBD5E1]">
           {MOTTO_RIBBON.map((item, idx) => (
-            <span
-              key={item}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-[11px] font-bold text-[#E2E8F0]"
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${idx % 2 === 0 ? 'bg-[#2DD4BF]' : 'bg-[#F2B200]'}`}
-                aria-hidden="true"
-              />
-              <span>{item}</span>
-            </span>
+            <React.Fragment key={item}>
+              {idx > 0 && (
+                <span className="text-white/25 hidden sm:inline" aria-hidden="true">
+                  /
+                </span>
+              )}
+              <span className="hover:text-[#FFD43B] transition-colors">{item}</span>
+            </React.Fragment>
           ))}
         </div>
       </div>

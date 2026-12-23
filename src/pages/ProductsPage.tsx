@@ -66,7 +66,11 @@ export const ProductsPage: React.FC = () => {
           return (
             <section
               key={prod.slug}
-              className={`relative overflow-hidden rounded-3xl border p-6 sm:p-10 transition-all ${
+              className={`relative overflow-hidden border p-6 sm:p-10 transition-all ${
+                idx % 2 === 0
+                  ? 'rounded-none rounded-ss-[42px] rounded-ee-[42px]'
+                  : 'rounded-none rounded-se-[42px] rounded-es-[42px]'
+              } ${
                 isDark
                   ? 'border-[#0F5E72]/25 bg-[#121E28] text-[#F6F8FA] shadow-[0_24px_60px_-28px_rgba(10,24,36,0.5)]'
                   : 'border-[#18212A]/12 bg-white text-[#18212A] shadow-[0_18px_48px_-24px_rgba(15,35,50,0.12)]'
@@ -74,14 +78,14 @@ export const ProductsPage: React.FC = () => {
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-10 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#2DD4BF]/75 to-transparent"
+                className="pointer-events-none absolute inset-x-10 top-0 h-[2px] bg-gradient-to-l from-transparent via-[#2DD4BF]/75 to-transparent"
               />
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div
-                  className={`lg:col-span-6 overflow-hidden rounded-2xl border aspect-[16/10] shadow-md ${
+                  className={`lg:col-span-6 overflow-hidden rounded-none border aspect-[16/10] ${
                     isDark
-                      ? 'lg:order-2 border-white/15 bg-black/40'
-                      : 'border-[#18212A]/10 bg-[#ECF1F5]'
+                      ? 'lg:order-2 border-white/15 bg-black/40 shadow-[6px_6px_0_0_#FFD43B]'
+                      : 'border-[#18212A]/12 bg-[#ECF1F5] shadow-[6px_6px_0_0_rgba(15,94,114,0.22)]'
                   }`}
                 >
                   <img
@@ -95,7 +99,7 @@ export const ProductsPage: React.FC = () => {
                 <div className="lg:col-span-6 space-y-5">
                   <div className="flex items-center gap-3 text-xs font-mono">
                     <span
-                      className={`inline-flex h-7 min-w-[1.9rem] items-center justify-center rounded-lg font-bold px-2 tabular-nums ${
+                      className={`inline-flex h-7 min-w-[1.9rem] items-center justify-center rounded-none font-bold px-2 tabular-nums ${
                         isDark
                           ? 'bg-[#0F5E72] text-[#5EEAD4]'
                           : 'bg-[#172530] text-[#5EEAD4]'
@@ -141,7 +145,7 @@ export const ProductsPage: React.FC = () => {
                           key="saved"
                           initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="inline-flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/12 px-4 py-2.5 text-sm font-semibold text-emerald-500"
+                          className="inline-flex items-center gap-2 rounded-none border border-emerald-500/30 bg-emerald-500/12 px-4 py-2.5 text-sm font-semibold text-emerald-500"
                         >
                           <Check className="h-4 w-4 shrink-0" />
                           <span>ایمیل شما در لیست انتظار ثبت شد.</span>
@@ -154,7 +158,7 @@ export const ProductsPage: React.FC = () => {
                           exit={{ opacity: 0, y: -6 }}
                           transition={{ duration: 0.2 }}
                           onSubmit={(e) => handleNotify(e, prod.slug)}
-                          className="space-y-3 max-w-lg rounded-2xl border border-[#0F5E72]/25 bg-white/[0.06] p-4"
+                          className="space-y-3 max-w-lg rounded-none border border-[#0F5E72]/25 bg-white/[0.06] p-4"
                         >
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <input
@@ -163,7 +167,7 @@ export const ProductsPage: React.FC = () => {
                               onChange={(e) => setName(e.target.value)}
                               placeholder="نام (اختیاری)"
                               aria-label="نام (اختیاری)"
-                              className="min-h-[44px] rounded-xl border border-[#18212A]/15 bg-white px-3.5 py-2 text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
+                              className="min-h-[44px] rounded-none border border-[#18212A]/15 bg-white px-3.5 py-2 text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
                             />
                             <input
                               type="email"
@@ -173,7 +177,7 @@ export const ProductsPage: React.FC = () => {
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="email@example.com"
                               aria-label="ایمیل برای اطلاع‌رسانی"
-                              className="min-h-[44px] rounded-xl border border-[#18212A]/15 bg-white px-3.5 py-2 text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
+                              className="min-h-[44px] rounded-none border border-[#18212A]/15 bg-white px-3.5 py-2 text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
                             />
                           </div>
                           {errorMsg && <p className="text-xs text-red-500">{errorMsg}</p>}

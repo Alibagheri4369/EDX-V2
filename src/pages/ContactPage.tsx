@@ -87,7 +87,7 @@ function getUpcomingDates(count = 8): UpcomingDateOption[] {
 }
 
 const INPUT_CLASS =
-  'w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#18212A]/15 bg-[#F6F8FA] text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72] transition-colors';
+  'w-full min-h-[44px] px-3.5 py-2.5 rounded-none border border-[#18212A]/16 bg-[#F6F8FA] text-sm text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72] transition-colors';
 
 export default function ContactPage() {
   const { user } = useApp();
@@ -314,7 +314,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Structured Communication Channels Panel */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="rounded-3xl border border-[#18212A]/10 bg-white p-6 space-y-5 shadow-2xs">
+            <div className="rounded-none rounded-se-[32px] border border-[#18212A]/10 bg-white p-6 space-y-5 shadow-2xs">
               <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#18212A]/10">
                 <h2 className="text-sm font-extrabold text-[#18212A] flex items-center gap-2">
                   <RiCustomerService2Line className="h-4.5 w-4.5 text-[#0F5E72]" />
@@ -327,13 +327,13 @@ export default function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('message')}
-                  className={`w-full text-start rounded-2xl border p-3.5 transition-all flex items-start gap-3 cursor-pointer ${
+                  className={`w-full text-start rounded-none border p-3.5 transition-all flex items-start gap-3 cursor-pointer ${
                     activeTab === 'message'
-                      ? 'border-[#0F5E72]/45 bg-[#ECF5F8]'
+                      ? 'border-[#0F5E72]/45 border-t-2 border-t-[#FFD43B] bg-[#ECF5F8]'
                       : 'border-[#18212A]/[0.08] bg-[#F6F8FA] hover:border-[#0F5E72]/40'
                   }`}
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F5E72]/12 text-[#0F5E72] shrink-0">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-none bg-[#0F5E72]/12 text-[#0F5E72] shrink-0">
                     <RiMailSendLine className="h-4.5 w-4.5" />
                   </span>
                   <div className="space-y-0.5">
@@ -347,13 +347,13 @@ export default function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('consultation')}
-                  className={`w-full text-start rounded-2xl border p-3.5 transition-all flex items-start gap-3 cursor-pointer ${
+                  className={`w-full text-start rounded-none border p-3.5 transition-all flex items-start gap-3 cursor-pointer ${
                     activeTab === 'consultation'
-                      ? 'border-[#0F5E72]/45 bg-[#ECF5F8]'
+                      ? 'border-[#0F5E72]/45 border-t-2 border-t-[#FFD43B] bg-[#ECF5F8]'
                       : 'border-[#18212A]/[0.08] bg-[#F6F8FA] hover:border-[#0F5E72]/40'
                   }`}
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F5E72]/12 text-[#0F5E72] shrink-0">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-none bg-[#0F5E72]/12 text-[#0F5E72] shrink-0">
                     <RiCalendarCheckLine className="h-4.5 w-4.5" />
                   </span>
                   <div className="space-y-0.5">
@@ -364,8 +364,8 @@ export default function ContactPage() {
                   </div>
                 </button>
 
-                <div className="rounded-2xl border border-[#18212A]/[0.08] bg-[#F6F8FA] p-3.5 flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#18212A]/10 text-[#43505C] shrink-0">
+                <div className="rounded-none border border-[#18212A]/[0.08] bg-[#F6F8FA] p-3.5 flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-none bg-white border border-[#18212A]/10 text-[#43505C] shrink-0">
                     <RiTimeLine className="h-4.5 w-4.5 text-[#0F5E72]" />
                   </span>
                   <div className="space-y-0.5">
@@ -383,7 +383,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#18212A]/10 bg-[#ECF1F5] p-5 text-xs text-[#43505C] leading-7 space-y-3">
+            <div className="edx-chamfer-corner rounded-none border border-[#18212A]/10 bg-[#ECF1F5] p-5 text-xs text-[#43505C] leading-7 space-y-3">
               <p>
                 پیش از تماس می‌توانید حدود هزینه و زمان اجرای پروژه را به‌صورت آنلاین و به تومان
                 برآورد کنید.
@@ -407,7 +407,7 @@ export default function ContactPage() {
                   label: 'ارسال پیام',
                   icon: <RiMailSendLine className="w-4 h-4 text-[#0F5E72]" />,
                   content: (
-                    <div className="rounded-3xl border border-[#18212A]/10 bg-white p-6 sm:p-8 shadow-xs">
+                    <div className="rounded-none rounded-ss-[34px] border border-[#18212A]/10 bg-white p-6 sm:p-8 shadow-xs">
                       {msgSent ? (
                         <div className="py-10 text-center space-y-4">
                           <CheckCircle2 className="w-12 h-12 mx-auto text-[#0F5E72]" />
@@ -551,7 +551,7 @@ export default function ContactPage() {
                   label: 'رزرو مشاوره فنی',
                   icon: <RiCalendarCheckLine className="w-4 h-4 text-[#0F5E72]" />,
                   content: (
-                    <div className="rounded-3xl border border-[#18212A]/10 bg-white p-6 sm:p-8 shadow-xs">
+                    <div className="rounded-none rounded-ss-[34px] border border-[#18212A]/10 bg-white p-6 sm:p-8 shadow-xs">
                       {bookedOk ? (
                         <div className="py-10 text-center space-y-4">
                           <CheckCircle2 className="w-12 h-12 mx-auto text-[#0F5E72]" />
@@ -590,10 +590,10 @@ export default function ContactPage() {
                                     type="button"
                                     onClick={() => setSelectedDate(dItem.iso)}
                                     aria-pressed={isChosen}
-                                    className={`min-h-[58px] px-3 py-2.5 rounded-2xl border text-start transition-all cursor-pointer ${
+                                    className={`min-h-[58px] px-3 py-2.5 rounded-none border border-t-2 text-start transition-all cursor-pointer ${
                                       isChosen
-                                        ? 'bg-[#0F5E72] border-[#0F5E72] text-white shadow-xs'
-                                        : 'border-[#18212A]/12 bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72]/45 hover:bg-white'
+                                        ? 'bg-[#0F5E72] border-[#0F5E72] border-t-[#FFD43B] text-white shadow-xs'
+                                        : 'border-[#18212A]/12 border-t-transparent bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72]/45 hover:bg-white'
                                     }`}
                                   >
                                     <div className="flex items-center justify-between gap-1 text-xs font-extrabold">
@@ -636,10 +636,10 @@ export default function ContactPage() {
                                     onClick={() => setSelectedSlot(slot)}
                                     dir="ltr"
                                     aria-pressed={selectedSlot === slot}
-                                    className={`min-h-[44px] px-5 py-2 rounded-full border text-xs font-mono transition-colors cursor-pointer ${
+                                    className={`min-h-[44px] px-5 py-2 rounded-none border border-t-2 text-xs font-mono transition-colors cursor-pointer ${
                                       selectedSlot === slot
-                                        ? 'border-[#0F5E72] bg-[#0F5E72] text-white font-bold shadow-xs'
-                                        : 'border-[#18212A]/14 bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72]'
+                                        ? 'border-[#0F5E72] border-t-[#FFD43B] bg-[#0F5E72] text-white font-bold shadow-xs'
+                                        : 'border-[#18212A]/14 border-t-transparent bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72]'
                                     }`}
                                   >
                                     {slot}

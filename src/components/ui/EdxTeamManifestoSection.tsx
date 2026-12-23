@@ -56,7 +56,7 @@ export const EdxTeamManifestoSection: React.FC<EdxTeamManifestoSectionProps> = (
               </h2>
             </div>
 
-            <div className="rounded-3xl border border-[#18212A]/10 bg-white p-6 sm:p-8 shadow-[0_20px_50px_-28px_rgba(16,32,46,0.12)] space-y-4 text-sm sm:text-[15.5px] leading-8 text-[#384652]">
+            <div className="rounded-none rounded-ss-[38px] border border-[#18212A]/12 border-t-2 border-t-[#0F5E72] bg-white p-6 sm:p-8 shadow-[0_20px_50px_-28px_rgba(16,32,46,0.12)] space-y-4 text-sm sm:text-[15.5px] leading-8 text-[#384652]">
               <p>
                 ما در <strong className="font-extrabold text-[#18212A]">EDX</strong> باور داریم طراحی یک وب‌سایت حرفه‌ای، فراتر از کنار هم قرار دادن چند صفحه و المان گرافیکی است. یک وب‌سایت خوب باید هویت برند شما را به‌درستی نمایش دهد، تجربه‌ای لذت‌بخش برای مخاطبانتان بسازد و در نهایت به رشد کسب‌وکارتان کمک کند.
               </p>
@@ -86,15 +86,17 @@ export const EdxTeamManifestoSection: React.FC<EdxTeamManifestoSectionProps> = (
             {/* 4 Clean Editorial Distinction Pillars */}
             {!compact && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {EDX_DIFFERENTIATORS.map((item) => {
+                {EDX_DIFFERENTIATORS.map((item, idx) => {
                   const Icon = item.Icon;
                   return (
                     <div
                       key={item.title}
-                      className="rounded-2xl border border-[#18212A]/10 bg-white p-4 sm:p-5 space-y-2 hover:border-[#0F5E72]/40 transition-colors"
+                      className={`rounded-none ${
+                        idx === 0 ? 'rounded-se-[22px]' : idx === 3 ? 'rounded-es-[22px]' : ''
+                      } border border-[#18212A]/12 bg-white p-4 sm:p-5 space-y-2 hover:border-[#F2B200] transition-colors`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECF5F8] text-[#0F5E72] shrink-0">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-none bg-[#ECF5F8] text-[#0F5E72] shrink-0">
                           <Icon className="h-4.5 w-4.5" />
                         </span>
                         <h3 className="text-sm font-extrabold text-[#18212A]">{item.title}</h3>
@@ -117,56 +119,68 @@ export const EdxTeamManifestoSection: React.FC<EdxTeamManifestoSectionProps> = (
             </div>
           </div>
 
-          {/* Real EDX Studio Visual Carrier: Concrete Wall Lounge + Brand Identity Postcard (5 Columns) */}
-          <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
-            {/* Primary Card: EDX Studio Lounge ("Design Develop Grow" + 3D Wall Logo) */}
-            <div className="group overflow-hidden rounded-3xl border border-[#18212A]/12 bg-[#141C24] text-white shadow-[0_24px_60px_-24px_rgba(16,32,46,0.32)]">
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <img
-                  src={EDX_ASSETS.edxLoungeStudio}
-                  alt="استودیو طراحی و مهندسی EDX — Design Develop Grow"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F171F]/85 via-transparent to-transparent" />
-                <div className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3">
-                  <div>
-                    <div className="text-[11px] font-bold text-[#FFD43B]">
-                      استودیو طراحی و مهندسی وب EDX
-                    </div>
-                    <div className="text-sm font-extrabold text-white mt-0.5">
-                      همکاری چندتخصصی برای خلق تجربه‌ای ماندگار
+          {/* Real EDX Studio Visual Carrier: Ref-2 Organic Blob Studio Photo + Ref-3 Offset Framed Brand Postcard (5 Columns) */}
+          <div className="lg:col-span-5 space-y-7 lg:sticky lg:top-28">
+            {/* Primary Frame: Ref-2 Organic Asymmetric Contour around Studio Lounge */}
+            <div className="relative pt-2">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-2 -end-2 h-4/5 w-4/5 edx-organic-blob bg-gradient-to-br from-[#FFD43B]/30 via-[#0F5E72]/20 to-transparent"
+              />
+              <div className="group relative overflow-hidden edx-organic-blob border-2 border-[#18212A]/15 bg-[#141C24] text-white shadow-[0_26px_62px_-24px_rgba(16,32,46,0.34)]">
+                <div className="relative aspect-[16/11] overflow-hidden">
+                  <img
+                    src={EDX_ASSETS.edxLoungeStudio}
+                    alt="استودیو طراحی و مهندسی EDX — Design Develop Grow"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F171F]/88 via-[#0F171F]/20 to-transparent" />
+                  <div className="absolute inset-x-8 bottom-6 flex items-end justify-between gap-3">
+                    <div>
+                      <div className="text-[11px] font-bold text-[#FFD43B]">
+                        استودیو طراحی و مهندسی وب EDX
+                      </div>
+                      <div className="text-sm font-extrabold text-white mt-0.5">
+                        همکاری چندتخصصی برای خلق تجربه‌ای ماندگار
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Secondary Card: Official EDX Promotional Brand Card ("ایده شما، تخصص ما، نتیجه حرفه‌ای") */}
-            <div className="group overflow-hidden rounded-3xl border border-[#18212A]/12 bg-white shadow-[0_20px_50px_-26px_rgba(16,32,46,0.2)]">
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#141A20]">
-                <img
-                  src={EDX_ASSETS.edxBrandPostcard}
-                  alt="کارت هویت و معرفی خدمات تخصصی تیم طراحی سایت EDX"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                />
-              </div>
-              <div className="p-5 flex items-center justify-between gap-4 border-t border-[#18212A]/[0.08]">
-                <div className="space-y-0.5">
-                  <div className="text-sm font-extrabold text-[#18212A]">
-                    ایده شما. تخصص ما. نتیجه حرفه‌ای.
-                  </div>
-                  <p className="text-xs text-[#43505C]">
-                    از طراحی UI/UX و وب‌اپلیکیشن تا سئو، فروشگاه و استقرار ابری
-                  </p>
+            {/* Secondary Card: Ref-3 Offset Sharp Architectural Gold/Navy Backing Frame */}
+            <div className="relative ps-3 pt-3">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 start-0 h-[calc(100%-12px)] w-[calc(100%-12px)] bg-[#FFD43B] border border-[#18212A]/15"
+              />
+              <div className="group relative overflow-hidden rounded-none rounded-es-[30px] border border-[#18212A]/16 bg-white shadow-[0_20px_50px_-24px_rgba(16,32,46,0.22)]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#141A20]">
+                  <img
+                    src={EDX_ASSETS.edxBrandPostcard}
+                    alt="کارت هویت و معرفی خدمات تخصصی تیم طراحی سایت EDX"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                  />
                 </div>
-                <Link
-                  to="/pricing"
-                  className="text-xs font-extrabold text-[#0F5E72] hover:text-[#18212A] whitespace-nowrap shrink-0"
-                >
-                  برآورد هزینه →
-                </Link>
+                <div className="p-5 flex items-center justify-between gap-4 border-t border-[#18212A]/[0.08]">
+                  <div className="space-y-0.5">
+                    <div className="text-sm font-extrabold text-[#18212A]">
+                      ایده شما. تخصص ما. نتیجه حرفه‌ای.
+                    </div>
+                    <p className="text-xs text-[#43505C]">
+                      از طراحی UI/UX و وب‌اپلیکیشن تا سئو، فروشگاه و استقرار ابری
+                    </p>
+                  </div>
+                  <Link
+                    to="/pricing"
+                    className="text-xs font-extrabold text-[#0F5E72] hover:text-[#B87D00] whitespace-nowrap shrink-0 transition-colors"
+                  >
+                    برآورد هزینه →
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

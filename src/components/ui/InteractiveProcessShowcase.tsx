@@ -331,10 +331,25 @@ export const InteractiveProcessShowcase: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* 1. Kinetic 7-Node Interactive Metro Pipeline Rail */}
-      <div className="rounded-3xl border border-[#18212A]/10 bg-white/95 backdrop-blur-md p-4 sm:p-6 shadow-[0_18px_48px_-24px_rgba(15,35,50,0.12)] space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#18212A]/[0.08]">
+      <div className="relative overflow-hidden edx-chamfer-corner border border-[#18212A]/14 bg-white p-4 sm:p-6 shadow-[0_18px_48px_-24px_rgba(15,35,50,0.16)] space-y-5">
+        <img
+          src={EDX_ASSETS.heroServicesEdxStudio}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.14]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-white/92 via-white/88 to-[#ECF4F8]/90"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-l from-[#FDCF35] via-[#0F5E72] to-transparent"
+        />
+
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#18212A]/[0.09]">
           <div className="flex items-center gap-2.5 text-xs font-extrabold text-[#18212A]">
-            <span className="inline-flex h-7 px-2.5 items-center justify-center rounded-full bg-[#0F5E72]/10 border border-[#0F5E72]/25 text-[#0F5E72] tabular-nums">
+            <span className="inline-flex h-7 px-2.5 items-center justify-center rounded-none bg-[#12202B] border border-[#0F5E72]/35 text-[#FDCF35] tabular-nums">
               مرحله {PERSIAN_DIGITS[activeIndex]} از ۷
             </span>
             <span className="text-[#43505C] font-semibold hidden sm:inline">
@@ -347,7 +362,7 @@ export const InteractiveProcessShowcase: React.FC = () => {
               type="button"
               onClick={() => setAutoPlay((v) => !v)}
               aria-label={autoPlay ? 'توقف حرکت خودکار' : 'شروع حرکت خودکار'}
-              className={`inline-flex h-8.5 items-center gap-1.5 rounded-full border px-3 text-[11px] font-bold transition-colors cursor-pointer ${
+              className={`inline-flex h-8.5 items-center gap-1.5 rounded-none border px-3 text-[11px] font-bold transition-colors cursor-pointer ${
                 autoPlay
                   ? 'border-[#0F5E72]/35 bg-[#ECF5F8] text-[#0F5E72]'
                   : 'border-[#18212A]/14 bg-[#F6F8FA] text-[#43505C] hover:text-[#18212A]'
@@ -362,7 +377,7 @@ export const InteractiveProcessShowcase: React.FC = () => {
                 type="button"
                 onClick={() => selectStep((activeIndex - 1 + PROCESS_STEPS.length) % PROCESS_STEPS.length)}
                 aria-label="مرحله قبلی"
-                className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#18212A]/14 bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72] hover:text-[#0F5E72] cursor-pointer transition-colors"
+                className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-none border border-[#18212A]/14 bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72] hover:text-[#0F5E72] cursor-pointer transition-colors"
               >
                 <RiArrowRightLine className="h-4 w-4" />
               </button>
@@ -370,7 +385,7 @@ export const InteractiveProcessShowcase: React.FC = () => {
                 type="button"
                 onClick={() => selectStep((activeIndex + 1) % PROCESS_STEPS.length)}
                 aria-label="مرحله بعدی"
-                className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#18212A]/14 bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72] hover:text-[#0F5E72] cursor-pointer transition-colors"
+                className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-none border border-[#18212A]/14 bg-[#F6F8FA] text-[#18212A] hover:border-[#0F5E72] hover:text-[#0F5E72] cursor-pointer transition-colors"
               >
                 <RiArrowLeftLine className="h-4 w-4" />
               </button>
@@ -383,12 +398,12 @@ export const InteractiveProcessShowcase: React.FC = () => {
           {/* Background Rail Track + Animated Complementary Teal-to-Gold Beam (md+) */}
           <div
             aria-hidden="true"
-            className="hidden md:block absolute top-9 inset-x-10 h-1 rounded-full bg-[#E1E8EE] overflow-hidden"
+            className="hidden md:block absolute top-9 inset-x-10 h-1 bg-[#E1E8EE] overflow-hidden"
           >
             <motion.div
               animate={{ width: `${progressPercent}%` }}
               transition={{ type: 'spring', stiffness: 220, damping: 28 }}
-              className="h-full rounded-full bg-gradient-to-l from-[#0F5E72] via-[#178CA8] to-[#F2B200]"
+              className="h-full bg-gradient-to-l from-[#0F5E72] via-[#178CA8] to-[#F2B200]"
             />
           </div>
 
@@ -407,24 +422,24 @@ export const InteractiveProcessShowcase: React.FC = () => {
                   whileTap={{ scale: 0.97 }}
                   onClick={() => selectStep(idx)}
                   aria-current={isCurrent ? 'step' : undefined}
-                  className={`group relative flex flex-col items-center text-center gap-2 rounded-2xl p-2.5 transition-all cursor-pointer border ${
+                  className={`group relative flex flex-col items-center text-center gap-2 rounded-none rounded-ss-[16px] p-2.5 transition-all cursor-pointer border ${
                     isCurrent
-                      ? 'border-[#0F5E72]/45 bg-[#F2F8FA] shadow-[0_14px_30px_-14px_rgba(15,94,114,0.32)]'
+                      ? 'border-[#0F5E72]/50 bg-[#F2F8FA] shadow-[0_14px_30px_-14px_rgba(15,94,114,0.32)]'
                       : isPassed
                         ? 'border-[#0F5E72]/20 bg-[#ECF3F6]/70 hover:border-[#0F5E72]/45'
-                        : 'border-[#18212A]/[0.08] bg-white/80 hover:border-[#0F5E72]/35 hover:bg-white'
+                        : 'border-[#18212A]/[0.09] bg-white/85 hover:border-[#0F5E72]/40 hover:bg-white'
                   }`}
                 >
                   {isCurrent && (
                     <motion.span
                       layoutId="edx-process-active-ring"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="pointer-events-none absolute inset-0 rounded-2xl ring-2 ring-[#0F5E72]/45"
+                      className="pointer-events-none absolute inset-0 rounded-none rounded-ss-[16px] ring-2 ring-[#0F5E72]/50"
                     />
                   )}
 
                   <div
-                    className={`relative inline-flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-300 ${
+                    className={`relative inline-flex h-11 w-11 items-center justify-center rounded-none rounded-se-[14px] border transition-all duration-300 ${
                       isCurrent
                         ? 'bg-gradient-to-br from-[#FFD43B] to-[#E6A200] border-[#D99B00]/45 text-[#18212A] scale-105 shadow-sm'
                         : isPassed
@@ -434,7 +449,7 @@ export const InteractiveProcessShowcase: React.FC = () => {
                   >
                     <StepIcon className="h-5 w-5" />
                     <span
-                      className={`absolute -top-1.5 -start-1.5 inline-flex h-5 min-w-[20px] px-1 items-center justify-center rounded-full text-[10px] font-extrabold tabular-nums border ${
+                      className={`absolute -top-1.5 -start-1.5 inline-flex h-5 min-w-[20px] px-1 items-center justify-center rounded-none text-[10px] font-extrabold tabular-nums border ${
                         isCurrent
                           ? 'bg-[#0F5E72] text-white border-[#0F5E72]'
                           : 'bg-white text-[#18212A] border-[#18212A]/15'
@@ -461,7 +476,7 @@ export const InteractiveProcessShowcase: React.FC = () => {
       </div>
 
       {/* 2. Split Animated Stage Theater (Showing Deep Detail + Kinetic Blueprint Visual per Stage 1..7) */}
-      <div className="relative rounded-3xl border border-[#18212A]/12 bg-white shadow-[0_24px_64px_-24px_rgba(15,35,50,0.16)] overflow-hidden">
+      <div className="relative rounded-none rounded-es-[42px] border border-[#18212A]/14 bg-white shadow-[0_24px_64px_-24px_rgba(15,35,50,0.16)] overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep.step}
@@ -486,7 +501,7 @@ export const InteractiveProcessShowcase: React.FC = () => {
 
               <div className="relative z-10 space-y-5">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0F5E72] text-white shadow-xs">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-none rounded-ss-[14px] bg-[#0F5E72] text-white shadow-xs">
                     <ActiveIcon className="h-5 w-5" />
                   </span>
                   <div className="space-y-0.5">
@@ -514,7 +529,7 @@ export const InteractiveProcessShowcase: React.FC = () => {
                         initial={{ opacity: 0, x: 14 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.08 + dIdx * 0.08, duration: 0.28 }}
-                        className="flex items-start gap-2.5 rounded-2xl border border-[#18212A]/[0.08] bg-[#F6F8FA] px-3.5 py-2.5 text-xs sm:text-[13px] font-semibold text-[#18212A]"
+                        className="flex items-start gap-2.5 rounded-none border border-[#18212A]/[0.09] bg-[#F6F8FA] px-3.5 py-2.5 text-xs sm:text-[13px] font-semibold text-[#18212A]"
                       >
                         <RiCheckDoubleLine className="h-4 w-4 text-[#0F5E72] shrink-0 mt-0.5" />
                         <span className="leading-6">{item}</span>
@@ -533,7 +548,7 @@ export const InteractiveProcessShowcase: React.FC = () => {
                       type="button"
                       onClick={() => selectStep(idx)}
                       aria-label={`انتخاب مرحله ${PERSIAN_DIGITS[idx]}: ${st.title}`}
-                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      className={`h-2 transition-all duration-300 cursor-pointer ${
                         idx === activeIndex
                           ? 'w-7 bg-[#0F5E72]'
                           : 'w-2 bg-[#18212A]/18 hover:bg-[#0F5E72]/50'
@@ -565,7 +580,7 @@ export const InteractiveProcessShowcase: React.FC = () => {
               />
 
               <div className="relative z-10 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5EEAD4]/30 bg-[#12202B]/80 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-[#5EEAD4]">
+                <span className="inline-flex items-center gap-1.5 rounded-none border border-[#5EEAD4]/30 bg-[#12202B]/80 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-[#5EEAD4]">
                   <span>فاز {currentStep.step}</span>
                   <span>·</span>
                   <span>{meta.visualTag}</span>

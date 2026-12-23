@@ -95,7 +95,7 @@ const SHARE_META: Record<
 };
 
 const INPUT_CLASS =
-  'w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#18212A]/15 bg-white text-sm text-[#18212A] placeholder:text-[#64717D]/70 focus:outline-none focus:border-[#0F5E72] transition-colors';
+  'w-full min-h-[44px] px-3.5 py-2.5 rounded-none border border-[#18212A]/16 bg-white text-sm text-[#18212A] placeholder:text-[#64717D]/70 focus:outline-none focus:border-[#0F5E72] transition-colors';
 
 const CHANNEL_OPTIONS: EdxSelectOption[] = [
   { value: 'email', label: 'ایمیل رسمی' },
@@ -562,10 +562,10 @@ export default function PricingPage() {
                 else toggleMulti(opt.id);
               }}
               aria-pressed={isSelected}
-              className={`group relative min-h-[60px] text-start p-4 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${
+              className={`group relative min-h-[60px] text-start p-4 rounded-none border border-t-2 transition-all cursor-pointer flex items-start justify-between gap-3 ${
                 isSelected
-                  ? 'border-[#0F5E72] bg-[#ECF5F8] shadow-[inset_0_1px_0_rgba(15,94,114,0.16)]'
-                  : 'border-[#18212A]/12 bg-white hover:border-[#0F5E72]/40 hover:bg-[#F6F8FA]'
+                  ? 'border-[#0F5E72] border-t-[#FFD43B] bg-[#ECF5F8] shadow-[inset_0_1px_0_rgba(15,94,114,0.16)]'
+                  : 'border-[#18212A]/12 border-t-[#18212A]/20 bg-white hover:border-[#0F5E72]/40 hover:bg-[#F6F8FA]'
               }`}
             >
               <div className="min-w-0">
@@ -677,7 +677,7 @@ export default function PricingPage() {
 
       {/* Expert Review Notice */}
       {estimate.requiresExpertReview && (
-        <div className="p-3.5 rounded-xl border border-[#0F5E72]/25 bg-[#ECF5F8] text-xs text-[#18212A] flex items-start gap-2.5 leading-6">
+        <div className="p-3.5 rounded-none border border-[#0F5E72]/25 bg-[#ECF5F8] text-xs text-[#18212A] flex items-start gap-2.5 leading-6">
           <Sparkles className="w-4 h-4 text-[#0F5E72] shrink-0 mt-0.5" />
           <span>
             به‌دلیل مقیاس یا ماژول‌های تخصصی، قیمت نهایی نیازمند جلسه بررسی فنی تیم EDX است.
@@ -722,19 +722,19 @@ export default function PricingPage() {
             }}
             dir="ltr"
             placeholder="EDXWELCOME"
-            className="flex-1 min-w-0 min-h-[40px] px-3 py-2 rounded-xl border border-[#18212A]/15 bg-[#F6F8FA] text-xs font-mono text-[#18212A] placeholder:text-[#64717D]/60 focus:outline-none focus:border-[#0F5E72]"
+            className="flex-1 min-w-0 min-h-[40px] px-3 py-2 rounded-none border border-[#18212A]/15 bg-[#F6F8FA] text-xs font-mono text-[#18212A] placeholder:text-[#64717D]/60 focus:outline-none focus:border-[#0F5E72]"
           />
           <button
             type="button"
             onClick={handleApplyDiscount}
-            className="min-h-[40px] px-4 py-2 rounded-xl border border-[#18212A]/15 bg-[#ECF1F5] text-xs font-bold text-[#18212A] hover:bg-[#0F5E72] hover:border-[#0F5E72] hover:text-white transition-colors cursor-pointer"
+            className="min-h-[40px] px-4 py-2 rounded-none border border-[#18212A]/15 bg-[#ECF1F5] text-xs font-bold text-[#18212A] hover:bg-[#0F5E72] hover:border-[#0F5E72] hover:text-white transition-colors cursor-pointer"
           >
             اعمال
           </button>
         </div>
 
         {estimate.discountApplied && appliedDiscountRule && (
-          <div className="flex items-center justify-between px-3 py-2 rounded-xl border border-emerald-600/30 bg-emerald-50 text-[11px] text-emerald-800">
+          <div className="flex items-center justify-between px-3 py-2 rounded-none border border-emerald-600/30 bg-emerald-50 text-[11px] text-emerald-800">
             <span>
               کد {estimate.discountApplied} ({appliedDiscountRule.percent}٪) اعمال شد.
             </span>
@@ -814,17 +814,23 @@ export default function PricingPage() {
         scrollTargetId="pricing-calculator"
         scrollLabel="شروع محاسبه گام‌به‌گام"
         sideContent={
-          <div className="rounded-3xl border border-[#18212A]/12 bg-white/92 backdrop-blur-xl p-6 shadow-[0_24px_60px_-20px_rgba(16,32,46,0.16)] space-y-4">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#18212A]/10">
-              <span className="text-xs font-extrabold text-[#0F5E72]">استاندارد برآورد آنلاین</span>
-              <span className="text-xs font-extrabold text-[#18212A]">تومان (TOMAN)</span>
-            </div>
-            <p className="text-xs leading-6 text-[#43505C]">
-              در ۶ گام سریع نوع سایت یا سامانه، زبان‌ها، ماژول‌ها و زمان تحویل را مشخص کنید تا بازه هزینه واقعی به تفکیک ماژول برایتان نمایش داده شود.
-            </p>
-            <div className="grid grid-cols-2 gap-2.5 text-xs font-bold text-[#18212A]">
-              <div className="rounded-xl bg-[#F2F7FA] border border-[#0F5E72]/15 px-3 py-2.5">شفافیت کامل ردیف‌ها</div>
-              <div className="rounded-xl bg-[#F2F7FA] border border-[#0F5E72]/15 px-3 py-2.5">بدون هزینه پنهان</div>
+          <div className="relative pt-3 ps-3">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 start-0 bottom-3 end-3 bg-[#FFD43B]"
+            />
+            <div className="relative rounded-none rounded-se-[36px] border border-[#18212A]/14 bg-white p-6 shadow-[0_24px_60px_-20px_rgba(16,32,46,0.18)] space-y-4">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#18212A]/10">
+                <span className="text-xs font-extrabold text-[#0F5E72]">استاندارد برآورد آنلاین</span>
+                <span className="text-xs font-extrabold text-[#18212A]">تومان (TOMAN)</span>
+              </div>
+              <p className="text-xs leading-6 text-[#43505C]">
+                در ۶ گام سریع نوع سایت یا سامانه، زبان‌ها، ماژول‌ها و زمان تحویل را مشخص کنید تا بازه هزینه واقعی به تفکیک ماژول برایتان نمایش داده شود.
+              </p>
+              <div className="grid grid-cols-2 gap-2.5 text-xs font-bold text-[#18212A]">
+                <div className="rounded-none bg-[#F2F7FA] border border-[#0F5E72]/20 px-3 py-2.5">شفافیت کامل ردیف‌ها</div>
+                <div className="rounded-none bg-[#F2F7FA] border border-[#0F5E72]/20 px-3 py-2.5">بدون هزینه پنهان</div>
+              </div>
             </div>
           </div>
         }
@@ -850,10 +856,10 @@ export default function PricingPage() {
               key={s.id}
               type="button"
               onClick={() => setStep(s.id)}
-              className={`relative min-h-[60px] text-start px-3.5 py-3 rounded-xl border transition-all cursor-pointer ${
+              className={`relative min-h-[60px] text-start px-3.5 py-3 rounded-none border border-t-2 transition-all cursor-pointer ${
                 isCurrent
-                  ? 'border-[#0F5E72] bg-[#12202B] text-white shadow-sm'
-                  : 'border-[#18212A]/10 bg-white text-[#43505C] hover:border-[#0F5E72]/40 hover:text-[#18212A]'
+                  ? 'border-[#0F5E72] border-t-[#FFD43B] bg-[#12202B] text-white shadow-sm'
+                  : 'border-[#18212A]/10 border-t-transparent bg-white text-[#43505C] hover:border-[#0F5E72]/40 hover:text-[#18212A]'
               }`}
             >
               <div className="flex items-center justify-between gap-1">
@@ -878,7 +884,7 @@ export default function PricingPage() {
           {advisories.map((adv) => (
             <div
               key={adv.id}
-              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border text-xs leading-6 ${
+              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-none border text-xs leading-6 ${
                 adv.severity === 'warn'
                   ? 'border-[#0F5E72]/30 bg-[#ECF5F8] text-[#18212A]'
                   : 'border-[#18212A]/12 bg-white text-[#18212A]'
@@ -909,7 +915,7 @@ export default function PricingPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Wizard Column */}
         <div className="lg:col-span-8 space-y-6">
-          <div className="edx-glass-panel rounded-3xl p-6 sm:p-8">
+          <div className="edx-glass-panel rounded-none rounded-ss-[36px] p-6 sm:p-8">
             <div className="pb-6 mb-6 border-b border-[#18212A]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="text-xl font-bold text-[#18212A]">{STEP_META[step].title}</h2>
@@ -942,7 +948,7 @@ export default function PricingPage() {
             {step === 1 && (
               <div className="space-y-8">
                 {/* Page Count Control */}
-                <div className="p-5 rounded-2xl border border-[#18212A]/10 bg-[#ECF1F5]/75 space-y-4">
+                <div className="p-5 rounded-none border border-[#18212A]/10 bg-[#ECF1F5]/75 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                       <div className="text-sm font-bold text-[#18212A]">تعداد صفحات تخمینی</div>
@@ -956,7 +962,7 @@ export default function PricingPage() {
                         type="button"
                         aria-label="کاهش تعداد صفحات"
                         onClick={() => setPageCount((p) => Math.max(1, p - 1))}
-                        className="w-11 h-11 rounded-xl border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
+                        className="w-11 h-11 rounded-none border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
@@ -969,13 +975,13 @@ export default function PricingPage() {
                         onChange={(e) =>
                           setPageCount(Math.max(1, Math.min(200, Number(e.target.value) || 1)))
                         }
-                        className="w-20 h-11 text-center font-bold text-sm rounded-xl border border-[#18212A]/15 bg-white text-[#18212A] tabular-nums"
+                        className="w-20 h-11 text-center font-bold text-sm rounded-none border border-[#18212A]/15 bg-white text-[#18212A] tabular-nums"
                       />
                       <button
                         type="button"
                         aria-label="افزایش تعداد صفحات"
                         onClick={() => setPageCount((p) => Math.min(200, p + 1))}
-                        className="w-11 h-11 rounded-xl border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
+                        className="w-11 h-11 rounded-none border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -996,7 +1002,7 @@ export default function PricingPage() {
                         key={preset}
                         type="button"
                         onClick={() => setPageCount(preset)}
-                        className={`min-h-[36px] px-3.5 py-1 rounded-full text-xs font-mono border cursor-pointer transition-colors tabular-nums ${
+                        className={`min-h-[36px] px-3.5 py-1 rounded-none text-xs font-mono border cursor-pointer transition-colors tabular-nums ${
                           pageCount === preset
                             ? 'bg-[#0F5E72] border-[#0F5E72] text-white font-bold'
                             : 'border-[#18212A]/12 bg-white text-[#43505C] hover:text-[#18212A]'
@@ -1009,7 +1015,7 @@ export default function PricingPage() {
                 </div>
 
                 {/* Multi-Language Stepper */}
-                <div className="p-5 rounded-2xl border border-[#18212A]/10 bg-[#ECF1F5]/75 space-y-4">
+                <div className="p-5 rounded-none border border-[#18212A]/10 bg-[#ECF1F5]/75 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                       <div className="text-sm font-bold text-[#18212A]">تعداد زبان‌های وب‌سایت</div>
@@ -1022,18 +1028,18 @@ export default function PricingPage() {
                         type="button"
                         aria-label="کاهش تعداد زبان‌ها"
                         onClick={() => setLanguagesCount((l) => Math.max(1, l - 1))}
-                        className="w-11 h-11 rounded-xl border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
+                        className="w-11 h-11 rounded-none border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
-                      <span className="w-12 h-11 inline-flex items-center justify-center font-bold text-sm rounded-xl border border-[#18212A]/15 bg-white text-[#18212A] tabular-nums">
+                      <span className="w-12 h-11 inline-flex items-center justify-center font-bold text-sm rounded-none border border-[#18212A]/15 bg-white text-[#18212A] tabular-nums">
                         {languagesCount}
                       </span>
                       <button
                         type="button"
                         aria-label="افزایش تعداد زبان‌ها"
                         onClick={() => setLanguagesCount((l) => Math.min(10, l + 1))}
-                        className="w-11 h-11 rounded-xl border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
+                        className="w-11 h-11 rounded-none border border-[#18212A]/15 bg-white flex items-center justify-center text-[#18212A] hover:border-[#0F5E72] cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -1053,7 +1059,7 @@ export default function PricingPage() {
                           key={lang.val}
                           type="button"
                           onClick={() => setLanguagesCount(lang.val)}
-                          className={`min-h-[44px] px-3 py-2.5 text-xs font-semibold rounded-xl border transition-colors cursor-pointer ${
+                          className={`min-h-[44px] px-3 py-2.5 text-xs font-semibold rounded-none border transition-colors cursor-pointer ${
                             active
                               ? 'bg-[#0F5E72] border-[#0F5E72] text-white'
                               : 'border-[#18212A]/12 bg-white text-[#43505C] hover:text-[#18212A]'
@@ -1134,12 +1140,12 @@ export default function PricingPage() {
                     <p className="text-sm leading-7 text-[#43505C] max-w-md mx-auto">
                       کد رهگیری زیر را نگه دارید؛ کارشناسان EDX پس از بررسی نیازمندی‌ها از طریق کانال انتخابی با شما تماس می‌گیرند.
                     </p>
-                    <div className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl border border-[#0F5E72]/35 bg-[#ECF5F8] font-mono text-lg font-bold text-[#18212A]">
+                    <div className="inline-flex items-center gap-3 px-5 py-3 rounded-none border border-[#0F5E72]/35 bg-[#ECF5F8] font-mono text-lg font-bold text-[#18212A]">
                       <span dir="ltr">{trackingCode}</span>
                       <button
                         type="button"
                         onClick={copyTrackingCode}
-                        className="p-1.5 rounded-lg hover:bg-[#0F5E72]/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-none hover:bg-[#0F5E72]/10 transition-colors cursor-pointer"
                         aria-label="کپی کد رهگیری"
                       >
                         {copied ? (
@@ -1322,7 +1328,7 @@ export default function PricingPage() {
           )}
 
           {/* Mobile & Tablet In-Wizard Sticky Estimate Bar (stops cleanly before factors & footer) */}
-          <div className="lg:hidden sticky bottom-3 z-30 ms-[4.25rem] sm:ms-[4.5rem] rounded-2xl border border-[#18212A]/14 bg-white/95 backdrop-blur-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(16,32,46,0.20)]">
+          <div className="lg:hidden sticky bottom-3 z-30 ms-[4.25rem] sm:ms-[4.5rem] rounded-none rounded-ss-[22px] border border-[#18212A]/14 bg-white/95 backdrop-blur-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(16,32,46,0.20)]">
             <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
@@ -1353,7 +1359,7 @@ export default function PricingPage() {
 
         {/* Desktop Sticky Live Estimate Sidebar */}
         <aside className="hidden lg:block lg:col-span-4 lg:sticky lg:top-28">
-          <div className="edx-glass-panel rounded-3xl p-6">{renderEstimateBody()}</div>
+          <div className="edx-glass-panel rounded-none rounded-ee-[36px] p-6">{renderEstimateBody()}</div>
         </aside>
       </div>
 
@@ -1384,7 +1390,7 @@ export default function PricingPage() {
           </ul>
         </div>
 
-        <div className="lg:col-span-5 edx-glass-panel rounded-3xl p-6 sm:p-8 space-y-5 self-start">
+        <div className="lg:col-span-5 edx-glass-panel edx-chamfer-corner rounded-none p-6 sm:p-8 space-y-5 self-start">
           <h2 className="text-xl font-bold text-[#18212A]">بعد از ثبت برآورد چه اتفاقی می‌افتد؟</h2>
           <ol className="space-y-4 text-sm leading-8 text-[#43505C]">
             {[

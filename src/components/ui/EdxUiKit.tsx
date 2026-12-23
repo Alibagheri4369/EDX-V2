@@ -153,12 +153,27 @@ export const DemoInspectionDialog: React.FC<DemoInspectionDialogProps> = ({
               )}
             </div>
             <div className="bg-[#141E26] flex items-center justify-center">
-              <img
-                src={activeView.image}
-                alt={`${pickText(demo.title, 'fa')} — ${activeView.label}`}
-                referrerPolicy="no-referrer"
-                className="max-h-[460px] w-full object-contain sm:object-cover"
-              />
+              {demo.videoUrl ? (
+                <video
+                  key={demo.videoUrl}
+                  src={demo.videoUrl}
+                  poster={activeView.image}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  aria-label={`ویدیوی معرفی ${pickText(demo.title, 'fa')}`}
+                  className="max-h-[460px] w-full object-contain bg-[#141E26]"
+                />
+              ) : (
+                <img
+                  src={activeView.image}
+                  alt={`${pickText(demo.title, 'fa')} — ${activeView.label}`}
+                  referrerPolicy="no-referrer"
+                  className="max-h-[460px] w-full object-contain sm:object-cover"
+                />
+              )}
             </div>
           </div>
 

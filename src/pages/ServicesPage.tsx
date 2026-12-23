@@ -177,21 +177,27 @@ export const ServicesPage: React.FC = () => {
           }
           sideContent={
             selectedService.image ? (
-              <div className="rounded-3xl border border-[#18212A]/12 bg-white/92 backdrop-blur-md p-2.5 shadow-[0_24px_60px_-20px_rgba(15,35,50,0.16)]">
-                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-[#ECF1F5]">
-                  <img
-                    src={selectedService.image}
-                    alt={selectedService.title.fa}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="px-3 pt-3 pb-1 flex items-center justify-between text-xs text-[#43505C]">
-                  <span className="inline-flex items-center gap-1.5 font-bold text-[#18212A]">
-                    <Icon className="h-4 w-4 text-[#0F5E72]" />
-                    <span>{selectedService.title.fa}</span>
-                  </span>
-                  <span className="font-bold text-[#0F5E72]">طراحی اختصاصی</span>
+              <div className="relative pt-3 ps-3">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 start-0 bottom-3 end-3 bg-[#0F5E72]"
+                />
+                <div className="relative rounded-none rounded-ss-[34px] border border-[#18212A]/15 bg-white p-2.5 shadow-[0_24px_60px_-20px_rgba(15,35,50,0.2)]">
+                  <div className="aspect-[4/3] overflow-hidden rounded-none rounded-ss-[26px] bg-[#ECF1F5]">
+                    <img
+                      src={selectedService.image}
+                      alt={selectedService.title.fa}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="px-3 pt-3 pb-1 flex items-center justify-between text-xs text-[#43505C]">
+                    <span className="inline-flex items-center gap-1.5 font-bold text-[#18212A]">
+                      <Icon className="h-4 w-4 text-[#0F5E72]" />
+                      <span>{selectedService.title.fa}</span>
+                    </span>
+                    <span className="font-bold text-[#0F5E72]">طراحی اختصاصی</span>
+                  </div>
                 </div>
               </div>
             ) : undefined
@@ -200,9 +206,9 @@ export const ServicesPage: React.FC = () => {
 
         <div className="mx-auto max-w-[1280px] px-5 pt-14 sm:px-8 space-y-16">
 
-          {/* Problem / Audience / Real Example (Park UI Editorial Context Triad) */}
+          {/* Problem / Audience / Real Example (Asymmetric Architectural Triad) */}
           <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-white space-y-2.5 shadow-2xs">
+            <div className="p-6 rounded-none rounded-se-[28px] border border-[#18212A]/10 border-t-2 border-t-[#0F5E72]/40 bg-white space-y-2.5 shadow-2xs">
               <div className="flex items-center justify-between text-xs font-extrabold text-[#0F5E72]">
                 <span>مناسب چه کسب‌وکارهایی؟</span>
                 <Users className="h-4 w-4" />
@@ -211,7 +217,7 @@ export const ServicesPage: React.FC = () => {
                 {pickText(selectedService.whoNeedsIt, 'fa')}
               </p>
             </div>
-            <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-white space-y-2.5 shadow-2xs">
+            <div className="p-6 rounded-none border border-[#18212A]/10 border-t-2 border-t-[#FFD43B] bg-white space-y-2.5 shadow-2xs">
               <div className="flex items-center justify-between text-xs font-extrabold text-[#0F5E72]">
                 <span>چه مشکلی را برطرف می‌کند؟</span>
                 <SearchCheck className="h-4 w-4" />
@@ -220,7 +226,7 @@ export const ServicesPage: React.FC = () => {
                 {pickText(selectedService.problemSolved, 'fa')}
               </p>
             </div>
-            <div className="p-6 rounded-2xl border border-[#0F5E72]/25 bg-[#ECF5F8] space-y-2.5 shadow-2xs">
+            <div className="p-6 rounded-none rounded-es-[28px] border border-[#0F5E72]/25 border-t-2 border-t-[#0F5E72] bg-[#ECF5F8] space-y-2.5 shadow-2xs">
               <div className="flex items-center justify-between text-xs font-extrabold text-[#0F5E72]">
                 <span>مثال کاربرد واقعی</span>
                 <Layers className="h-4 w-4" />
@@ -231,8 +237,8 @@ export const ServicesPage: React.FC = () => {
             </div>
           </section>
 
-          {/* Radix Tabbed Specification Workbench (shadcn/ui + Ant Design Descriptions rhythm) */}
-          <section className="rounded-3xl border border-[#18212A]/12 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          {/* Radix Tabbed Specification Workbench */}
+          <section className="rounded-none rounded-ss-[36px] border border-[#18212A]/12 bg-white p-6 sm:p-8 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#18212A]/[0.08]">
               <div>
                 <div className="text-xs font-bold text-[#0F5E72]">جزئیات فنی و اجرایی خدمت</div>
@@ -251,7 +257,7 @@ export const ServicesPage: React.FC = () => {
                   label: 'قابلیت‌ها و خروجی تحویلی',
                   content: (
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
-                      <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-[#F6F8FA] space-y-4">
+                      <div className="p-6 rounded-none border border-[#18212A]/10 bg-[#F6F8FA] space-y-4">
                         <h3 className="text-base font-extrabold text-[#18212A]">
                           ویژگی‌ها و قابلیت‌های کلیدی
                         </h3>
@@ -265,7 +271,7 @@ export const ServicesPage: React.FC = () => {
                         </ul>
                       </div>
 
-                      <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-[#F6F8FA] space-y-4">
+                      <div className="p-6 rounded-none border border-[#18212A]/10 bg-[#F6F8FA] space-y-4">
                         <h3 className="text-base font-extrabold text-[#18212A]">
                           مواردی که تحویل می‌گیرید
                         </h3>
@@ -288,7 +294,7 @@ export const ServicesPage: React.FC = () => {
                   label: 'پیش‌نیازها و پشتیبانی بعدی',
                   content: (
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
-                      <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-[#ECF1F5]/75 space-y-4">
+                      <div className="p-6 rounded-none border border-[#18212A]/10 bg-[#ECF1F5]/75 space-y-4">
                         <h3 className="text-base font-extrabold text-[#18212A]">
                           برای شروع به چه اطلاعاتی نیاز داریم؟
                         </h3>
@@ -302,7 +308,7 @@ export const ServicesPage: React.FC = () => {
                         </ul>
                       </div>
 
-                      <div className="p-6 rounded-2xl border border-[#0F5E72]/20 bg-[#ECF5F8] space-y-3">
+                      <div className="p-6 rounded-none border border-[#0F5E72]/20 bg-[#ECF5F8] space-y-3">
                         <h3 className="text-base font-extrabold text-[#18212A]">
                           پشتیبانی و توسعه پس از تحویل پروژه
                         </h3>
@@ -317,7 +323,7 @@ export const ServicesPage: React.FC = () => {
                   value: 'pricing-factors',
                   label: 'عوامل مؤثر بر هزینه و زمان',
                   content: (
-                    <div className="p-6 rounded-2xl border border-[#18212A]/10 bg-[#F6F8FA] space-y-4 mt-1">
+                    <div className="p-6 rounded-none border border-[#18212A]/10 bg-[#F6F8FA] space-y-4 mt-1">
                       <h3 className="text-base font-extrabold text-[#18212A]">
                         عوامل مؤثر بر هزینه و زمان اجرا
                       </h3>
@@ -325,7 +331,7 @@ export const ServicesPage: React.FC = () => {
                         {selectedService.pricingFactors.map((factor, idx) => (
                           <li
                             key={idx}
-                            className="flex items-start gap-2.5 rounded-xl border border-[#18212A]/[0.08] bg-white p-3.5"
+                            className="flex items-start gap-2.5 rounded-none border border-[#18212A]/[0.08] bg-white p-3.5"
                           >
                             <span className="font-mono text-xs font-bold text-[#0F5E72] pt-1 tabular-nums">
                               {String(idx + 1).padStart(2, '0')}
@@ -342,7 +348,7 @@ export const ServicesPage: React.FC = () => {
           </section>
 
           {/* Delivery Timeline Summary */}
-          <section className="p-7 rounded-3xl border border-[#18212A]/10 bg-white space-y-6">
+          <section className="p-7 rounded-none border border-[#18212A]/10 bg-white space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl font-extrabold text-[#18212A]">روند اجرای پروژه در EDX</h2>
               <span className="text-xs font-bold text-[#0F5E72]">۷ گام شفاف تا تحویل نهایی</span>
@@ -351,7 +357,7 @@ export const ServicesPage: React.FC = () => {
               {PROCESS_STEPS.map((st, idx) => (
                 <div
                   key={st.step}
-                  className="p-3.5 rounded-2xl border border-[#18212A]/[0.08] bg-[#F6F8FA] hover:border-[#0F5E72]/40 transition-colors space-y-1.5"
+                  className="p-3.5 rounded-none border border-[#18212A]/[0.08] border-t-2 border-t-[#0F5E72]/35 bg-[#F6F8FA] hover:border-t-[#F2B200] hover:border-[#0F5E72]/40 transition-colors space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold text-[#0F5E72] tabular-nums">
@@ -394,11 +400,17 @@ export const ServicesPage: React.FC = () => {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {relatedFill.map((rel) => (
+              {relatedFill.map((rel, idx) => (
                 <Link
                   key={rel.slug}
                   to={`/services/${rel.slug}`}
-                  className="p-5 rounded-2xl border border-[#18212A]/10 bg-white hover:border-[#0F5E72]/45 transition-all space-y-2"
+                  className={`p-5 border border-[#18212A]/10 bg-white hover:border-[#0F5E72]/45 transition-all space-y-2 ${
+                    idx === 0
+                      ? 'rounded-none rounded-se-[24px]'
+                      : idx === 2
+                        ? 'rounded-none rounded-es-[24px]'
+                        : 'rounded-none'
+                  }`}
                 >
                   <div className="text-[11px] font-bold text-[#0F5E72]">
                     {CATEGORY_LABEL[rel.category]}
@@ -456,7 +468,7 @@ export const ServicesPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="جست‌وجوی خدمت (مثلاً فروشگاه، CRM)..."
-                className="w-full min-h-[44px] ps-10 pe-10 py-2 rounded-full border border-[#18212A]/14 bg-white text-xs text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
+                className="w-full min-h-[44px] ps-10 pe-10 py-2 rounded-none border border-[#18212A]/16 bg-white text-xs text-[#18212A] placeholder:text-[#64717D] focus:outline-none focus:border-[#0F5E72]"
               />
               {searchQuery && (
                 <button
@@ -496,7 +508,7 @@ export const ServicesPage: React.FC = () => {
 
         {/* Service Cards */}
         {filteredServices.length === 0 ? (
-          <div className="p-12 rounded-3xl border border-[#18212A]/10 bg-white text-center space-y-3">
+          <div className="p-12 rounded-none border border-[#18212A]/10 bg-white text-center space-y-3">
             <p className="text-sm text-[#64717D]">خدمتی با این عبارت پیدا نشد.</p>
             <button
               type="button"
@@ -529,11 +541,11 @@ export const ServicesPage: React.FC = () => {
           </div>
         )}
 
-        {/* Interactive Comparison Bento Matrix: Website vs CMS vs CRM vs Web App */}
-        <section className="relative overflow-hidden rounded-3xl border border-[#0F5E72]/25 bg-[#121E28] text-[#F6F8FA] p-6 sm:p-10 shadow-[0_24px_60px_-28px_rgba(10,24,36,0.5)] space-y-8">
+        {/* Interactive Comparison Matrix: Website vs CMS vs CRM vs Web App */}
+        <section className="edx-chamfer-corner relative overflow-hidden rounded-none border border-[#0F5E72]/25 bg-[#121E28] text-[#F6F8FA] p-6 sm:p-10 shadow-[0_24px_60px_-28px_rgba(10,24,36,0.5)] space-y-8">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-0 h-[2px] rounded-full bg-gradient-to-l from-transparent via-[#2DD4BF] to-transparent"
+            className="pointer-events-none absolute inset-x-10 top-0 h-[2px] bg-gradient-to-l from-transparent via-[#FFD43B] to-transparent"
           />
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 max-w-3xl">
@@ -596,11 +608,11 @@ export const ServicesPage: React.FC = () => {
                 <Link
                   key={row.name}
                   to={row.to}
-                  className="group rounded-2xl border border-white/12 bg-white/[0.045] hover:bg-white/[0.09] hover:border-[#2DD4BF]/50 p-5 flex flex-col justify-between gap-5 transition-all"
+                  className="group rounded-none border border-white/12 border-t-2 border-t-white/20 bg-white/[0.045] hover:bg-white/[0.09] hover:border-t-[#FFD43B] hover:border-[#2DD4BF]/50 p-5 flex flex-col justify-between gap-5 transition-all"
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${row.tone}`}>
+                      <span className={`inline-flex h-10 w-10 items-center justify-center rounded-none border ${row.tone}`}>
                         <RowIcon className="h-5 w-5" />
                       </span>
                       <span dir="ltr" className="font-mono text-[11px] font-bold text-[#94A3B8] tabular-nums">

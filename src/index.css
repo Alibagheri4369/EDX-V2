@@ -222,6 +222,41 @@ html[lang='fa'] .font-mono[dir='ltr'] {
   );
 }
 
+/* Architectural Shape Language Utilities (Asymmetric Cuts, Complementary Leaves, Diagonal Chamfers) */
+.edx-cut-leaf-a {
+  border-radius: 36px 0 36px 0;
+}
+
+.edx-cut-leaf-b {
+  border-radius: 0 36px 0 36px;
+}
+
+.edx-cut-single-ss {
+  border-radius: 38px 0 0 0;
+}
+
+.edx-cut-single-se {
+  border-radius: 0 38px 0 0;
+}
+
+.edx-cut-single-ee {
+  border-radius: 0 0 38px 0;
+}
+
+.edx-cut-single-es {
+  border-radius: 0 0 0 38px;
+}
+
+.edx-organic-blob {
+  border-radius: 58% 42% 38% 62% / 44% 58% 42% 56%;
+}
+
+@media (min-width: 768px) {
+  .edx-chamfer-corner {
+    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+  }
+}
+
 /* Motion marquee keyframes */
 @keyframes edx-marquee {
   0% {
